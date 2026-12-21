@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>그림자씨와 맹꽁씨의 제주 여행</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --surface-warm: #FFF5E8;
+      --border: #EFE2D1;
+      --border-strong: #E4CEB2;
+      --text: #231F20;
+      --text-muted: #6E6259;
+      --tangerine: #F27D16;
+      --tangerine-dark: #D96206;
+      --tangerine-soft: #FFF0DD;
+      --camellia: #D9414E;
+      --food: #EA580C;
+      --cafe: #8B5E3C;
+      --sight: #0D9488;
+      --walk: #16A34A;
+      --wedding: #E11D48;
+      --transit: #334155;
+      --gpt: #9CA3AF;
+      --gpt-border: #6B7280;
+      --stay: #7C3AED;
+      --day1: #E86A0C;
+      --day2: #D9414E;
+      --day3: #0D9488;
+      --day4: #2563EB;
+      --shadow-sm: 0 1px 4px rgba(35, 31, 32, 0.07);
+      --shadow-md: 0 8px 24px rgba(35, 31, 32, 0.14);
+      --shadow-lg: 0 -4px 28px rgba(35, 31, 32, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button, input, a {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Slim Winter Tangerine Top Header */
+    .top-header {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #FFF7EC 0%, #FFEBD1 55%, #FFE2BF 100%);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 6px 12px 0 12px;
+      z-index: 900;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FF9E2C, #E86A0C);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(232, 106, 12, 0.35);
+      position: relative;
+    }
+
+    .brand-icon::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: 4px;
+      width: 7px;
+      height: 5px;
+      background: #2F855A;
+      border-radius: 6px 1px 6px 1px;
+      transform: rotate(-20deg);
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--tangerine-dark);
+      background: rgba(255, 255, 255, 0.72);
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 125, 22, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    /* Slim Top Tabs */
+    .top-tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      max-width: 180px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      transition: color 0.16s, background 0.16s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--tangerine-dark);
+      font-weight: 800;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--tangerine);
+    }
+
+    .tab-btn i {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Main Content Views */
+    .main-area {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .view-panel {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    /* Map Controls Slim Bar */
+    .map-toolbar {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 800;
+    }
+
+    .strip-scroll {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 1px;
+    }
+
+    .strip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+
+    .pill-chip {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+
+    .pill-chip:hover {
+      border-color: var(--tangerine);
+      color: var(--text);
+    }
+
+    .pill-chip.active {
+      background: var(--tangerine);
+      border-color: var(--tangerine);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(242, 125, 22, 0.3);
+    }
+
+    .pill-chip.route-day[data-day="1"].active { background: var(--day1); border-color: var(--day1); }
+    .pill-chip.route-day[data-day="2"].active { background: var(--day2); border-color: var(--day2); }
+    .pill-chip.route-day[data-day="3"].active { background: var(--day3); border-color: var(--day3); }
+    .pill-chip.route-day[data-day="4"].active { background: var(--day4); border-color: var(--day4); }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Map Wrapper */
+    .map-wrapper {
+      flex: 1;
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+      background: #DFEEF5;
+    }
+
+    #jeju-map {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      z-index: 1;
+    }
+
+    /* Floating Map Utilities */
+    .map-float-top-right {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .map-float-top-right > * {
+      pointer-events: auto;
+    }
+
+    .layer-toggle-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .layer-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .layer-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+    }
+
+    .legend-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      max-width: 182px;
+    }
+
+    .legend-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .legend-body {
+      padding: 2px 8px 6px 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-card.collapsed .legend-body {
+      display: none;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .map-fit-btn {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-fit-btn:hover {
+      background: var(--tangerine-soft);
+      border-color: var(--tangerine);
+    }
+
+    /* Route Banner Floating on Map */
+    .route-banner {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 5px 9px;
+      max-width: min(320px, calc(100vw - 140px));
+      box-shadow: var(--shadow-sm);
+      display: none;
+      font-size: 11px;
+    }
+
+    .route-banner.visible {
+      display: block;
+    }
+
+    .route-banner-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+    }
+
+    .route-banner-stops {
+      color: var(--text-muted);
+      font-size: 10.5px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Custom Map Markers */
+    .jeju-pin-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .jeju-pin {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      cursor: pointer;
+    }
+
+    .jeju-pin svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .jeju-pin.special {
+      width: 34px;
+      height: 34px;
+      border-width: 2.5px;
+    }
+
+    .jeju-pin.special svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .jeju-pin.selected {
+      transform: scale(1.24);
+      box-shadow: 0 0 0 4px rgba(242, 125, 22, 0.35), 0 4px 14px rgba(0, 0, 0, 0.38);
+      z-index: 9999 !important;
+    }
+
+    .jeju-pin.dimmed {
+      opacity: 0.32;
+    }
+
+    .route-num-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      z-index: 5;
+    }
+
+    /* Bottom Sheet Detail Panel (non-blocking) */
+    .detail-sheet {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      z-index: 700;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      max-height: 46%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .detail-sheet.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-handle {
+      width: 34px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: #E5D5C1;
+      margin: 6px auto 2px auto;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      padding: 4px 14px 8px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sheet-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-source-dd { background: var(--tangerine-soft); color: var(--tangerine-dark); }
+    .badge-source-gpt { background: #F3F4F6; color: #4B5563; }
+    .badge-source-stay { background: #F3E8FF; color: #6D28D9; }
+    .badge-cat { background: #FFF7ED; color: #7C2D12; border: 1px solid #FED7AA; }
+    .badge-day { color: #FFFFFF; }
+    .badge-opt { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-close:hover {
+      background: var(--tangerine-soft);
+      color: var(--text);
+    }
+
+    .sheet-body {
+      padding: 9px 14px 10px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      row-gap: 4px;
+      column-gap: 8px;
+      align-items: start;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    .info-val {
+      color: var(--text);
+      word-break: keep-all;
+      font-size: 12px;
+    }
+
+    .info-val a {
+      color: var(--tangerine-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sheet-actions {
+      padding: 8px 14px 11px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      background: #FFFCF8;
+    }
+
+    .btn-primary, .btn-secondary, .btn-blog {
+      flex: 1;
+      min-width: 118px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      border: none;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #03C75A;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { filter: brightness(0.95); }
+
+    .btn-secondary {
+      background: var(--tangerine-soft);
+      color: var(--tangerine-dark);
+      border: 1px solid rgba(242, 125, 22, 0.35);
+    }
+
+    .btn-secondary:hover { background: #FFE6C7; }
+
+    .btn-blog {
+      flex: 0 0 auto;
+      padding: 0 12px;
+      background: #FDF2F8;
+      color: #BE185D;
+      border: 1px solid #FBCFE8;
+    }
+
+    /* Full List View */
+    .scroll-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 38px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .list-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 4px 2px 8px 2px;
+    }
+
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 9px;
+      padding-bottom: 24px;
+    }
+
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .place-card:hover {
+      border-color: var(--tangerine);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(242, 125, 22, 0.12);
+    }
+
+    .place-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .place-card-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .place-card-addr {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .place-card-meta {
+      font-size: 11.5px;
+      color: #4F453E;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .place-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+    }
+
+    .mini-link {
+      color: #039C46;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Schedule & Route View */
+    .trip-hero {
+      background: linear-gradient(135deg, #FFF3E2 0%, #FFE4C2 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trip-hero-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .trip-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .trip-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tangerine-dark);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(242, 125, 22, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 14px 2px 8px 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 11px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-card-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFCF8;
+    }
+
+    .day-heading {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .day-pill {
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .day-theme {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .view-route-btn {
+      border: none;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .timeline {
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 24px 52px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 12.5px;
+    }
+
+    .tl-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .tl-time {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .tl-place-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-color: rgba(242, 125, 22, 0.45);
+      text-underline-offset: 2px;
+    }
+
+    .tl-place-link:hover {
+      color: var(--tangerine-dark);
+    }
+
+    .tl-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .tl-optional {
+      margin-top: 4px;
+      padding: 6px 9px;
+      background: #FFF5F5;
+      border: 1px dashed #FCA5A5;
+      border-radius: 9px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Best 5 Restaurants */
+    .food5-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .food5-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tangerine);
+      border-radius: 11px;
+      padding: 10px 11px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .food5-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--tangerine-dark);
+    }
+
+    .food5-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .food5-menu {
+      font-size: 11.5px;
+      color: var(--tangerine-dark);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .food5-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Checklist */
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .check-bar-bg {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: #F4E8D8;
+      overflow: hidden;
+    }
+
+    .check-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B, #EA580C);
+      transition: width 0.2s ease;
+    }
+
+    .check-pct {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--tangerine-dark);
+      white-space: nowrap;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFCF8;
+      cursor: pointer;
+      font-size: 12.5px;
+      user-select: none;
+    }
+
+    .check-item.done {
+      background: #F5F2EE;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .check-item input[type="checkbox"] {
+      accent-color: var(--tangerine);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-del {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: #A89A8E;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .check-add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .check-add-row input {
+      flex: 1;
+      height: 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .check-add-row button {
+      height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 9px;
+      background: var(--tangerine);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .check-reset-btn {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Leaflet overrides */
+    .leaflet-control-zoom {
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm) !important;
+      margin-top: 8px !important;
+      margin-left: 8px !important;
+    }
+
+    .leaflet-control-zoom a {
+      color: var(--text) !important;
+      width: 28px !important;
+      height: 28px !important;
+      line-height: 28px !important;
+      font-size: 15px !important;
+    }
+
+    .leaflet-control-attribution {
+      font-size: 9px !important;
+      background: rgba(255, 255, 255, 0.72) !important;
+    }
+
+    .leaflet-tooltip.pin-label {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Winter Tangerine Header & Tabs -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <h1 class="brand-title">그림자씨와 맹꽁씨의 제주 여행</h1>
+        </div>
+        <span class="brand-sub">12/23(수) – 12/26(토) · 3박 4일</span>
+      </div>
+      <nav class="top-tabs" aria-label="메인 탭">
+        <button class="tab-btn active" data-tab="map" id="tab-btn-map">
+          <i data-lucide="map"></i><span>지도</span>
+        </button>
+        <button class="tab-btn" data-tab="list" id="tab-btn-list">
+          <i data-lucide="list"></i><span>전체 리스트 (57)</span>
+        </button>
+        <button class="tab-btn" data-tab="schedule" id="tab-btn-schedule">
+          <i data-lucide="calendar-days"></i><span>일정·경로</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-area">
+      <!-- TAB 1: MAP VIEW -->
+      <section class="view-panel active" id="view-map">
+        <div class="map-toolbar">
+          <!-- Slim Route Day Bar -->
+          <div class="strip-scroll" id="route-bar">
+            <span class="strip-label">동선</span>
+            <button class="pill-chip route-day active" data-day="all">전체 57</button>
+            <button class="pill-chip route-day" data-day="1"><span class="dot" style="background:var(--day1)"></span>12/23 수</button>
+            <button class="pill-chip route-day" data-day="2"><span class="dot" style="background:var(--day2)"></span>12/24 목</button>
+            <button class="pill-chip route-day" data-day="3"><span class="dot" style="background:var(--day3)"></span>12/25 금</button>
+            <button class="pill-chip route-day" data-day="4"><span class="dot" style="background:var(--day4)"></span>12/26 토</button>
+          </div>
+          <!-- Slim Category / Source Chips -->
+          <div class="strip-scroll" id="map-cat-bar">
+            <span class="strip-label">분류</span>
+            <button class="pill-chip active" data-filter="all">전체</button>
+            <button class="pill-chip" data-filter="산책추천"><span class="dot" style="background:var(--walk)"></span>산책추천 7</button>
+            <button class="pill-chip" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
+            <button class="pill-chip" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
+            <button class="pill-chip" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
+            <button class="pill-chip" data-filter="이동·예식"><span class="dot" style="background:var(--wedding)"></span>이동·예식</button>
+            <button class="pill-chip" data-filter="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
+            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 34</button>
+            <button class="pill-chip" data-filter="gpt"><span class="dot" style="background:var(--gpt)"></span>ChatGPT 21</button>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <div id="jeju-map"></div>
+
+          <!-- Active Route Floating Banner -->
+          <div class="route-banner" id="route-banner">
+            <div class="route-banner-title" id="route-banner-title"></div>
+            <div class="route-banner-stops" id="route-banner-stops"></div>
+          </div>
+
+          <!-- Top-Right Layer Switcher & Collapsible Legend -->
+          <div class="map-float-top-right">
+            <div class="layer-toggle-group" role="group" aria-label="지도 스타일">
+              <button class="layer-btn active" data-layer="topo">도로·지형</button>
+              <button class="layer-btn" data-layer="street">일반도로</button>
+              <button class="layer-btn" data-layer="sat">위성</button>
+            </div>
+            <button class="map-fit-btn" id="btn-fit-jeju">
+              <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>제주 전체 보기
+            </button>
+            <div class="legend-card collapsed" id="legend-card">
+              <button class="legend-toggle" id="legend-toggle">
+                <span>범례</span>
+                <span id="legend-arrow">▾</span>
+              </button>
+              <div class="legend-body">
+                <div class="legend-item"><span class="dot" style="background:var(--walk)"></span>산책추천 · 걷기 아이콘 &amp; 초록 경로</div>
+                <div class="legend-item"><span class="dot" style="background:var(--food)"></span>딸램추천 · 식당</div>
+                <div class="legend-item"><span class="dot" style="background:var(--cafe)"></span>딸램추천 · 카페</div>
+                <div class="legend-item"><span class="dot" style="background:var(--sight)"></span>딸램추천 · 관광지</div>
+                <div class="legend-item"><span class="dot" style="background:var(--wedding)"></span>헤리티크제주 (결혼식장)</div>
+                <div class="legend-item"><span class="dot" style="background:var(--transit)"></span>제주공항 / SK렌터카</div>
+                <div class="legend-item"><span class="dot" style="background:var(--stay)"></span>숙소 · 침대 아이콘 (2)</div>
+                <div class="legend-item"><span class="dot" style="background:var(--gpt);border:1px solid var(--gpt-border)"></span>ChatGPT 추천 (21)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Non-blocking Bottom Sheet Detail Panel -->
+          <aside class="detail-sheet" id="detail-sheet" aria-label="장소 상세 정보">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+              <div>
+                <div class="sheet-badges" id="sheet-badges"></div>
+                <h2 class="sheet-title" id="sheet-title"></h2>
+              </div>
+              <button class="sheet-close" id="sheet-close" aria-label="닫기">
+                <i data-lucide="x" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+            <div class="sheet-body" id="sheet-body"></div>
+            <div class="sheet-actions" id="sheet-actions"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: ALL PLACES LIST -->
+      <section class="view-panel" id="view-list">
+        <div class="scroll-view">
+          <div class="search-box">
+            <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted)"></i>
+            <input type="text" id="list-search" placeholder="장소명, 주소, 메뉴, 메모 검색..." />
+          </div>
+          <div class="filter-panel">
+            <div class="strip-scroll" id="list-source-bar">
+              <span class="strip-label">출처</span>
+              <button class="pill-chip active" data-source="all">전체 57</button>
+              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 34</button>
+              <button class="pill-chip" data-source="gpt"><span class="dot" style="background:var(--gpt)"></span>ChatGPT 추천 21</button>
+              <button class="pill-chip" data-source="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
+            </div>
+            <div class="strip-scroll" id="list-cat-bar">
+              <span class="strip-label">카테고리</span>
+              <button class="pill-chip active" data-cat="all">전체</button>
+              <button class="pill-chip" data-cat="산책추천">산책추천</button>
+              <button class="pill-chip" data-cat="식당">식당</button>
+              <button class="pill-chip" data-cat="카페">카페</button>
+              <button class="pill-chip" data-cat="관광지">관광지</button>
+              <button class="pill-chip" data-cat="이동·예식">이동·예식</button>
+              <button class="pill-chip" data-cat="숙소">숙소</button>
+            </div>
+          </div>
+          <div class="list-count" id="list-count"></div>
+          <div class="place-grid" id="place-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ITINERARY & ROUTES -->
+      <section class="view-panel" id="view-schedule">
+        <div class="scroll-view">
+          <div class="trip-hero">
+            <div>
+              <div class="trip-hero-title">🍊 12/23(수) – 12/26(토) 제주 겨울 여행 일정</div>
+              <div class="trip-hero-tags">
+                <span class="trip-tag">3박 4일</span>
+                <span class="trip-tag">2인</span>
+                <span class="trip-tag">렌터카</span>
+                <span class="trip-tag">서귀포 2박 + 제주시 1박</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-title"><i data-lucide="route" style="width:16px;height:16px;color:var(--tangerine-dark)"></i>일자별 동선 타임테이블</h2>
+          <div id="schedule-days"></div>
+
+          <h2 class="section-title"><i data-lucide="utensils" style="width:16px;height:16px;color:var(--food)"></i>추천 맛집 5선</h2>
+          <div class="food5-grid" id="food5-grid"></div>
+
+          <h2 class="section-title"><i data-lucide="check-square" style="width:16px;height:16px;color:var(--sight)"></i>여행 준비 체크리스트 (자동 저장)</h2>
+          <div class="checklist-card">
+            <div class="check-progress-wrap">
+              <div class="check-bar-bg"><div class="check-bar-fill" id="check-bar-fill"></div></div>
+              <span class="check-pct" id="check-pct">0 / 0</span>
+            </div>
+            <div class="check-list" id="check-list"></div>
+            <div class="check-add-row">
+              <input type="text" id="check-new-input" placeholder="새 준비물 입력..." />
+              <button id="check-add-btn">추가</button>
+              <button class="check-reset-btn" id="check-reset-btn">초기화</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Grounded Dataset — Exact 53 Places
+    // =========================================================================
+    const PLACES = [
+      // [딸램추천 · 30곳]
+      { id: 1, name: "헤리티크제주(결혼식장)", short: "헤리티크제주", source: "dd", cat: "이동·예식", special: "wedding", addr: "제주 제주시 한북로 154", lat: 33.4898, lng: 126.4733, url: "https://naver.me/x2YrstXS", hours: "수~일 10:00~19:00 (월·화 휴무)", menu: "결혼식장 / 웨딩홀", memo: "소중한 예식 장소 · 주차 여유 확인", phone: "064-900-1716" },
+      { id: 2, name: "제주공항", short: "제주공항", source: "dd", cat: "이동·예식", special: "airport", addr: "제주 제주시 공항로 2", lat: 33.5104, lng: 126.4914, url: "https://naver.me/FWTgwRUK", hours: "상시 운영 (항공편 시간 확인)", menu: "출발·도착 거점", memo: "1층 렌터카하우스 1구역 2승차장에서 SK렌터카 셔틀 탑승", phone: "방문 전 네이버 지도 확인" },
+      { id: 3, name: "렌터카(SK렌터카 제주지점)", short: "SK렌터카 제주지점", source: "dd", cat: "이동·예식", special: "car", addr: "제주 제주시 공항로1길 44", lat: 33.5042, lng: 126.4789, url: "https://naver.me/GDQhjKGd", hours: "대여 06:30~22:00 / 반납 06:00~21:00", menu: "차량 인수·반납 (셔틀 운행)", memo: "공항 셔틀 6~16분 간격 운행 · 운전면허증 필수 지참", phone: "064-726-6460" },
+      { id: 4, name: "맛나식당", source: "dd", cat: "식당", addr: "제주 서귀포시 동류암로 41", lat: 33.4494, lng: 126.9154, url: "https://naver.me/xEX4vakz", hours: "방문 전 네이버 지도 확인", menu: "갈치조림, 고등어조림", memo: "딸램추천 성산 갈치조림 맛집 (조기 마감 주의)", phone: "네이버 지도 확인" },
+      { id: 5, name: "한라산아래첫마을 영농조합법인", source: "dd", cat: "식당", addr: "제주 서귀포시 산록남로 675", lat: 33.3079, lng: 126.3568, url: "https://naver.me/FVFIariW", hours: "방문 전 네이버 지도 확인", menu: "제주 메밀 비비작작면, 들기름메밀면", memo: "딸램추천 메밀국수 맛집 · 산록남로 드라이브 코스", phone: "네이버 지도 확인" },
+      { id: 6, name: "커피템플", source: "dd", cat: "카페", addr: "제주 제주시 영평길 269", lat: 33.4748, lng: 126.5786, url: "https://naver.me/G8fANFH3", hours: "방문 전 네이버 지도 확인", menu: "텐저린 카푸치노, 드립 커피", memo: "딸램추천 스페셜티 카페 · 감귤밭 뷰 인기", phone: "네이버 지도 확인" },
+      { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "방문 전 네이버 지도 확인", menu: "고기국수", memo: "딸램추천 제주시 대표 고기국수 · 신라스테이 인근", phone: "네이버 지도 확인" },
+      { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "산책추천", addr: "제주 서귀포시 표선면 가시리", lat: 33.4079, lng: 126.6433, url: "https://naver.me/FKG2TH51", hours: "동절기 기상·일몰 확인", menu: "무료 입장 (숲길 산책)", memo: "겨울 붉은오름·삼나무 숲 산책 코스", phone: "네이버 지도 확인" },
+      { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남한로21번길 56", lat: 33.4055, lng: 126.8098, url: "https://naver.me/FJO8sKmT", hours: "재료 소진 시 마감", menu: "찹쌀꽈배기, 식빵, 대파빵", memo: "딸램추천 빵지순례 명소 · 일찍 방문 권장", phone: "네이버 지도 확인" },
+      { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "방문 전 네이버 지도 확인", menu: "치즈크러스트 피자, 김치볶음밥", memo: "딸램추천 인기 피자 맛집 (대기 확인 권장)", phone: "네이버 지도 확인" },
+      { id: 11, name: "송악산둘레길", source: "dd", cat: "산책추천", addr: "제주 서귀포시 대정읍 상모리 245", lat: 33.1995, lng: 126.2899, url: "https://naver.me/FEgEmkuW", hours: "상시 개방 (강풍 시 주의)", menu: "무료 입장", memo: "마라도·형제섬 전망이 펼쳐지는 해안 둘레길", phone: "네이버 지도 확인" },
+      { id: 12, name: "한라생태숲", source: "dd", cat: "관광지", addr: "제주 제주시 516로 2596", lat: 33.4316, lng: 126.5964, url: "https://naver.me/58qoT1sQ", hours: "동절기 운영시간 확인", menu: "무료 입장", memo: "516도로 드라이브와 함께 즐기기 좋은 겨울 숲", phone: "네이버 지도 확인" },
+      { id: 13, name: "광어다 표선 본점", source: "dd", cat: "식당", addr: "제주 서귀포시 민속해안로 73", lat: 33.3248, lng: 126.8428, url: "https://naver.me/52afyPqT", hours: "방문 전 네이버 지도 확인", menu: "숙성 광어회, 회덮밥, 초밥", memo: "딸램추천 표선 횟집", phone: "네이버 지도 확인" },
+      { id: 14, name: "담소요 편집샵", source: "dd", cat: "관광지", addr: "제주 서귀포시 신례천로 195", lat: 33.2856, lng: 126.6251, url: "https://naver.me/I5wpfSYz", hours: "방문 전 네이버 지도 확인", menu: "제주 소품·편집샵", memo: "딸램추천 감성 소품샵 · 남원·신례 인근", phone: "네이버 지도 확인" },
+      { id: 15, name: "마노커피하우스", source: "dd", cat: "카페", addr: "제주 서귀포시 천제연로188번길 6-6", lat: 33.2519, lng: 126.4258, url: "https://naver.me/FAAKTrkJ", hours: "방문 전 네이버 지도 확인", menu: "핸드드립, 스페셜티 커피", memo: "딸램추천 중문 인근 조용한 카페", phone: "네이버 지도 확인" },
+      { id: 16, name: "홉히", source: "dd", cat: "카페", addr: "제주 제주시 서해안로 468-2", lat: 33.5169, lng: 126.4946, url: "https://naver.me/5kPltq5K", hours: "방문 전 네이버 지도 확인", menu: "수제 디저트, 커피", memo: "딸램추천 제주시 서해안로 바다 앞 카페", phone: "네이버 지도 확인" },
+      { id: 17, name: "카멜커피 제주점", source: "dd", cat: "카페", addr: "제주 제주시 해맞이해안로 617-3", lat: 33.5536, lng: 126.8271, url: "https://naver.me/FVFIkbTd", hours: "방문 전 네이버 지도 확인", menu: "카멜커피, 아인슈페너", memo: "딸램추천 구좌 해안도로 카페", phone: "네이버 지도 확인" },
+      { id: 18, name: "명진전복", source: "dd", cat: "식당", addr: "제주 제주시 해맞이해안로 1282", lat: 33.5327, lng: 126.8891, url: "https://naver.me/5SKmCaYy", hours: "방문 전 네이버 지도 확인", menu: "전복돌솥밥, 전복구이, 전복죽", memo: "딸램추천 구좌·평대 바다 앞 전복 맛집", phone: "네이버 지도 확인" },
+      { id: 19, name: "구씨커피로스터스", source: "dd", cat: "카페", addr: "제주 제주시 구좌로 21", lat: 33.5249, lng: 126.8548, url: "https://naver.me/Fae7cSKq", hours: "방문 전 네이버 지도 확인", menu: "로스팅 원두, 필터 커피", memo: "딸램추천 구좌읍 로스터리 카페", phone: "네이버 지도 확인" },
+      { id: 20, name: "위미동백나무군락", source: "dd", cat: "관광지", addr: "제주 서귀포시 남원읍 위미중앙로300번길 15", lat: 33.2747, lng: 126.6634, url: "https://naver.me/5p0puwja", blog: "https://m.blog.naver.com/lifeliking/224504243730", hours: "동절기 일몰 전 방문 권장", menu: "동백꽃 군락지 산책", memo: "제주도 기념물 제39호 · 12월 겨울 동백 명소 (참고 블로그 링크 있음)", phone: "네이버 지도 확인" },
+      { id: 21, name: "유동커피", source: "dd", cat: "카페", addr: "제주 서귀포시 태평로 406-1", lat: 33.2471, lng: 126.5648, hours: "방문 전 네이버 지도 확인", menu: "송산동커피, 아메리카노", memo: "딸램추천 서귀포 대표 로스터리 카페", phone: "네이버 지도 확인" },
+      { id: 22, name: "큰엉해안경승지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 남원읍 태위로 522-17", lat: 33.2762, lng: 126.7052, hours: "상시 개방", menu: "무료 입장", memo: "한반도 모양 숲길 포토존으로 유명한 해안 산책로", phone: "네이버 지도 확인" },
+      { id: 23, name: "봄날", source: "dd", cat: "카페", addr: "제주 제주시 애월읍 애월로1길 25", lat: 33.4628, lng: 126.3095, hours: "방문 전 네이버 지도 확인", menu: "한라봉차, 아메리카노, 디저트", memo: "애월 한담해안산책로 바로 앞 오션뷰 카페 (12/25 동선)", phone: "네이버 지도 확인" },
+      { id: 24, name: "우진해장국", source: "dd", cat: "식당", addr: "제주 제주시 서사로 11", lat: 33.5117, lng: 126.5200, hours: "방문 전 네이버 지도 확인", menu: "고사리육개장, 몸국", memo: "딸램추천 제주시 대표 해장국 맛집 (웨이팅 확인)", phone: "네이버 지도 확인" },
+      { id: 25, name: "협재해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 한림읍 한림로 329-10", lat: 33.3940, lng: 126.2397, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드빛 바다와 비양도 전망", phone: "네이버 지도 확인" },
+      { id: 26, name: "함덕해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 조천읍 조함해안로 525", lat: 33.5432, lng: 126.6695, hours: "상시 개방", menu: "무료 입장", memo: "서우봉과 어우러진 맑은 해변 산책", phone: "네이버 지도 확인" },
+      { id: 27, name: "월정리해변", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 해맞이해안로 485", lat: 33.5562, lng: 126.7960, hours: "상시 개방", menu: "무료 입장", memo: "카페거리와 투명한 바다가 예쁜 동쪽 해변", phone: "네이버 지도 확인" },
+      { id: 28, name: "중문색달해수욕장", source: "dd", cat: "관광지", addr: "제주 서귀포시 중문관광로72번길 100", lat: 33.2452, lng: 126.4114, hours: "상시 개방", menu: "무료 입장", memo: "진모살 해변과 절벽 풍경", phone: "네이버 지도 확인" },
+      { id: 29, name: "표선해수욕장", source: "dd", cat: "관광지", addr: "제주 서귀포시 표선면 민속해안로 592", lat: 33.3269, lng: 126.8358, hours: "상시 개방", menu: "무료 입장", memo: "넓은 백사장이 특징인 동남부 해변", phone: "네이버 지도 확인" },
+      { id: 30, name: "신창풍차해안도로", source: "dd", cat: "관광지", addr: "제주 제주시 한경면 신창리 1481-23", lat: 33.3422, lng: 126.1749, url: "https://naver.me/FNtRhTo8", hours: "상시 개방", menu: "무료 입장 (해안 드라이브)", memo: "해상 풍력발전기와 노을 명소", phone: "네이버 지도 확인" },
+
+      // [ChatGPT 추천 · 21곳 (밝은 회색 핀)]
+      { id: 31, name: "정방폭포", source: "gpt", cat: "관광지", addr: "제주 서귀포시 칠십리로214번길 37", lat: 33.2448, lng: 126.5718, url: "https://naver.me/FP8EhaKh", hours: "09:00~17:50 (입장마감 17:30)", menu: "어른 2,000원 / 청소년·아동 1,000원", memo: "바다로 직접 떨어지는 동양 유일 해안폭포 (12/23 동선)", phone: "064-733-1530" },
+      { id: 32, name: "제주동백수목원", source: "gpt", cat: "관광지", addr: "제주 서귀포시 남원읍 위미리 929-2", lat: 33.3027, lng: 126.6569, url: "https://naver.me/xvCmx7GM", hours: "09:00~18:00 (발권마감 17:00)", menu: "성인·청소년 8,000원 / 어린이 5,000원", memo: "12월 붉은 아기동백이 만개하는 겨울 대표 명소 (12/24 동선)", phone: "0507-1374-4473" },
+      { id: 33, name: "쇠소깍", source: "gpt", cat: "관광지", addr: "제주 서귀포시 쇠소깍로 104", lat: 33.2524, lng: 126.6232, url: "https://naver.me/GUT2luyD", hours: "산책로 상시 개방 (체험 현장 확인)", menu: "입장 무료 / 테우 성인 10,000원 · 조각배 2인 20,000원", memo: "민물과 바닷물이 만나는 계곡 (12/24 동선)", phone: "064-732-1562 (매표 064-732-9998)" },
+      { id: 34, name: "외돌개", source: "gpt", cat: "관광지", addr: "제주 서귀포시 서홍동 791", lat: 33.2398, lng: 126.5458, hours: "상시 개방", menu: "무료 입장", memo: "서귀포 해안 기암절벽과 올레 7코스 절경 (12/23 동선)", phone: "네이버 지도 확인" },
+      { id: 35, name: "천지연폭포", source: "gpt", cat: "관광지", addr: "제주 서귀포시 남성중로 2-15", lat: 33.2469, lng: 126.5546, hours: "09:00~22:00 (입장마감 21:20)", menu: "유료 입장 (야간 조명 운영)", memo: "하늘과 땅이 만나 이룬 연못, 저녁 산책 추천 (12/23 동선)", phone: "064-733-1528" },
+      { id: 36, name: "서귀포매일올레시장", source: "gpt", cat: "관광지", addr: "제주 서귀포시 중앙로62번길 18", lat: 33.2485, lng: 126.5646, hours: "동절기 07:00~20:00 (점포별 상이)", menu: "흑돼지강정, 딱새우회, 감귤모찌 등", memo: "연중무휴 · 12/23 저녁 먹거리 탐방 (주차 30분 무료)", phone: "0507-1353-1949" },
+      { id: 37, name: "탐라한상", source: "gpt", cat: "식당", addr: "제주 서귀포시 태평로353번길 22-5", lat: 33.2449, lng: 126.5608, hours: "~22:00 영업 종료 (네이버 지도 확인)", menu: "제주 향토 한상 차림", memo: "추천 맛집 5선 선정 · 서귀포 정식 맛집", phone: "0507-1484-4945" },
+      { id: 38, name: "남매네흑돼지 서귀포점", source: "gpt", cat: "식당", addr: "제주 서귀포시 중정로61번길 24-1", lat: 33.2482, lng: 126.5633, hours: "매일 11:00~22:00 (라스트오더 21:30)", menu: "제주 흑돼지 구이", memo: "추천 맛집 5선 선정 · 예약/주차 가능, 올레시장 인근", phone: "0507-1478-7602" },
+      { id: 39, name: "휴애리자연생활공원", source: "gpt", cat: "관광지", addr: "제주 서귀포시 남원읍 신례동로 256", lat: 33.3091, lng: 126.6345, hours: "동절기 09:00~18:00 (입장마감 16:30)", menu: "계절 동백축제·감귤체험 (유료)", memo: "겨울 동백 포토존과 감귤 따기 체험 (12/24 동선)", phone: "064-732-2114" },
+      { id: 40, name: "춘심이네 본점 (CHUNSHIM)", source: "gpt", cat: "식당", addr: "제주 서귀포시 안덕면 창천중앙로24번길 16", lat: 33.2557, lng: 126.3709, hours: "방문 전 네이버 지도 확인", menu: "통갈치구이, 갈치조림", memo: "안덕면 유명 통갈치 전문점", phone: "네이버 지도 확인" },
+      { id: 41, name: "자연수산 본점", source: "gpt", cat: "식당", addr: "제주 서귀포시 서호남로32번길 44", lat: 33.2512, lng: 126.5162, hours: "방문 전 네이버 지도 확인", menu: "고등어회·모둠회 (55,000~90,000원대)", memo: "추천 맛집 5선 선정 · 서호동 고등어회 맛집", phone: "064-739-8588" },
+      { id: 42, name: "카멜리아힐", source: "gpt", cat: "관광지", addr: "제주 서귀포시 안덕면 병악로 166", lat: 33.2896, lng: 126.3693, hours: "동절기 08:30~18:00 (입장마감 17:00)", menu: "유료 입장 (주차 무료)", memo: "동양 최대 규모 동백 수목원 (12/25 동선)", phone: "064-759-0088" },
+      { id: 43, name: "오설록 티뮤지엄", source: "gpt", cat: "관광지", addr: "제주 서귀포시 안덕면 신화역사로 15", lat: 33.3059, lng: 126.2894, hours: "동절기 09:00~18:00 (연중무휴)", menu: "입장 무료 (녹차 디저트·체험 별도)", memo: "녹차밭 뷰와 따뜻한 실내 티타임 (12/25 동선)", phone: "0507-1418-5312" },
+      { id: 44, name: "애월 한담해안산책로", source: "gpt", cat: "산책추천", addr: "제주 제주시 애월읍 곽지리 1359", lat: 33.4622, lng: 126.3082, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드 바다 옆 평탄한 산책로 (12/25 동선)", phone: "네이버 지도 확인" },
+      { id: 45, name: "중문생선구이 중문본점", source: "gpt", cat: "식당", addr: "제주 서귀포시 중문관광로 323", lat: 33.2555, lng: 126.4281, hours: "매일 10:00~21:00 (BT 15:30~16:00)", menu: "갈치조림, 모둠 생선구이", memo: "추천 맛집 5선 선정 · 예약/주차 가능 (12/25 점심)", phone: "064-738-1474" },
+      { id: 46, name: "제주 크리스마스 빌리지(제주성안교회)", short: "크리스마스 빌리지", source: "gpt", cat: "관광지", addr: "제주 제주시 중앙로 470", lat: 33.4892, lng: 126.5391, hours: "2026.11.28~12.25 · 10:00~21:00", menu: "무료 입장 (예약 불필요)", memo: "12/25(금) 마지막 날 선택 방문! 야간 조명 추천", phone: "네이버 지도 확인" },
+      { id: 47, name: "도두 무지개해안도로", source: "gpt", cat: "관광지", addr: "제주 제주시 도두일동 1734", lat: 33.5059, lng: 126.4638, hours: "상시 개방", menu: "무료 입장", memo: "알록달록 방호벽 포토스팟 드라이브 (12/26 동선)", phone: "네이버 지도 확인" },
+      { id: 48, name: "이호테우해변", source: "gpt", cat: "관광지", addr: "제주 제주시 도리로 (이호일동 1665-13)", lat: 33.4979, lng: 126.4530, hours: "상시 개방", menu: "무료 입장", memo: "빨간·하얀 목마등대 포토 명소 (12/26 동선)", phone: "네이버 지도 확인" },
+      { id: 49, name: "용두암", source: "gpt", cat: "관광지", addr: "제주 제주시 용두암길 15", lat: 33.5162, lng: 126.5120, hours: "상시 개방", menu: "무료 입장", memo: "용 머리 모양 바위 · 공항 가기 전 마지막 코스 (12/26 동선)", phone: "네이버 지도 확인" },
+      { id: 50, name: "자매국수", source: "gpt", cat: "식당", addr: "제주 제주시 항골남길 46", lat: 33.4945, lng: 126.4593, hours: "09:00~18:00 (수 휴무 / BT 14:30~16:00)", menu: "고기국수, 비빔국수, 돔베고기", memo: "추천 맛집 5선 선정 · 이호일동 공항 근처 맛집", phone: "064-746-2222" },
+      { id: 51, name: "도두해녀의집", source: "gpt", cat: "식당", addr: "제주 제주시 도두항길 16", lat: 33.5064, lng: 126.4666, hours: "10:00~20:00 (BT 15:30~17:00 / LO 19:30)", menu: "전복죽, 성게미역국, 물회", memo: "공항 10분 거리 도두항 해산물 식당 (연중무휴)", phone: "네이버 지도 확인" },
+
+      // [숙소 · 2곳]
+      { id: 52, name: "골드원호텔앤스위트 (1·2일차)", short: "골드원호텔앤스위트", source: "stay", cat: "숙소", special: "stay", addr: "제주 서귀포시 이어도로 1032", lat: 33.2414, lng: 126.5117, url: "https://naver.me/5Gc2vXZU", hours: "프런트 24시간 운영", menu: "서귀포 2박 (12/23~12/25)", memo: "범섬·바다 전망 부티크 호텔 · 주차 가능", phone: "064-801-5000" },
+      { id: 53, name: "신라스테이 제주 (3일차)", short: "신라스테이 제주", source: "stay", cat: "숙소", special: "stay", addr: "제주 제주시 노연로 100", lat: 33.4859, lng: 126.4910, url: "https://naver.me/5nhdRjAK", hours: "체크인 15:00 / 체크아웃 12:00", menu: "제주시 1박 (12/25~12/26)", memo: "제주공항 인근 연동 숙소 · 마지막 날 이동 편리", phone: "064-717-9000" },
+
+      // [추가 장소 · 3곳]
+      { id: 54, name: "으뜨미", short: "으뜨미", source: "dd", cat: "식당", addr: "제주 제주시 중산간동로 2287 (송당리 중산간동로 2287)", lat: 33.4701, lng: 126.7834, url: "https://naver.me/FgE7AGQA", hours: "09:30~15:00 (LO 14:30 / 목요일 휴무)", menu: "우럭튀김 정식, 물회, 뚝배기", memo: "구좌 송당리 인기 정식 식당 · 점심 영업 위주", phone: "064-784-4820" },
+      { id: 55, name: "곽지해수욕장교육원앞주차장 (해안산책로)", short: "곽지 해안산책로 주차장", source: "dd", cat: "산책추천", addr: "제주 제주시 곽지5길 28", lat: 33.4513, lng: 126.3041, url: "https://naver.me/5Yo36b2e", hours: "상시 개방", menu: "무료 산책로 연결 (주차 거점)", memo: "애월 한담해안산책로~곽지과물해변 약 1.2km(편도 20~30분) 해안산책로 진입점", phone: "네이버 지도 확인" },
+      { id: 56, name: "화순곶자왈생태탐방숲길", short: "화순곶자왈숲길", source: "dd", cat: "산책추천", addr: "제주 서귀포시 안덕면 화순리 2045", lat: 33.2646, lng: 126.3312, url: "https://naver.me/5KZOEI9h", hours: "상시 개방", menu: "무료 입장 (A코스 1.5km, 약 30~40분)", memo: "한라산과 산방산이 보이는 곶자왈 숲길 산책 코스", phone: "064-740-6000" },
+      { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" }
+    ];
+
+    const placeById = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+    // =========================================================================
+    // 2. Day-by-Day Route Definitions
+    // =========================================================================
+    const DAYS = [
+      {
+        day: 1,
+        dateLabel: "12/23 (수)",
+        shortLabel: "12/23 수",
+        theme: "서귀포 폭포·해안 & 올레시장",
+        color: "#E86A0C",
+        stayNote: "숙박: 골드원호텔앤스위트 (1박차)",
+        stops: [
+          { id: 2, time: "오전", note: "제주 도착 · 셔틀 탑승" },
+          { id: 3, time: "오전", note: "차량 인수 및 안전 확인" },
+          { id: 31, time: "오후", note: "바다로 떨어지는 해안 폭포 관람" },
+          { id: 34, time: "오후", note: "기암절벽 & 바다 산책" },
+          { id: 35, time: "저녁", note: "은은한 야경과 산책로" },
+          { id: 52, time: "체크인", note: "짐 정리 및 휴식" },
+          { id: 36, time: "밤", note: "저녁 식사 및 시장 먹거리" }
+        ]
+      },
+      {
+        day: 2,
+        dateLabel: "12/24 (목)",
+        shortLabel: "12/24 목",
+        theme: "동백꽃 만개 & 남원 감성 하루",
+        color: "#D9414E",
+        stayNote: "숙박: 골드원호텔앤스위트 (2박차)",
+        stops: [
+          { id: 52, time: "오전", note: "호텔 출발" },
+          { id: 32, time: "오전", note: "붉은 아기동백 산책 · 포토타임" },
+          { id: 39, time: "오후", note: "동백축제 & 겨울 공원 체험" },
+          { id: 33, time: "오후", note: "계곡 산책 / 테우·조각배 확인" },
+          { id: 52, time: "저녁", note: "숙소 복귀 · 서귀포 저녁 휴식" }
+        ]
+      },
+      {
+        day: 3,
+        dateLabel: "12/25 (금)",
+        shortLabel: "12/25 금",
+        theme: "서쪽 녹차밭·애월 해안 & 제주시 이동",
+        color: "#0D9488",
+        stayNote: "숙박: 신라스테이 제주 (3박차)",
+        optional: { id: 46, note: "12/25 마지막 날! 야간 조명 21:00까지 · 무료 입장" },
+        stops: [
+          { id: 52, time: "오전", note: "체크아웃 후 서쪽으로 이동" },
+          { id: 42, time: "오전", note: "동백 숲 산책 (겨울 마감 18:00)" },
+          { id: 43, time: "오후", note: "녹차밭 뷰 & 실내 티타임" },
+          { id: 45, time: "점심", note: "갈치조림·모둠 생선구이 (BT 15:30)" },
+          { id: 44, time: "오후", note: "해안 산책로 & 노을 감상" },
+          { id: 23, time: "오후", note: "바다 앞 카페 휴식" },
+          { id: 53, time: "저녁", note: "제주시 숙소 체크인" }
+        ]
+      },
+      {
+        day: 4,
+        dateLabel: "12/26 (토)",
+        shortLabel: "12/26 토",
+        theme: "제주시 해안 드라이브 & 마무리",
+        color: "#2563EB",
+        stayNote: "출발: 제주공항 귀가",
+        stops: [
+          { id: 53, time: "오전", note: "체크아웃 (12:00 이전)" },
+          { id: 47, time: "오전", note: "무지개 방호벽 포토스팟" },
+          { id: 48, time: "오전", note: "목마등대 산책" },
+          { id: 49, time: "점심", note: "용두암 관람 & 근처 식사" },
+          { id: 3, time: "오후", note: "차량 반납 (마감 21:00)" },
+          { id: 2, time: "오후", note: "셔틀 이동 후 출발 수속" }
+        ]
+      }
+    ];
+
+    const BEST5_FOOD_IDS = [37, 41, 38, 45, 50];
+
+    const DEFAULT_CHECKLIST = [
+      { id: "c1", text: "신분증 & 운전면허증 (실물)", done: false },
+      { id: "c2", text: "항공권·모바일 탑승권 확인", done: false },
+      { id: "c3", text: "SK렌터카 예약 내역 확인", done: false },
+      { id: "c4", text: "숙소 2곳 예약 확인 (골드원·신라스테이)", done: false },
+      { id: "c5", text: "겨울 방풍 외투·목도리·장갑", done: false },
+      { id: "c6", text: "편한 운동화 (폭포·둘레길용)", done: false },
+      { id: "c7", text: "보조배터리 & 차량용 충전기", done: false },
+      { id: "c8", text: "결혼식 하객 복장·축의금 봉투", done: false },
+      { id: "c9", text: "상비약·감기약·립밤·핸드크림", done: false },
+      { id: "c10", text: "접이식 우산 / 우비", done: false }
+    ];
+
+    // Map place ID -> which days it appears in
+    const placeDaysMap = {};
+    DAYS.forEach(d => {
+      d.stops.forEach((s, idx) => {
+        if (!placeDaysMap[s.id]) placeDaysMap[s.id] = [];
+        placeDaysMap[s.id].push({ day: d.day, label: d.shortLabel, color: d.color, order: idx + 1 });
+      });
+      if (d.optional) {
+        if (!placeDaysMap[d.optional.id]) placeDaysMap[d.optional.id] = [];
+        placeDaysMap[d.optional.id].push({ day: d.day, label: d.shortLabel, color: d.color, optional: true });
+      }
+    });
+
+    // =========================================================================
+    // 3. App State
+    // =========================================================================
+    let state = {
+      activeTab: "map",
+      activeDay: "all",       // "all" or 1..4
+      mapFilter: "all",       // "all", "dd", "gpt", "stay", or category
+      selectedId: null,
+      listQuery: "",
+      listSource: "all",
+      listCat: "all",
+      activeLayer: "topo",
+      checklist: []
+    };
+
+    const STORAGE_KEY = "jeju_trip_checklist_v1";
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_CHECKLIST.map(item => ({ ...item }));
+    }
+
+    function saveChecklist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checklist));
+      } catch (e) {}
+    }
+
+    state.checklist = loadChecklist();
+
+    // =========================================================================
+    // 4. SVG Pin Icons & Styling Helpers
+    // =========================================================================
+    function getNaverUrl(p) {
+      if (p.url) return p.url;
+      return `https://map.naver.com/p/search/${encodeURIComponent(p.name + " " + p.addr)}`;
+    }
+
+    function getPinColor(p) {
+      if (p.special === "wedding") return "#E11D48";
+      if (p.special === "airport" || p.special === "car") return "#334155";
+      if (p.source === "stay") return "#7C3AED";
+      if (p.cat === "산책추천") return "#16A34A";
+      if (p.source === "gpt") return "#9CA3AF";
+      if (p.cat === "식당") return "#EA580C";
+      if (p.cat === "카페") return "#8B5E3C";
+      if (p.cat === "산책추천") return "#16A34A";
+      if (p.cat === "관광지") return "#0D9488";
+      return "#F27D16";
+    }
+
+    function getPinBorder(p) {
+      if (p.cat === "산책추천") return "#FFFFFF";
+      if (p.source === "gpt") return "#6B7280";
+      return "#FFFFFF";
+    }
+
+    function getPinSvg(p) {
+      if (p.special === "wedding") {
+        // Bride & groom / hearts wedding emblem
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M4.5 19v-2.2a3.5 3.5 0 0 1 7 0V19"/><path d="M12.5 19l1.8-6.5h3.4L19.5 19"/><path d="M12 12.2l.8-.8a1.1 1.1 0 0 1 1.6 1.5l-2.4 2.3-2.4-2.3a1.1 1.1 0 0 1 1.6-1.5l.8.8z" fill="#FFE4E6" stroke="none"/></svg>`;
+      }
+      if (p.special === "airport") {
+        return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`;
+      }
+      if (p.special === "car") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l2-5h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17" r="1.5" fill="currentColor"/><circle cx="16.5" cy="17" r="1.5" fill="currentColor"/></svg>`;
+      }
+      if (p.source === "stay") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 14h18"/><path d="M7 11h4"/><path d="M3 18v2"/><path d="M21 18v2"/></svg>`;
+      }
+      if (p.cat === "식당") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v7a2 2 0 0 0 4 0V3"/><path d="M7 10v11"/><path d="M16 3v18"/><path d="M16 3c2 0 3 2.5 3 6s-1 4-3 4"/></svg>`;
+      }
+      if (p.cat === "카페") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M6 5h8"/></svg>`;
+      }
+      if (p.cat === "산책추천") {
+        return `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13.5" cy="4.2" r="2"/><path d="M10.8 8.3l-2.6 2.8a1 1 0 1 0 1.4 1.4l1.7-1.8-.8 3.8-3.1 6.1a1.1 1.1 0 0 0 2 1l2.7-5.3 2.4 2.3.5 3.1a1.1 1.1 0 1 0 2.2-.3l-.6-3.7a1 1 0 0 0-.3-.6l-2.2-2.1.7-3.4 1.5 1.8a1 1 0 0 0 .8.4h2.1a1 1 0 1 0 0-2h-1.6l-2.3-2.8a2.2 2.2 0 0 0-3.7-.3z"/></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/></svg>`;
+    }
+
+    function getSourceBadge(p) {
+      if (p.source === "stay") return `<span class="badge badge-source-stay">숙소</span>`;
+      if (p.source === "gpt") return `<span class="badge badge-source-gpt">ChatGPT 추천</span>`;
+      return `<span class="badge badge-source-dd">딸램추천</span>`;
+    }
+
+    // =========================================================================
+    // 5. Initialize Leaflet Map with Keyless ArcGIS MapServer Tiles
+    // =========================================================================
+    const JEJU_CENTER = [33.385, 126.555];
+    const JEJU_ZOOM = 10;
+
+    const map = L.map("jeju-map", {
+      center: JEJU_CENTER,
+      zoom: JEJU_ZOOM,
+      minZoom: 9,
+      maxZoom: 18,
+      zoomControl: true
+    });
+
+    const tileLayers = {
+      topo: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri — Jeju Map",
+        maxZoom: 18
+      }),
+      street: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri",
+        maxZoom: 18
+      }),
+      sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri",
+        maxZoom: 18
+      })
+    };
+
+    tileLayers.topo.addTo(map);
+
+    const markerLayer = L.layerGroup().addTo(map);
+    const trailLayer = L.layerGroup().addTo(map);
+    const routeLayer = L.layerGroup().addTo(map);
+    const markersById = {};
+
+    // Green walking trail routes (산책추천)
+    const WALK_TRAILS = [
+      {
+        name: "애월 한담~곽지 해안산책로 (약 1.2km)",
+        color: "#16A34A",
+        coords: [
+          [33.4628, 126.3095],
+          [33.4622, 126.3082],
+          [33.4596, 126.3072],
+          [33.4568, 126.3061],
+          [33.4540, 126.3052],
+          [33.4513, 126.3041]
+        ]
+      },
+      {
+        name: "화순곶자왈생태탐방숲길 (A코스 약 1.5km)",
+        color: "#16A34A",
+        coords: [
+          [33.2646, 126.3312],
+          [33.2662, 126.3292],
+          [33.2684, 126.3304],
+          [33.2689, 126.3338],
+          [33.2666, 126.3350],
+          [33.2646, 126.3312]
+        ]
+      },
+      {
+        name: "한라산둘레길(사려니숲길)",
+        color: "#16A34A",
+        coords: [
+          [33.4079, 126.6433],
+          [33.4135, 126.6398],
+          [33.4198, 126.6352],
+          [33.4256, 126.6318],
+          [33.4310, 126.6275]
+        ]
+      },
+      {
+        name: "큰엉해안경승지 산책로",
+        color: "#16A34A",
+        coords: [
+          [33.2762, 126.7052],
+          [33.2750, 126.7082],
+          [33.2742, 126.7118],
+          [33.2751, 126.7155],
+          [33.2768, 126.7176]
+        ]
+      },
+      {
+        name: "송악산둘레길",
+        color: "#16A34A",
+        coords: [
+          [33.1995, 126.2899],
+          [33.1972, 126.2925],
+          [33.1942, 126.2918],
+          [33.1924, 126.2886],
+          [33.1939, 126.2852],
+          [33.1975, 126.2862],
+          [33.1995, 126.2899]
+        ]
+      },
+      {
+        name: "섭지코지 해안 산책로",
+        color: "#16A34A",
+        coords: [
+          [33.4285, 126.9242],
+          [33.4265, 126.9270],
+          [33.4245, 126.9298],
+          [33.4228, 126.9319],
+          [33.4215, 126.9306],
+          [33.4234, 126.9276]
+        ]
+      }
+    ];
+
+    function renderWalkTrails() {
+      trailLayer.clearLayers();
+      WALK_TRAILS.forEach(t => {
+        L.polyline(t.coords, {
+          color: "#FFFFFF",
+          weight: 6.5,
+          opacity: 0.78,
+          lineJoin: "round",
+          lineCap: "round"
+        }).addTo(trailLayer);
+        const line = L.polyline(t.coords, {
+          color: t.color,
+          weight: 3.8,
+          opacity: 0.92,
+          dashArray: "7, 5",
+          lineJoin: "round",
+          lineCap: "round"
+        }).addTo(trailLayer);
+        line.bindTooltip(`🌿 ${t.name}`, {
+          sticky: true,
+          className: "pin-label",
+          opacity: 0.96
+        });
+      });
+    }
+
+    function matchesMapFilter(p) {
+      const f = state.mapFilter;
+      if (f === "all") return true;
+      if (f === "dd" || f === "gpt" || f === "stay") return p.source === f;
+      return p.cat === f;
+    }
+
+    function renderMapMarkers() {
+      markerLayer.clearLayers();
+      routeLayer.clearLayers();
+      renderWalkTrails();
+
+      const activeDayObj = state.activeDay === "all" ? null : DAYS.find(d => d.day === Number(state.activeDay));
+      const routeOrderMap = {};
+      if (activeDayObj) {
+        activeDayObj.stops.forEach((s, idx) => {
+          if (!routeOrderMap[s.id]) routeOrderMap[s.id] = [];
+          routeOrderMap[s.id].push(idx + 1);
+        });
+      }
+
+      // Draw Route Polyline & Banner if a day is selected
+      const routeBanner = document.getElementById("route-banner");
+      if (activeDayObj) {
+        const latlngs = activeDayObj.stops.map(s => {
+          const p = placeById[s.id];
+          return [p.lat, p.lng];
+        });
+        L.polyline(latlngs, {
+          color: "#FFFFFF",
+          weight: 7,
+          opacity: 0.9,
+          lineJoin: "round",
+          lineCap: "round"
+        }).addTo(routeLayer);
+        L.polyline(latlngs, {
+          color: activeDayObj.color,
+          weight: 4,
+          opacity: 0.95,
+          dashArray: "8, 7",
+          lineJoin: "round",
+          lineCap: "round"
+        }).addTo(routeLayer);
+
+        // Optional dotted line for 12/25 Christmas Village
+        if (activeDayObj.optional) {
+          const optP = placeById[activeDayObj.optional.id];
+          const lastStop = placeById[activeDayObj.stops[activeDayObj.stops.length - 1].id];
+          L.polyline([[lastStop.lat, lastStop.lng], [optP.lat, optP.lng]], {
+            color: "#D9414E",
+            weight: 2.5,
+            dashArray: "4, 6",
+            opacity: 0.8
+          }).addTo(routeLayer);
+        }
+
+        document.getElementById("route-banner-title").innerHTML = `<span class="dot" style="background:${activeDayObj.color}"></span>${activeDayObj.dateLabel} · ${activeDayObj.theme}`;
+        const stopNames = activeDayObj.stops.map((s, i) => `${i + 1}.${placeById[s.id].short || placeById[s.id].name}`).join(" → ");
+        document.getElementById("route-banner-stops").textContent = stopNames;
+        routeBanner.classList.add("visible");
+      } else {
+        routeBanner.classList.remove("visible");
+      }
+
+      // Draw Place Pins
+      PLACES.forEach(p => {
+        const isInRoute = activeDayObj && (routeOrderMap[p.id] || (activeDayObj.optional && activeDayObj.optional.id === p.id));
+        const visibleByFilter = matchesMapFilter(p);
+        if (!visibleByFilter && !isInRoute) return;
+
+        const isSelected = state.selectedId === p.id;
+        const dimmed = activeDayObj && !isInRoute;
+        const isSpecial = !!p.special;
+        const size = isSpecial ? 34 : 28;
+        const bg = getPinColor(p);
+        const border = getPinBorder(p);
+
+        let badgeHtml = "";
+        if (activeDayObj && routeOrderMap[p.id]) {
+          const numText = routeOrderMap[p.id].join("·");
+          badgeHtml = `<span class="route-num-badge" style="background:${activeDayObj.color}">${numText}</span>`;
+        } else if (activeDayObj && activeDayObj.optional && activeDayObj.optional.id === p.id) {
+          badgeHtml = `<span class="route-num-badge" style="background:#DC2626">선택</span>`;
+        }
+
+        const iconHtml = `
+          <div class="jeju-pin ${isSpecial ? "special" : ""} ${isSelected ? "selected" : ""} ${dimmed ? "dimmed" : ""}"
+               style="background:${bg};border-color:${border};">
+            ${getPinSvg(p)}
+            ${badgeHtml}
+          </div>
+        `;
+
+        const icon = L.divIcon({
+          className: "jeju-pin-wrap",
+          html: iconHtml,
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2]
+        });
+
+        const zOffset = isSelected ? 1000 : isInRoute ? 500 : isSpecial ? 300 : p.source === "dd" ? 150 : 50;
+        const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: zOffset });
+
+        marker.bindTooltip(p.short || p.name, {
+          direction: "top",
+          offset: [0, -size / 2 - 2],
+          className: "pin-label",
+          opacity: 0.96
+        });
+
+        marker.on("click", () => {
+          openDetailSheet(p.id, false);
+        });
+
+        marker.addTo(markerLayer);
+        markersById[p.id] = marker;
+      });
+    }
+
+    function fitDayRoute(dayNum) {
+      if (dayNum === "all") {
+        map.flyTo(JEJU_CENTER, JEJU_ZOOM, { duration: 0.45 });
+        return;
+      }
+      const d = DAYS.find(x => x.day === Number(dayNum));
+      if (!d) return;
+      const pts = d.stops.map(s => [placeById[s.id].lat, placeById[s.id].lng]);
+      if (d.optional) pts.push([placeById[d.optional.id].lat, placeById[d.optional.id].lng]);
+      const bounds = L.latLngBounds(pts);
+      map.flyToBounds(bounds, { padding: [46, 56], maxZoom: 13, duration: 0.5 });
+    }
+
+    // =========================================================================
+    // 6. Detail Bottom Sheet
+    // =========================================================================
+    function openDetailSheet(id, panToPin = true) {
+      const p = placeById[id];
+      if (!p) return;
+      state.selectedId = id;
+      renderMapMarkers();
+
+      const badges = [
+        getSourceBadge(p),
+        `<span class="badge badge-cat">${p.cat}</span>`
+      ];
+      if (placeDaysMap[p.id]) {
+        placeDaysMap[p.id].forEach(info => {
+          if (info.optional) {
+            badges.push(`<span class="badge badge-opt">${info.label} 선택</span>`);
+          } else {
+            badges.push(`<span class="badge badge-day" style="background:${info.color}">${info.label} · ${info.order}번</span>`);
+          }
+        });
+      }
+
+      document.getElementById("sheet-badges").innerHTML = badges.join("");
+      document.getElementById("sheet-title").textContent = p.name;
+
+      document.getElementById("sheet-body").innerHTML = `
+        <div class="info-grid">
+          <div class="info-label">주소</div><div class="info-val">${p.addr}</div>
+          <div class="info-label">운영시간</div><div class="info-val">${p.hours || "방문 전 네이버 지도 확인"}</div>
+          <div class="info-label">메뉴/입장료</div><div class="info-val">${p.menu || "네이버 지도 확인"}</div>
+          <div class="info-label">전화번호</div><div class="info-val">${p.phone && /\d/.test(p.phone) ? `<a href="tel:${p.phone.replace(/[^0-9]/g, "")}">${p.phone}</a>` : (p.phone || "네이버 지도 확인")}</div>
+          <div class="info-label">메모</div><div class="info-val">${p.memo || "-"}</div>
+        </div>
+      `;
+
+      const naverUrl = getNaverUrl(p);
+      let actionsHtml = `
+        <a class="btn-primary" href="${naverUrl}" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="external-link" style="width:14px;height:14px;"></i>네이버 지도 열기
+        </a>
+        <button class="btn-secondary" id="btn-zoom-pin">
+          <i data-lucide="zoom-in" style="width:14px;height:14px;"></i>지도에서 크게 보기
+        </button>
+      `;
+      if (p.blog) {
+        actionsHtml += `
+          <a class="btn-blog" href="${p.blog}" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="book-open" style="width:14px;height:14px;"></i>참고 블로그
+          </a>
+        `;
+      }
+      document.getElementById("sheet-actions").innerHTML = actionsHtml;
+      document.getElementById("btn-zoom-pin").addEventListener("click", () => {
+        map.flyTo([p.lat, p.lng], 15, { duration: 0.45 });
+      });
+
+      document.getElementById("detail-sheet").classList.add("open");
+      if (panToPin) {
+        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 13), { duration: 0.45 });
+      }
+      lucide.createIcons();
+    }
+
+    function closeDetailSheet() {
+      state.selectedId = null;
+      document.getElementById("detail-sheet").classList.remove("open");
+      renderMapMarkers();
+    }
+
+    // =========================================================================
+    // 7. Jump to Map Helper
+    // =========================================================================
+    function jumpToPlace(id, dayToShow = null) {
+      switchTab("map");
+      if (dayToShow !== null) {
+        setActiveDay(dayToShow, false);
+      } else {
+        state.mapFilter = "all";
+        updateChipActive("#map-cat-bar", "[data-filter='all']");
+      }
+      setTimeout(() => {
+        map.invalidateSize();
+        openDetailSheet(id, true);
+      }, 60);
+    }
+
+    // =========================================================================
+    // 8. Full List View Renderer
+    // =========================================================================
+    function renderListView() {
+      const q = state.listQuery.trim().toLowerCase();
+      const filtered = PLACES.filter(p => {
+        if (state.listSource !== "all" && p.source !== state.listSource) return false;
+        if (state.listCat !== "all" && p.cat !== state.listCat) return false;
+        if (q) {
+          const hay = `${p.name} ${p.addr} ${p.menu} ${p.memo} ${p.cat}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("list-count").textContent = `표시 중: ${filtered.length}곳 / 전체 ${PLACES.length}곳`;
+
+      const grid = document.getElementById("place-grid");
+      grid.innerHTML = filtered.map(p => `
+        <article class="place-card" data-id="${p.id}">
+          <div class="place-card-top">
+            <div class="place-card-name">${p.name}</div>
+            ${getSourceBadge(p)}
+          </div>
+          <div class="place-card-addr">${p.addr}</div>
+          <div class="place-card-meta">${p.menu} · ${p.memo}</div>
+          <div class="place-card-footer">
+            <span style="color:${getPinColor(p)};font-weight:700;">● ${p.cat}</span>
+            <a class="mini-link" href="${getNaverUrl(p)}" target="_blank" rel="noopener noreferrer" data-stop-card="true">네이버 지도 ↗</a>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".place-card").forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-stop-card]")) return;
+          jumpToPlace(Number(card.dataset.id));
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. Schedule & Checklist View Renderer
+    // =========================================================================
+    function renderScheduleView() {
+      const daysContainer = document.getElementById("schedule-days");
+      daysContainer.innerHTML = DAYS.map(d => {
+        const rowsHtml = d.stops.map((s, idx) => {
+          const p = placeById[s.id];
+          return `
+            <div class="tl-row">
+              <span class="tl-num" style="background:${d.color}">${idx + 1}</span>
+              <span class="tl-time">${s.time}</span>
+              <div>
+                <button class="tl-place-link" data-jump-id="${p.id}" data-jump-day="${d.day}">${p.short || p.name}</button>
+                <div class="tl-note">${s.note}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        let optHtml = "";
+        if (d.optional) {
+          const op = placeById[d.optional.id];
+          optHtml = `
+            <div class="tl-optional">
+              <span class="badge badge-opt">선택 코스</span>
+              <button class="tl-place-link" data-jump-id="${op.id}" data-jump-day="${d.day}">${op.name}</button>
+              <span style="font-size:11.5px;color:#7F1D1D;">${d.optional.note}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="day-card">
+            <div class="day-card-header">
+              <div class="day-heading">
+                <span class="day-pill" style="background:${d.color}">${d.dateLabel}</span>
+                <span class="day-theme">${d.theme}</span>
+              </div>
+              <button class="view-route-btn" style="background:${d.color}" data-route-day="${d.day}">
+                <i data-lucide="map-pin" style="width:12px;height:12px;"></i>지도에서 경로 보기
+              </button>
+            </div>
+            <div class="timeline">
+              ${rowsHtml}
+              ${optHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      daysContainer.querySelectorAll("[data-route-day]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dayNum = Number(btn.dataset.routeDay);
+          switchTab("map");
+          setActiveDay(dayNum, true);
+        });
+      });
+
+      daysContainer.querySelectorAll("[data-jump-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          jumpToPlace(Number(btn.dataset.jumpId), Number(btn.dataset.jumpDay));
+        });
+      });
+
+      // Best 5 Restaurants
+      const food5 = document.getElementById("food5-grid");
+      food5.innerHTML = BEST5_FOOD_IDS.map(id => {
+        const p = placeById[id];
+        return `
+          <div class="food5-card" data-food-id="${p.id}">
+            <div class="food5-name">${p.name}</div>
+            <div class="food5-menu">${p.menu}</div>
+            <div class="food5-meta">${p.hours}</div>
+          </div>
+        `;
+      }).join("");
+
+      food5.querySelectorAll(".food5-card").forEach(card => {
+        card.addEventListener("click", () => jumpToPlace(Number(card.dataset.foodId)));
+      });
+
+      renderChecklist();
+      lucide.createIcons();
+    }
+
+    function renderChecklist() {
+      const total = state.checklist.length;
+      const done = state.checklist.filter(i => i.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById("check-bar-fill").style.width = `${pct}%`;
+      document.getElementById("check-pct").textContent = `${done} / ${total} (${pct}%)`;
+
+      const listEl = document.getElementById("check-list");
+      listEl.innerHTML = state.checklist.map(item => `
+        <label class="check-item ${item.done ? "done" : ""}" data-cid="${item.id}">
+          <input type="checkbox" ${item.done ? "checked" : ""} />
+          <span>${item.text}</span>
+          <button type="button" class="check-del" title="삭제" data-del-id="${item.id}">×</button>
+        </label>
+      `).join("");
+
+      listEl.querySelectorAll(".check-item input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const cid = cb.closest(".check-item").dataset.cid;
+          const target = state.checklist.find(i => i.id === cid);
+          if (target) target.done = cb.checked;
+          saveChecklist();
+          renderChecklist();
+        });
+      });
+
+      listEl.querySelectorAll(".check-del").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const delId = btn.dataset.delId;
+          state.checklist = state.checklist.filter(i => i.id !== delId);
+          saveChecklist();
+          renderChecklist();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 10. UI Control Wiring
+    // =========================================================================
+    function updateChipActive(containerSel, activeSel) {
+      document.querySelectorAll(`${containerSel} .pill-chip`).forEach(b => b.classList.remove("active"));
+      const el = document.querySelector(`${containerSel} ${activeSel}`);
+      if (el) el.classList.add("active");
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".view-panel").forEach(v => {
+        v.classList.toggle("active", v.id === `view-${tabName}`);
+      });
+      if (tabName === "map") {
+        setTimeout(() => map.invalidateSize(), 50);
+      }
+    }
+
+    function setActiveDay(dayVal, doFit = true) {
+      state.activeDay = dayVal;
+      updateChipActive("#route-bar", `[data-day='${dayVal}']`);
+      renderMapMarkers();
+      if (doFit) {
+        setTimeout(() => {
+          map.invalidateSize();
+          fitDayRoute(dayVal);
+        }, 50);
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("#route-bar .route-day").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.day === "all" ? "all" : Number(btn.dataset.day);
+        setActiveDay(val, true);
+      });
+    });
+
+    document.querySelectorAll("#map-cat-bar .pill-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mapFilter = btn.dataset.filter;
+        updateChipActive("#map-cat-bar", `[data-filter='${btn.dataset.filter}']`);
+        renderMapMarkers();
+      });
+    });
+
+    document.querySelectorAll(".layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.layer;
+        if (state.activeLayer === next) return;
+        map.removeLayer(tileLayers[state.activeLayer]);
+        tileLayers[next].addTo(map);
+        state.activeLayer = next;
+        document.querySelectorAll(".layer-btn").forEach(b => b.classList.toggle("active", b.dataset.layer === next));
+      });
+    });
+
+    document.getElementById("btn-fit-jeju").addEventListener("click", () => {
+      fitDayRoute("all");
+    });
+
+    document.getElementById("legend-toggle").addEventListener("click", () => {
+      const card = document.getElementById("legend-card");
+      card.classList.toggle("collapsed");
+      document.getElementById("legend-arrow").textContent = card.classList.contains("collapsed") ? "▾" : "▴";
+    });
+
+    document.getElementById("sheet-close").addEventListener("click", closeDetailSheet);
+
+    // List filters
+    document.getElementById("list-search").addEventListener("input", (e) => {
+      state.listQuery = e.target.value;
+      renderListView();
+    });
+
+    document.querySelectorAll("#list-source-bar .pill-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.listSource = btn.dataset.source;
+        updateChipActive("#list-source-bar", `[data-source='${btn.dataset.source}']`);
+        renderListView();
+      });
+    });
+
+    document.querySelectorAll("#list-cat-bar .pill-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.listCat = btn.dataset.cat;
+        updateChipActive("#list-cat-bar", `[data-cat='${btn.dataset.cat}']`);
+        renderListView();
+      });
+    });
+
+    // Checklist add/reset
+    function addChecklistItem() {
+      const input = document.getElementById("check-new-input");
+      const val = input.value.trim();
+      if (!val) return;
+      state.checklist.push({ id: "c_" + Date.now(), text: val, done: false });
+      input.value = "";
+      saveChecklist();
+      renderChecklist();
+    }
+
+    document.getElementById("check-add-btn").addEventListener("click", addChecklistItem);
+    document.getElementById("check-new-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addChecklistItem();
+    });
+    document.getElementById("check-reset-btn").addEventListener("click", () => {
+      state.checklist = DEFAULT_CHECKLIST.map(item => ({ ...item }));
+      saveChecklist();
+      renderChecklist();
+    });
+
+    // Initial render
+    renderMapMarkers();
+    renderListView();
+    renderScheduleView();
+    lucide.createIcons();
+    window.addEventListener("resize", () => map.invalidateSize());
+  </script>
+</body>
+</html>
