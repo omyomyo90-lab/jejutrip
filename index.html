@@ -27,6 +27,7 @@
       --cafe: #8B5E3C;
       --sight: #0D9488;
       --walk: #16A34A;
+      --sbux: #00704A;
       --wedding: #E11D48;
       --transit: #334155;
       --gpt: #9CA3AF;
@@ -600,6 +601,7 @@
     .badge-source-dd { background: var(--tangerine-soft); color: var(--tangerine-dark); }
     .badge-source-gpt { background: #F3F4F6; color: #4B5563; }
     .badge-source-stay { background: #F3E8FF; color: #6D28D9; }
+    .badge-source-sbux { background: #E6F4EF; color: #00704A; border: 1px solid #9AD1BD; }
     .badge-cat { background: #FFF7ED; color: #7C2D12; border: 1px solid #FED7AA; }
     .badge-day { color: #FFFFFF; }
     .badge-opt { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
@@ -1372,7 +1374,7 @@
           <i data-lucide="map"></i><span>지도</span>
         </button>
         <button class="tab-btn" data-tab="list" id="tab-btn-list">
-          <i data-lucide="list"></i><span>전체 리스트 (57)</span>
+          <i data-lucide="list"></i><span>전체 리스트 (93)</span>
         </button>
         <button class="tab-btn" data-tab="schedule" id="tab-btn-schedule">
           <i data-lucide="calendar-days"></i><span>일정·경로</span>
@@ -1387,7 +1389,7 @@
           <!-- Slim Route Day Bar -->
           <div class="strip-scroll" id="route-bar">
             <span class="strip-label">동선</span>
-            <button class="pill-chip route-day active" data-day="all">전체 57</button>
+            <button class="pill-chip route-day active" data-day="all">전체 93</button>
             <button class="pill-chip route-day" data-day="1"><span class="dot" style="background:var(--day1)"></span>12/23 수</button>
             <button class="pill-chip route-day" data-day="2"><span class="dot" style="background:var(--day2)"></span>12/24 목</button>
             <button class="pill-chip route-day" data-day="3"><span class="dot" style="background:var(--day3)"></span>12/25 금</button>
@@ -1400,11 +1402,11 @@
             <button class="pill-chip" data-filter="산책추천"><span class="dot" style="background:var(--walk)"></span>산책추천 7</button>
             <button class="pill-chip" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
             <button class="pill-chip" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
+            <button class="pill-chip" data-filter="스타벅스"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
             <button class="pill-chip" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
             <button class="pill-chip" data-filter="이동·예식"><span class="dot" style="background:var(--wedding)"></span>이동·예식</button>
             <button class="pill-chip" data-filter="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
             <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 34</button>
-            <button class="pill-chip" data-filter="gpt"><span class="dot" style="background:var(--gpt)"></span>ChatGPT 21</button>
           </div>
         </div>
 
@@ -1442,7 +1444,8 @@
                 <div class="legend-item"><span class="dot" style="background:var(--wedding)"></span>헤리티크제주 (결혼식장)</div>
                 <div class="legend-item"><span class="dot" style="background:var(--transit)"></span>제주공항 / SK렌터카</div>
                 <div class="legend-item"><span class="dot" style="background:var(--stay)"></span>숙소 · 침대 아이콘 (2)</div>
-                <div class="legend-item"><span class="dot" style="background:var(--gpt);border:1px solid var(--gpt-border)"></span>ChatGPT 추천 (21)</div>
+                <div class="legend-item"><span class="dot" style="background:var(--sbux)"></span>스타벅스 (36) · 스벅 아이콘</div>
+                <div class="legend-item"><span class="dot" style="background:var(--gpt);border:1px solid var(--gpt-border)"></span>추가 장소 (회색 핀 유지)</div>
               </div>
             </div>
           </div>
@@ -1474,10 +1477,10 @@
           </div>
           <div class="filter-panel">
             <div class="strip-scroll" id="list-source-bar">
-              <span class="strip-label">출처</span>
-              <button class="pill-chip active" data-source="all">전체 57</button>
+              <span class="strip-label">구분</span>
+              <button class="pill-chip active" data-source="all">전체 93</button>
               <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 34</button>
-              <button class="pill-chip" data-source="gpt"><span class="dot" style="background:var(--gpt)"></span>ChatGPT 추천 21</button>
+              <button class="pill-chip" data-source="sbux"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
               <button class="pill-chip" data-source="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
             </div>
             <div class="strip-scroll" id="list-cat-bar">
@@ -1486,6 +1489,7 @@
               <button class="pill-chip" data-cat="산책추천">산책추천</button>
               <button class="pill-chip" data-cat="식당">식당</button>
               <button class="pill-chip" data-cat="카페">카페</button>
+              <button class="pill-chip" data-cat="스타벅스">스타벅스</button>
               <button class="pill-chip" data-cat="관광지">관광지</button>
               <button class="pill-chip" data-cat="이동·예식">이동·예식</button>
               <button class="pill-chip" data-cat="숙소">숙소</button>
@@ -1604,7 +1608,46 @@
       { id: 54, name: "으뜨미", short: "으뜨미", source: "dd", cat: "식당", addr: "제주 제주시 중산간동로 2287 (송당리 중산간동로 2287)", lat: 33.4701, lng: 126.7834, url: "https://naver.me/FgE7AGQA", hours: "09:30~15:00 (LO 14:30 / 목요일 휴무)", menu: "우럭튀김 정식, 물회, 뚝배기", memo: "구좌 송당리 인기 정식 식당 · 점심 영업 위주", phone: "064-784-4820" },
       { id: 55, name: "곽지해수욕장교육원앞주차장 (해안산책로)", short: "곽지 해안산책로 주차장", source: "dd", cat: "산책추천", addr: "제주 제주시 곽지5길 28", lat: 33.4513, lng: 126.3041, url: "https://naver.me/5Yo36b2e", hours: "상시 개방", menu: "무료 산책로 연결 (주차 거점)", memo: "애월 한담해안산책로~곽지과물해변 약 1.2km(편도 20~30분) 해안산책로 진입점", phone: "네이버 지도 확인" },
       { id: 56, name: "화순곶자왈생태탐방숲길", short: "화순곶자왈숲길", source: "dd", cat: "산책추천", addr: "제주 서귀포시 안덕면 화순리 2045", lat: 33.2646, lng: 126.3312, url: "https://naver.me/5KZOEI9h", hours: "상시 개방", menu: "무료 입장 (A코스 1.5km, 약 30~40분)", memo: "한라산과 산방산이 보이는 곶자왈 숲길 산책 코스", phone: "064-740-6000" },
-      { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" }
+      { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" },
+      // [스타벅스 · 36곳]
+      // 서귀포시 (13곳)
+      { id: 101, name: "스타벅스 서귀포DT점", short: "스벅 서귀포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 11 (강정동)", lat: 33.2498, lng: 126.5067, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포월드컵경기장·이마트 인근", phone: "1522-3232" },
+      { id: 102, name: "스타벅스 서귀포토평DT점", short: "스벅 토평DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주동로 8516 (토평동)", lat: 33.2586, lng: 126.5882, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포 동쪽 이동 길목", phone: "1522-3232" },
+      { id: 103, name: "스타벅스 서귀포올레점", short: "스벅 서귀포올레", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 중정로 69 (서귀동)", lat: 33.2478, lng: 126.5637, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "서귀포매일올레시장 바로 근처 도심 매장", phone: "1522-3232" },
+      { id: 104, name: "스타벅스 성산일출봉점", short: "스벅 성산일출봉", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일출로 284-5 (성산읍 성산리)", lat: 33.4622, lng: 126.9351, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "성산일출봉 입구 옆 · 공영주차장 이용 편리", phone: "1522-3232" },
+      { id: 105, name: "스타벅스 제주서귀포남원DT점", short: "스벅 남원DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주동로 7129 (남원읍 남원리)", lat: 33.2810, lng: 126.7186, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 위미/큰엉/남원 이동 시 편리", phone: "1522-3232" },
+      { id: 106, name: "스타벅스 제주성산DT점", short: "스벅 성산DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일출로 80 (성산읍 고성리)", lat: 33.4486, lng: 126.9158, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 성산리 진입 남쪽 길목", phone: "1522-3232" },
+      { id: 107, name: "스타벅스 제주송악산점", short: "스벅 송악산", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 형제해안로 322 (대정읍 상모리)", lat: 33.2007, lng: 126.2904, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "대한민국 최남단 스타벅스 · 송악산·바다 전망", phone: "1522-3232" },
+      { id: 108, name: "스타벅스 제주신화월드R점", short: "스벅 신화월드R", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 신화역사로304번길 38 B1-29", lat: 33.3069, lng: 126.3177, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "리저브(R) 커피, 제주 한정 음료", memo: "제주도 1호 리저브 매장 · 오설록 인근", phone: "1522-3232" },
+      { id: 109, name: "스타벅스 제주에듀시티점", short: "스벅 에듀시티", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 에듀시티로 36 (대정읍 보성리)", lat: 33.2856, lng: 126.2775, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "영어교육도시 내 매장", phone: "1522-3232" },
+      { id: 110, name: "스타벅스 제주중문DT점", short: "스벅 중문DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 천제연로 95 (색달동)", lat: 33.2528, lng: 126.4222, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 중문관광단지 진입 직전", phone: "1522-3232" },
+      { id: 111, name: "스타벅스 제주중문점", short: "스벅 중문", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 중문관광로110번길 32 (색달동)", lat: 33.2498, lng: 126.4162, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "중문관광단지 내 · 독특한 테마 외관", phone: "1522-3232" },
+      { id: 112, name: "스타벅스 모슬포DT점", short: "스벅 모슬포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 2549 (하모리)", lat: 33.2248, lng: 126.2588, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서남부 모슬포 거점", phone: "1522-3232" },
+      { id: 113, name: "스타벅스 그랜드조선제주점", short: "스벅 그랜드조선", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 중문관광로72번길 60 (색달동)", lat: 33.2468, lng: 126.4126, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 베이커리", memo: "중문 그랜드 조선 제주 내 매장", phone: "1522-3232" },
+      // 제주시 (23곳)
+      { id: 114, name: "스타벅스 신제주이마트점", short: "스벅 신제주이마트", source: "sbux", cat: "스타벅스", addr: "제주 제주시 1100로 3348 (노형동)", lat: 33.4852, lng: 126.4804, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "이마트 신제주점 1층 · 주차 편리", phone: "1522-3232" },
+      { id: 115, name: "스타벅스 제주공항DT점", short: "스벅 공항DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 서광로 83 (용담2동)", lat: 33.5015, lng: 126.4958, hours: "07:30~21:00 (방문 전 확인)", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 공항 인근 오라오거리", phone: "1522-3232" },
+      { id: 116, name: "스타벅스 제주노형점", short: "스벅 노형", source: "sbux", cat: "스타벅스", addr: "제주 제주시 도령로 27 (노형동)", lat: 33.4864, lng: 126.4832, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "노형오거리 · 신라스테이 제주 인근", phone: "1522-3232" },
+      { id: 117, name: "스타벅스 제주노형로점", short: "스벅 노형로", source: "sbux", cat: "스타벅스", addr: "제주 제주시 노형로 376 (노형동)", lat: 33.4820, lng: 126.4765, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "노형동 도심 매장", phone: "1522-3232" },
+      { id: 118, name: "스타벅스 제주노형DT점", short: "스벅 노형DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 월랑로 68 (노형동)", lat: 33.4888, lng: 126.4756, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 노형/연동 인근", phone: "1522-3232" },
+      { id: 119, name: "스타벅스 제주도남DT점", short: "스벅 도남DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 연북로 394 (도남동)", lat: 33.4822, lng: 126.5284, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 연북로 동서 연결 길목", phone: "1522-3232" },
+      { id: 120, name: "스타벅스 제주삼화DT점", short: "스벅 삼화DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 연삼로 884 (도련1동)", lat: 33.5112, lng: 126.5784, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 동부 이동 길목", phone: "1522-3232" },
+      { id: 121, name: "스타벅스 제주서해안로DT점", short: "스벅 서해안로DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 서해안로 624 (용담3동)", lat: 33.5179, lng: 126.5076, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 용두암·서해안로 바다 뷰", phone: "1522-3232" },
+      { id: 122, name: "스타벅스 제주시청점", short: "스벅 시청", source: "sbux", cat: "스타벅스", addr: "제주 제주시 중앙로 215 (이도동)", lat: 33.4998, lng: 126.5298, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "제주시청 인근 도심 매장", phone: "1522-3232" },
+      { id: 123, name: "스타벅스 제주애월DT점", short: "스벅 애월DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 애월읍 애월해안로 376 (고내리)", lat: 33.4718, lng: 126.3514, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 2층 테라스 오션뷰 명소", phone: "1522-3232" },
+      { id: 124, name: "스타벅스 제주외도DT점", short: "스벅 외도DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 일주서로 7306 (외도1동)", lat: 33.4892, lng: 126.4258, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 2층 높은 층고 & 전용 주차장", phone: "1522-3232" },
+      { id: 125, name: "스타벅스 제주일도DT점", short: "스벅 일도DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 동광로 130 (일도2동)", lat: 33.5056, lng: 126.5396, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 동광로 매장", phone: "1522-3232" },
+      { id: 126, name: "스타벅스 제주용담DT점", short: "스벅 용담DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 서해안로 380 (용담3동)", lat: 33.5161, lng: 126.4867, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 공항 근처 오션뷰 카페거리", phone: "1522-3232" },
+      { id: 127, name: "스타벅스 제주칠성점", short: "스벅 칠성", source: "sbux", cat: "스타벅스", addr: "제주 제주시 관덕로 55 (일도1동)", lat: 33.5142, lng: 126.5256, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "동문시장·관덕정·칠성로 구도심 인근", phone: "1522-3232" },
+      { id: 128, name: "스타벅스 제주한라수목원DT점", short: "스벅 한라수목원DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 수목원서길 3-5 (노형동)", lat: 33.4702, lng: 126.4894, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 한라수목원 인근", phone: "1522-3232" },
+      { id: 129, name: "스타벅스 제주협재점", short: "스벅 협재", source: "sbux", cat: "스타벅스", addr: "제주 제주시 한림로 337 (협재리)", lat: 33.3948, lng: 126.2412, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "협재해수욕장 바로 근처", phone: "1522-3232" },
+      { id: 130, name: "스타벅스 더제주송당파크R점", short: "스벅 송당파크R", source: "sbux", cat: "스타벅스", addr: "제주 제주시 구좌읍 비자림로 1189 (송당리)", lat: 33.4611, lng: 126.7745, hours: "매일 09:00~20:00", menu: "리저브·특화 음료/푸드 (일반 아메리카노 미판매)", memo: "약 3만 평 동화마을 내 초대형 특화 매장 · 겨울 뷰 명소", phone: "1522-3232" },
+      { id: 131, name: "스타벅스 제주세화DT점", short: "스벅 세화DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 구좌읍 일주동로 3121 (세화리)", lat: 33.5244, lng: 126.8588, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 세화해변 인근", phone: "1522-3232" },
+      { id: 132, name: "스타벅스 제주한담해변DT점", short: "스벅 한담해변DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 애월읍 일주서로 6142 (애월리)", lat: 33.4586, lng: 126.3121, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 애월 한담해안산책로 인근 (12/25)", phone: "1522-3232" },
+      { id: 133, name: "스타벅스 제주평화로DT점", short: "스벅 평화로DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 노형로 37 (해안동)", lat: 33.4618, lng: 126.4534, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 평화로 진입 길목", phone: "1522-3232" },
+      { id: 134, name: "스타벅스 제주금악DT점", short: "스벅 금악DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 한림읍 평화로 1360-2 (금악리)", lat: 33.3622, lng: 126.3192, hours: "매일 07:00~20:00", menu: "커피, 제주 한정 음료·푸드", memo: "제주 최대 규모 야외 좌석 · 현무암 돌담 특화 DT", phone: "1522-3232" },
+      { id: 135, name: "스타벅스 제주함덕해변점", short: "스벅 함덕해변", source: "sbux", cat: "스타벅스", addr: "제주 제주시 조천읍 조함해안로 526 (함덕리)", lat: 33.5432, lng: 126.6708, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "함덕해수욕장 앞 바다 전망", phone: "1522-3232" },
+      { id: 136, name: "스타벅스 제주쉐라톤점", short: "스벅 쉐라톤", source: "sbux", cat: "스타벅스", addr: "제주 제주시 탑동로 66 (삼도2동)", lat: 33.5180, lng: 126.5198, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "탑동 해안광장 인근", phone: "1522-3232" }
     ];
 
     const placeById = Object.fromEntries(PLACES.map(p => [p.id, p]));
@@ -1617,12 +1660,14 @@
         day: 1,
         dateLabel: "12/23 (수)",
         shortLabel: "12/23 수",
-        theme: "서귀포 폭포·해안 & 올레시장",
+        theme: "한담해안·첫마을 메밀 & 서귀포 폭포·올레시장",
         color: "#E86A0C",
         stayNote: "숙박: 골드원호텔앤스위트 (1박차)",
         stops: [
           { id: 2, time: "오전", note: "제주 도착 · 셔틀 탑승" },
           { id: 3, time: "오전", note: "차량 인수 및 안전 확인" },
+          { id: 44, time: "오전", note: "애월 한담해안산책로 경유·산책" },
+          { id: 5, time: "점심", note: "메밀 비비작작면·들기름메밀면" },
           { id: 31, time: "오후", note: "바다로 떨어지는 해안 폭포 관람" },
           { id: 34, time: "오후", note: "기암절벽 & 바다 산책" },
           { id: 35, time: "저녁", note: "은은한 야경과 산책로" },
@@ -1758,6 +1803,7 @@
       if (p.special === "wedding") return "#E11D48";
       if (p.special === "airport" || p.special === "car") return "#334155";
       if (p.source === "stay") return "#7C3AED";
+      if (p.source === "sbux") return "#00704A";
       if (p.cat === "산책추천") return "#16A34A";
       if (p.source === "gpt") return "#9CA3AF";
       if (p.cat === "식당") return "#EA580C";
@@ -1787,6 +1833,9 @@
       if (p.source === "stay") {
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 14h18"/><path d="M7 11h4"/><path d="M3 18v2"/><path d="M21 18v2"/></svg>`;
       }
+      if (p.source === "sbux") {
+        return `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="#FFFFFF" stroke-width="1.8"/><path d="M12 5.4l1.7 3.6 3.9.5-2.9 2.7.7 3.9L12 14.2 8.6 16.1l.7-3.9-2.9-2.7 3.9-.5L12 5.4z" fill="#FFFFFF"/></svg>`;
+      }
       if (p.cat === "식당") {
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v7a2 2 0 0 0 4 0V3"/><path d="M7 10v11"/><path d="M16 3v18"/><path d="M16 3c2 0 3 2.5 3 6s-1 4-3 4"/></svg>`;
       }
@@ -1801,7 +1850,8 @@
 
     function getSourceBadge(p) {
       if (p.source === "stay") return `<span class="badge badge-source-stay">숙소</span>`;
-      if (p.source === "gpt") return `<span class="badge badge-source-gpt">ChatGPT 추천</span>`;
+      if (p.source === "sbux") return `<span class="badge badge-source-sbux">스타벅스</span>`;
+      if (p.source === "gpt") return `<span class="badge badge-source-gpt">${p.cat}</span>`;
       return `<span class="badge badge-source-dd">딸램추천</span>`;
     }
 
