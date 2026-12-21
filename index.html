@@ -1213,6 +1213,107 @@
       border-radius: 6px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
+    .leaflet-tooltip.pin-label-perm {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(35, 31, 32, 0.14);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .leaflet-tooltip.pin-label-perm::before {
+      display: none;
+    }
+
+    /* Blinking current location marker */
+    .user-loc-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .user-loc-dot {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2563EB;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.55);
+    }
+
+    .user-loc-dot::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.28);
+      animation: loc-pulse 1.6s ease-out infinite;
+    }
+
+    @keyframes loc-pulse {
+      0% { transform: scale(0.45); opacity: 0.95; }
+      75% { transform: scale(1.65); opacity: 0.08; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .map-fit-btn.loc-active {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #1D4ED8;
+    }
+
+    .eta-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      color: #1E3A8A;
+      font-weight: 700;
+      align-items: center;
+    }
+
+    .eta-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #3B82F6;
+      margin-left: auto;
+    }
+
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(35, 31, 32, 0.92);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -1285,6 +1386,9 @@
             </div>
             <button class="map-fit-btn" id="btn-fit-jeju">
               <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>제주 전체 보기
+            </button>
+            <button class="map-fit-btn" id="btn-my-loc">
+              <i data-lucide="crosshair" style="width:12px;height:12px;"></i><span id="my-loc-label">내 위치</span>
             </button>
             <div class="legend-card collapsed" id="legend-card">
               <button class="legend-toggle" id="legend-toggle">
@@ -1391,6 +1495,7 @@
       </section>
     </main>
   </div>
+  <div class="toast-msg" id="toast-msg"></div>
 
   <script>
     // =========================================================================
@@ -1577,6 +1682,8 @@
       listSource: "all",
       listCat: "all",
       activeLayer: "topo",
+      userLoc: null,
+      watchId: null,
       checklist: []
     };
 
@@ -1693,7 +1800,90 @@
     const markerLayer = L.layerGroup().addTo(map);
     const trailLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
+    const userLocLayer = L.layerGroup().addTo(map);
     const markersById = {};
+    const LABEL_ZOOM_THRESHOLD = 12;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDuration(mins) {
+      const m = Math.max(1, Math.round(mins));
+      if (m < 60) return `약 ${m}분`;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      return r > 0 ? `약 ${h}시간 ${r}분` : `약 ${h}시간`;
+    }
+
+    function renderUserLocation() {
+      userLocLayer.clearLayers();
+      const btn = document.getElementById("btn-my-loc");
+      const label = document.getElementById("my-loc-label");
+      if (!state.userLoc) {
+        if (btn) btn.classList.remove("loc-active");
+        if (label) label.textContent = "내 위치";
+        return;
+      }
+      if (btn) btn.classList.add("loc-active");
+      if (label) label.textContent = "내 위치 ON";
+      const { lat, lng } = state.userLoc;
+      const icon = L.divIcon({
+        className: "user-loc-wrap",
+        html: '<div class="user-loc-dot"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      L.marker([lat, lng], { icon, zIndexOffset: 2000 })
+        .bindTooltip("내 현위치", { direction: "top", offset: [0, -10], className: "pin-label" })
+        .addTo(userLocLayer);
+    }
+
+    function startLocationWatch() {
+      if (!navigator.geolocation) {
+        showToast("이 브라우저는 위치 정보를 지원하지 않아요.");
+        return;
+      }
+      if (state.userLoc) {
+        map.flyTo([state.userLoc.lat, state.userLoc.lng], Math.max(map.getZoom(), 13), { duration: 0.45 });
+        return;
+      }
+      showToast("현위치를 확인하고 있어요...");
+      state.watchId = navigator.geolocation.watchPosition(
+        pos => {
+          const firstFix = !state.userLoc;
+          state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          renderUserLocation();
+          if (firstFix) {
+            showToast("현위치 표시 완료! 장소 핀을 누르면 예상 이동시간이 떠요.");
+            map.flyTo([state.userLoc.lat, state.userLoc.lng], Math.max(map.getZoom(), 12), { duration: 0.45 });
+          }
+          if (state.selectedId) openDetailSheet(state.selectedId, false);
+        },
+        err => {
+          if (err.code === 1) {
+            showToast("위치 권한이 거부되어 현위치를 표시할 수 없어요.");
+          } else {
+            showToast("현위치를 불러오지 못했어요. 다시 시도해 주세요.");
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+      );
+    }
 
     // Green walking trail routes (산책추천)
     const WALK_TRAILS = [
@@ -1899,10 +2089,12 @@
         const zOffset = isSelected ? 1000 : isInRoute ? 500 : isSpecial ? 300 : p.source === "dd" ? 150 : 50;
         const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: zOffset });
 
+        const showPermanentLabel = map.getZoom() >= LABEL_ZOOM_THRESHOLD || isSelected;
         marker.bindTooltip(p.short || p.name, {
-          direction: "top",
-          offset: [0, -size / 2 - 2],
-          className: "pin-label",
+          permanent: showPermanentLabel,
+          direction: "bottom",
+          offset: [0, size / 2 + 2],
+          className: showPermanentLabel ? "pin-label-perm" : "pin-label",
           opacity: 0.96
         });
 
@@ -1954,7 +2146,23 @@
       document.getElementById("sheet-badges").innerHTML = badges.join("");
       document.getElementById("sheet-title").textContent = p.name;
 
+      let etaHtml = "";
+      if (state.userLoc) {
+        const km = haversineKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng);
+        const distText = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
+        const driveMins = (km * 1.35) / 38 * 60;
+        const walkMins = (km * 1.25) / 4.5 * 60;
+        etaHtml = `
+          <div class="eta-box">
+            <span>📍 ${distText}</span>
+            <span>🚗 ${formatDuration(driveMins)}</span>
+            <span>🚶 ${formatDuration(walkMins)}</span>
+            <span class="eta-sub">직선 기반 예상</span>
+          </div>
+        `;
+      }
       document.getElementById("sheet-body").innerHTML = `
+        ${etaHtml}
         <div class="info-grid">
           <div class="info-label">주소</div><div class="info-val">${p.addr}</div>
           <div class="info-label">운영시간</div><div class="info-val">${p.hours || "방문 전 네이버 지도 확인"}</div>
@@ -2246,6 +2454,17 @@
 
     document.getElementById("btn-fit-jeju").addEventListener("click", () => {
       fitDayRoute("all");
+    });
+
+    document.getElementById("btn-my-loc").addEventListener("click", startLocationWatch);
+
+    let lastLabelMode = map.getZoom() >= LABEL_ZOOM_THRESHOLD;
+    map.on("zoomend", () => {
+      const nextMode = map.getZoom() >= LABEL_ZOOM_THRESHOLD;
+      if (nextMode !== lastLabelMode) {
+        lastLabelMode = nextMode;
+        renderMapMarkers();
+      }
     });
 
     document.getElementById("legend-toggle").addEventListener("click", () => {
