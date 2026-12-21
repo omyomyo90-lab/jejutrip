@@ -2199,6 +2199,73 @@
       #view-dday .dday-card.is-compact .dday-footer { padding-top: 3px; font-size: 9.5px; gap: 3px; flex-wrap: wrap; }
       #view-dday .dday-card.is-compact .trip-tag { display: none; }
     }
+
+    /* Larger crisp weather card typography */
+    #view-dday .weather-title { font-size: 17.5px; }
+    #view-dday .weather-city-btn { font-size: 14px; padding: 5px 14px; }
+    #view-dday .weather-kma-link { font-size: 12.5px; padding: 3px 9px; }
+    #view-dday .weather-src-tag { font-size: 12px; padding: 3px 8px; }
+    #view-dday .wd-date { font-size: 15.5px; font-weight: 800; }
+    #view-dday .wd-half { font-size: 14.5px; gap: 4px; }
+    #view-dday .wd-half-lbl { font-size: 12px; }
+    #view-dday .wd-meta { font-size: 11.5px; font-weight: 700; }
+    #view-dday .weather-trend-head { font-size: 13.5px; }
+    #view-dday .fr-route { font-size: 13.5px; }
+    #view-dday .fr-metrics { font-size: 11.5px; font-weight: 600; }
+    @media (max-width: 640px) {
+      #view-dday .weather-title { font-size: 15.5px; }
+      #view-dday .weather-city-btn { font-size: 13px; padding: 4px 11px; }
+      #view-dday .weather-kma-link { font-size: 11px; padding: 2px 7px; }
+      #view-dday .wd-date { font-size: 13px; }
+      #view-dday .wd-half { font-size: 12.5px; gap: 2px; }
+      #view-dday .wd-half-lbl { font-size: 10.5px; }
+      #view-dday .wd-meta { font-size: 9.8px; }
+      #view-dday .weather-trend-head { font-size: 11.5px; }
+      #view-dday .fr-route { font-size: 11.5px; }
+      #view-dday .fr-metrics { font-size: 9.8px; }
+    }
+
+    /* Larger route stop & map pin labels */
+    .route-banner-title { font-size: 16px; font-weight: 800; }
+    .route-banner-stops { font-size: 15.5px; font-weight: 700; line-height: 1.5; color: #1A1614; }
+    .leaflet-tooltip.pin-label { font-size: 13.5px !important; font-weight: 800 !important; padding: 3px 8px !important; }
+    .leaflet-tooltip.pin-label-perm { font-size: 13px !important; font-weight: 800 !important; padding: 2px 7px !important; }
+    .day-card-title { font-size: 18.5px; font-weight: 800; }
+    .tl-num { width: 28px; height: 28px; font-size: 14.5px; font-weight: 800; }
+    .tl-time { font-size: 14.5px; font-weight: 800; }
+    .tl-name { font-size: 17.5px; font-weight: 800; }
+    .tl-note { font-size: 14.5px; line-height: 1.45; }
+    @media (max-width: 640px) {
+      .route-banner-title { font-size: 14.5px; }
+      .route-banner-stops { font-size: 14px; }
+      .leaflet-tooltip.pin-label { font-size: 12.5px !important; }
+      .leaflet-tooltip.pin-label-perm { font-size: 12px !important; }
+      .tl-name { font-size: 16.5px; }
+    }
+
+    /* Fix .tl-place-link size & clean Korean word wrapping */
+    .trip-hero-title { word-break: keep-all; line-height: 1.35; }
+    .tl-place-link {
+      font-size: 18.5px !important;
+      font-weight: 800 !important;
+      color: #1A1614 !important;
+      line-height: 1.3 !important;
+      text-align: left;
+      word-break: keep-all;
+      padding: 0;
+    }
+    .tl-note {
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+      word-break: keep-all;
+      color: #4A3F35;
+      margin-top: 2px;
+    }
+    .tl-row { align-items: start; gap: 10px; padding: 9px 0; }
+    @media (max-width: 640px) {
+      .tl-place-link { font-size: 17.5px !important; }
+      .tl-note { font-size: 14px !important; }
+    }
   </style>
 </head>
 <body>
@@ -2217,7 +2284,7 @@
           <i data-lucide="map"></i><span>지도</span>
         </button>
         <button class="tab-btn" data-tab="list" id="tab-btn-list">
-          <i data-lucide="list"></i><span class="tab-label-full">전체 리스트 (111)</span><span class="tab-label-short">리스트 (111)</span>
+          <i data-lucide="list"></i><span class="tab-label-full">전체 리스트</span><span class="tab-label-short">리스트</span>
         </button>
         <button class="tab-btn" data-tab="schedule" id="tab-btn-schedule">
           <i data-lucide="calendar-days"></i><span class="tab-label-full">일정·경로</span><span class="tab-label-short">일정</span>
@@ -2376,9 +2443,6 @@
 
           <h2 class="section-title"><i data-lucide="route" style="width:16px;height:16px;color:var(--tangerine-dark)"></i>일자별 동선 타임테이블</h2>
           <div id="schedule-days"></div>
-
-          <h2 class="section-title"><i data-lucide="utensils" style="width:16px;height:16px;color:var(--food)"></i>추천 맛집 5선</h2>
-          <div class="food5-grid" id="food5-grid"></div>
 
           <h2 class="section-title"><i data-lucide="check-square" style="width:16px;height:16px;color:var(--sight)"></i>여행 준비 체크리스트 (자동 저장)</h2>
           <div class="checklist-card">
@@ -3577,22 +3641,6 @@
       });
 
       // Best 5 Restaurants
-      const food5 = document.getElementById("food5-grid");
-      food5.innerHTML = BEST5_FOOD_IDS.map(id => {
-        const p = placeById[id];
-        return `
-          <div class="food5-card" data-food-id="${p.id}">
-            <div class="food5-name">${p.name}</div>
-            <div class="food5-menu">${p.menu}</div>
-            <div class="food5-meta">${p.hours}</div>
-          </div>
-        `;
-      }).join("");
-
-      food5.querySelectorAll(".food5-card").forEach(card => {
-        card.addEventListener("click", () => jumpToPlace(Number(card.dataset.foodId)));
-      });
-
       renderChecklist();
       lucide.createIcons();
     }
@@ -4240,7 +4288,7 @@
         { y: padT + plotH / 2, tLabel: `${midT}°`, pLabel: "50%" },
         { y: H - padB, tLabel: `${minT}°`, pLabel: "0%" }
       ];
-      const axisFont = isNarrow ? 9.5 : 11;
+      const axisFont = isNarrow ? 10.5 : 12.5;
       const grids = gridLevels.map((g, gi) => `
         <line x1="${padL}" y1="${g.y.toFixed(1)}" x2="${W - padR}" y2="${g.y.toFixed(1)}" stroke="${gi === 2 ? "#CBD5E1" : "#E2E8F0"}" stroke-width="1" ${gi === 2 ? "" : 'stroke-dasharray="3,3"'}/>
         <text x="${(padL - 5).toFixed(1)}" y="${(g.y + 3.5).toFixed(1)}" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="${axisFont}" font-weight="800" fill="#C2410C">${g.tLabel}</text>
@@ -4258,8 +4306,8 @@
       const pathD = hoursArr.map((h, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOfTemp(h.temp).toFixed(1)}`).join(" ");
       const areaD = `${pathD} L${xOf(hoursArr.length - 1).toFixed(1)},${(H - padB).toFixed(1)} L${xOf(0).toFixed(1)},${(H - padB).toFixed(1)} Z`;
 
-      const tempFont = isNarrow ? 11 : 12.5;
-      const hourFont = isNarrow ? 9.5 : 11;
+      const tempFont = isNarrow ? 12 : 14;
+      const hourFont = isNarrow ? 10.5 : 12;
       const labels = hoursArr.map((h, i) => {
         if (i % 3 !== 0 && i !== hoursArr.length - 1) return "";
         const x = xOf(i).toFixed(1);
