@@ -1558,7 +1558,7 @@
       { id: 6, name: "커피템플", source: "dd", cat: "카페", addr: "제주 제주시 영평길 269", lat: 33.4748, lng: 126.5786, url: "https://naver.me/G8fANFH3", hours: "방문 전 네이버 지도 확인", menu: "텐저린 카푸치노, 드립 커피", memo: "딸램추천 스페셜티 카페 · 감귤밭 뷰 인기", phone: "네이버 지도 확인" },
       { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "방문 전 네이버 지도 확인", menu: "고기국수", memo: "딸램추천 제주시 대표 고기국수 · 신라스테이 인근", phone: "네이버 지도 확인" },
       { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 표선면 가시리 (산158-4, 붉은오름 출입구)", lat: 33.4079, lng: 126.6433, url: "https://naver.me/G8fAS9oE", hours: "09:00~17:00 (17:00까지 퇴장 완료 · 연중무휴)", menu: "무료 입장 (예약 불필요)", memo: "붉은오름 입구 주차장 이용 추천 · 우천·폭설 시 통제 가능 · 왕복 2~2.5시간", phone: "064-784-4280" },
-      { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남한로21번길 56", lat: 33.4055, lng: 126.8098, url: "https://naver.me/FJO8sKmT", hours: "재료 소진 시 마감", menu: "찹쌀꽈배기, 식빵, 대파빵", memo: "딸램추천 빵지순례 명소 · 일찍 방문 권장", phone: "네이버 지도 확인" },
+      { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남원읍 남한로21번길 56", lat: 33.2842, lng: 126.7165, url: "https://naver.me/5g4jNjce", hours: "07:30~15:00 (화요일 휴무 · 재료 소진 시 마감)", menu: "찹쌀꽈배기, 대파꽈배기, 팥도넛, 식빵", memo: "딸램추천 빵지순례 명소 · 오전 일찍 방문 권장", phone: "064-764-5006" },
       { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "방문 전 네이버 지도 확인", menu: "치즈크러스트 피자, 김치볶음밥", memo: "딸램추천 인기 피자 맛집 (대기 확인 권장)", phone: "네이버 지도 확인" },
       { id: 11, name: "송악산둘레길", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 대정읍 상모리 245", lat: 33.1995, lng: 126.2899, url: "https://naver.me/FEgEmkuW", hours: "상시 개방 (강풍 시 주의)", menu: "무료 입장", memo: "마라도·형제섬 전망이 펼쳐지는 해안 둘레길", phone: "네이버 지도 확인" },
       { id: 12, name: "한라생태숲", source: "dd", cat: "관광지", addr: "제주 제주시 516로 2596", lat: 33.4316, lng: 126.5964, url: "https://naver.me/58qoT1sQ", hours: "동절기 운영시간 확인", menu: "무료 입장", memo: "516도로 드라이브와 함께 즐기기 좋은 겨울 숲", phone: "네이버 지도 확인" },
@@ -1693,18 +1693,19 @@
         day: 2,
         dateLabel: "12/24 (목)",
         shortLabel: "12/24 목",
-        theme: "동백꽃·큰엉·표선 광어회 & 쇠소깍",
+        theme: "백한철·사려니숲길·동백·큰엉·광어다 & 쇠소깍",
         color: "#D9414E",
         stayNote: "숙박: 골드원호텔앤스위트 (2박차)",
         stops: [
           { id: 52, time: "오전", note: "호텔 출발" },
-          { id: 32, time: "오전", note: "붉은 아기동백 산책 · 포토타임" },
-          { id: 39, time: "오전", note: "동백축제 & 겨울 공원 체험" },
+          { id: 9, time: "오전", note: "백한철꽈배기&식빵 (재료 소진 전)" },
+          { id: 8, time: "오전", note: "사려니숲길 붉은오름 입구 산책" },
+          { id: 32, time: "오후", note: "붉은 아기동백 산책 · 포토타임" },
+          { id: 39, time: "오후", note: "동백축제 & 겨울 공원 체험" },
           { id: 22, time: "오후", note: "큰엉해안경승지 한반도 숲길 산책" },
-          { id: 13, time: "점심", note: "광어다 표선 본점 숙성 광어회·회덮밥" },
-          { id: 9, time: "오후", note: "백한철꽈배기&식빵 (재료 소진 전)" },
+          { id: 13, time: "저녁", note: "광어다 표선 본점 숙성 광어회·회덮밥" },
           { id: 33, time: "오후", note: "계곡 산책 / 테우·조각배 확인" },
-          { id: 52, time: "저녁", note: "숙소 복귀 · 서귀포 저녁 휴식" }
+          { id: 52, time: "밤", note: "숙소 복귀 · 서귀포 휴식" }
         ]
       },
       {
