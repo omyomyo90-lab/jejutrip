@@ -1339,6 +1339,10 @@
       color: #2E4A3B;
     }
 
+    .leaflet-tile-pane.soft-tone {
+      filter: saturate(0.62) brightness(1.06) contrast(0.92) sepia(0.1);
+    }
+
     .btn-navi {
       flex: 0 0 auto;
       padding: 0 10px;
@@ -1374,7 +1378,7 @@
           <i data-lucide="map"></i><span>지도</span>
         </button>
         <button class="tab-btn" data-tab="list" id="tab-btn-list">
-          <i data-lucide="list"></i><span>전체 리스트 (93)</span>
+          <i data-lucide="list"></i><span>전체 리스트 (94)</span>
         </button>
         <button class="tab-btn" data-tab="schedule" id="tab-btn-schedule">
           <i data-lucide="calendar-days"></i><span>일정·경로</span>
@@ -1389,7 +1393,7 @@
           <!-- Slim Route Day Bar -->
           <div class="strip-scroll" id="route-bar">
             <span class="strip-label">동선</span>
-            <button class="pill-chip route-day active" data-day="all">전체 93</button>
+            <button class="pill-chip route-day active" data-day="all">전체 94</button>
             <button class="pill-chip route-day" data-day="1"><span class="dot" style="background:var(--day1)"></span>12/23 수</button>
             <button class="pill-chip route-day" data-day="2"><span class="dot" style="background:var(--day2)"></span>12/24 목</button>
             <button class="pill-chip route-day" data-day="3"><span class="dot" style="background:var(--day3)"></span>12/25 금</button>
@@ -1406,7 +1410,7 @@
             <button class="pill-chip" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
             <button class="pill-chip" data-filter="이동·예식"><span class="dot" style="background:var(--wedding)"></span>이동·예식</button>
             <button class="pill-chip" data-filter="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
-            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 34</button>
+            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 35</button>
           </div>
         </div>
 
@@ -1478,8 +1482,8 @@
           <div class="filter-panel">
             <div class="strip-scroll" id="list-source-bar">
               <span class="strip-label">구분</span>
-              <button class="pill-chip active" data-source="all">전체 93</button>
-              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 34</button>
+              <button class="pill-chip active" data-source="all">전체 94</button>
+              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 35</button>
               <button class="pill-chip" data-source="sbux"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
               <button class="pill-chip" data-source="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
             </div>
@@ -1609,6 +1613,7 @@
       { id: 55, name: "곽지해수욕장교육원앞주차장 (해안산책로)", short: "곽지 해안산책로 주차장", source: "dd", cat: "산책추천", addr: "제주 제주시 곽지5길 28", lat: 33.4513, lng: 126.3041, url: "https://naver.me/5Yo36b2e", hours: "상시 개방", menu: "무료 산책로 연결 (주차 거점)", memo: "애월 한담해안산책로~곽지과물해변 약 1.2km(편도 20~30분) 해안산책로 진입점", phone: "네이버 지도 확인" },
       { id: 56, name: "화순곶자왈생태탐방숲길", short: "화순곶자왈숲길", source: "dd", cat: "산책추천", addr: "제주 서귀포시 안덕면 화순리 2045", lat: 33.2646, lng: 126.3312, url: "https://naver.me/5KZOEI9h", hours: "상시 개방", menu: "무료 입장 (A코스 1.5km, 약 30~40분)", memo: "한라산과 산방산이 보이는 곶자왈 숲길 산책 코스", phone: "064-740-6000" },
       { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" },
+      { id: 58, name: "동복-김녕해안도로", short: "동복-김녕해안도로", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 동복리~김녕리 (구좌해안로)", lat: 33.5538, lng: 126.7310, hours: "상시 개방", menu: "무료 (해안 드라이브 코스)", memo: "동복리에서 김녕해수욕장까지 이어지는 에메랄드빛 동쪽 해안도로 (12/23 경유)", phone: "네이버 지도 확인" },
       // [스타벅스 · 36곳]
       // 서귀포시 (13곳)
       { id: 101, name: "스타벅스 서귀포DT점", short: "스벅 서귀포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 11 (강정동)", lat: 33.2498, lng: 126.5067, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포월드컵경기장·이마트 인근", phone: "1522-3232" },
@@ -1660,14 +1665,17 @@
         day: 1,
         dateLabel: "12/23 (수)",
         shortLabel: "12/23 수",
-        theme: "한담해안·첫마을 메밀 & 서귀포 폭포·올레시장",
+        theme: "동복·김녕해안·성산 & 서귀포 폭포·올레시장",
         color: "#E86A0C",
         stayNote: "숙박: 골드원호텔앤스위트 (1박차)",
         stops: [
           { id: 2, time: "오전", note: "제주 도착 · 셔틀 탑승" },
           { id: 3, time: "오전", note: "차량 인수 및 안전 확인" },
-          { id: 44, time: "오전", note: "애월 한담해안산책로 경유·산책" },
-          { id: 5, time: "점심", note: "메밀 비비작작면·들기름메밀면" },
+          { id: 7, time: "점심", note: "올래국수 본점 고기국수" },
+          { id: 58, time: "오후", note: "동복~김녕 에메랄드 해안도로 드라이브" },
+          { id: 17, time: "오후", note: "카멜커피 제주점 해안 카페 휴식" },
+          { id: 4, time: "오후", note: "맛나식당 갈치·고등어조림" },
+          { id: 57, time: "오후", note: "섭지코지 해안 산책로" },
           { id: 31, time: "오후", note: "바다로 떨어지는 해안 폭포 관람" },
           { id: 34, time: "오후", note: "기암절벽 & 바다 산책" },
           { id: 35, time: "저녁", note: "은은한 야경과 산책로" },
@@ -1694,15 +1702,16 @@
         day: 3,
         dateLabel: "12/25 (금)",
         shortLabel: "12/25 금",
-        theme: "서쪽 녹차밭·애월 해안 & 제주시 이동",
+        theme: "카멜리아힐·첫마을·오설록·협재·애월 & 제주시 이동",
         color: "#0D9488",
         stayNote: "숙박: 신라스테이 제주 (3박차)",
         optional: { id: 46, note: "12/25 마지막 날! 야간 조명 21:00까지 · 무료 입장" },
         stops: [
           { id: 52, time: "오전", note: "체크아웃 후 서쪽으로 이동" },
           { id: 42, time: "오전", note: "동백 숲 산책 (겨울 마감 18:00)" },
+          { id: 5, time: "점심", note: "메밀 비비작작면·들기름메밀면" },
           { id: 43, time: "오후", note: "녹차밭 뷰 & 실내 티타임" },
-          { id: 45, time: "점심", note: "갈치조림·모둠 생선구이 (BT 15:30)" },
+          { id: 25, time: "오후", note: "에메랄드빛 바다·비양도 전망 경유" },
           { id: 44, time: "오후", note: "해안 산책로 & 노을 감상" },
           { id: 23, time: "오후", note: "바다 앞 카페 휴식" },
           { id: 53, time: "저녁", note: "제주시 숙소 체크인" }
@@ -1869,21 +1878,11 @@
       zoomControl: true
     });
 
-    const tileLayers = {
-      street: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap contributors",
-        maxNativeZoom: 18,
-        maxZoom: 17
-      }),
-      topo: L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", {
-        subdomains: "abcd",
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        maxNativeZoom: 18,
-        maxZoom: 17
-      })
-    };
-
-    tileLayers.street.addTo(map);
+    const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxNativeZoom: 18,
+      maxZoom: 17
+    }).addTo(map);
 
     const markerLayer = L.layerGroup().addTo(map);
     const trailLayer = L.layerGroup().addTo(map);
@@ -2698,10 +2697,9 @@
     document.querySelectorAll(".layer-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const next = btn.dataset.layer;
-        if (state.activeLayer === next) return;
-        map.removeLayer(tileLayers[state.activeLayer]);
-        tileLayers[next].addTo(map);
         state.activeLayer = next;
+        const pane = map.getPane("tilePane");
+        if (pane) pane.classList.toggle("soft-tone", next === "topo");
         document.querySelectorAll(".layer-btn").forEach(b => b.classList.toggle("active", b.dataset.layer === next));
       });
     });
