@@ -2266,6 +2266,71 @@
       .tl-place-link { font-size: 17.5px !important; }
       .tl-note { font-size: 14px !important; }
     }
+
+    /* Max crisp legibility without breaking layout */
+    .tab-btn { font-size: 16px !important; min-height: 46px; padding: 9px 6px !important; white-space: nowrap; }
+    .layer-btn, .map-fit-btn { font-size: 15px !important; font-weight: 800 !important; padding: 6px 12px !important; }
+    .strip-label { font-size: 14.5px !important; font-weight: 800 !important; }
+    .pill-chip { font-size: 15.5px !important; font-weight: 800 !important; padding: 7px 14px !important; }
+    .route-banner-title { font-size: 17px !important; }
+    .route-banner-stops { font-size: 16.5px !important; }
+    .tl-time { font-size: 15.5px !important; font-weight: 800 !important; }
+    .tl-place-link { font-size: 20.5px !important; font-weight: 800 !important; line-height: 1.3 !important; }
+    .tl-note { font-size: 16px !important; line-height: 1.45 !important; }
+    /* D-Day weather, flight risk board, timeline, detail times */
+    #view-dday .wd-date { font-size: 17px !important; }
+    #view-dday .wd-half { font-size: 16.5px !important; gap: 4px !important; }
+    #view-dday .wd-half-lbl { font-size: 13.5px !important; font-weight: 800 !important; }
+    #view-dday .wd-meta { font-size: 12.5px !important; font-weight: 700 !important; }
+    #view-dday .flight-risk-item { padding: 7px 11px !important; }
+    #view-dday .fr-route { font-size: 15px !important; font-weight: 800 !important; }
+    #view-dday .fr-metrics { font-size: 12.5px !important; font-weight: 700 !important; }
+    #view-dday .tl-bulb { width: 13.5px !important; height: 13.5px !important; }
+    #view-dday .traffic-light { gap: 5.5px !important; padding: 5px 8px !important; }
+    #view-dday .dday-progress-title { font-size: 17.5px !important; font-weight: 800 !important; }
+    #view-dday .dday-progress-badge { font-size: 14px !important; padding: 3px 10px !important; }
+    #view-dday .dday-bar-labels { font-size: 14px !important; font-weight: 800 !important; }
+    #view-dday .dday-card.is-hero .dday-card-title { font-size: 20px !important; }
+    #view-dday .dday-card.is-hero .dday-target-time { font-size: 15.5px !important; font-weight: 700 !important; }
+    #view-dday .dday-card.is-hero .dday-countdown { font-size: clamp(26px, 3.3vw, 35px) !important; }
+    #view-dday .dday-card.is-hero .dday-footer { font-size: 14px !important; }
+    #view-dday .dday-card.is-compact .dday-card-title { font-size: 16px !important; }
+    #view-dday .dday-card.is-compact .dday-target-time { font-size: 13px !important; font-weight: 700 !important; }
+    #view-dday .dday-card.is-compact .dday-countdown { font-size: 19px !important; }
+    #view-dday .dday-card.is-compact .dday-footer { font-size: 12.5px !important; }
+    @media (max-width: 640px) {
+      .tab-btn { font-size: 14.5px !important; min-height: 44px; padding: 8px 2px !important; gap: 3px !important; }
+      .tab-btn i, .tab-btn svg { width: 15px !important; height: 15px !important; }
+      .layer-btn, .map-fit-btn { font-size: 13.5px !important; padding: 5px 9px !important; }
+      .strip-label { font-size: 13px !important; }
+      .pill-chip { font-size: 14px !important; padding: 6px 11px !important; }
+      .route-banner-stops { font-size: 15px !important; }
+      .tl-time { font-size: 14.5px !important; }
+      .tl-place-link { font-size: 19.5px !important; }
+      .tl-note { font-size: 15px !important; }
+      #view-dday .wd-date { font-size: 14.5px !important; }
+      #view-dday .wd-half { font-size: 13.5px !important; gap: 2px !important; }
+      #view-dday .wd-half-lbl { font-size: 11.5px !important; }
+      #view-dday .wd-meta { font-size: 10px !important; }
+      #view-dday .flight-risk-bar { grid-template-columns: 1fr !important; gap: 5px !important; }
+      #view-dday .flight-risk-item { padding: 6px 9px !important; }
+      #view-dday .fr-route { font-size: 13px !important; }
+      #view-dday .fr-metrics { font-size: 11px !important; }
+      #view-dday .tl-bulb { width: 11.5px !important; height: 11.5px !important; }
+      #view-dday .traffic-light { gap: 4.5px !important; padding: 4px 7px !important; }
+      #view-dday .dday-progress-title { font-size: 14.5px !important; }
+      #view-dday .dday-progress-badge { font-size: 12px !important; padding: 2px 8px !important; }
+      #view-dday .dday-bar-labels { font-size: 12px !important; }
+      #view-dday .dday-card.is-hero .dday-card-title { font-size: 17.5px !important; }
+      #view-dday .dday-card.is-hero .dday-target-time { font-size: 13px !important; }
+      #view-dday .dday-card.is-hero .dday-countdown { font-size: 25px !important; }
+      #view-dday .dday-card.is-hero .dday-footer { font-size: 12px !important; }
+      #view-dday .dday-card.is-compact .dday-card-title { font-size: 13.5px !important; }
+      #view-dday .dday-card.is-compact .dday-target-time { font-size: 11px !important; }
+      #view-dday .dday-card.is-compact .dday-countdown { font-size: 15.5px !important; }
+      #view-dday .dday-card.is-compact .dday-footer { font-size: 10.8px !important; }
+      #view-dday .weather-trend-box { height: 142px !important; min-height: 128px !important; max-height: 146px !important; }
+    }
   </style>
 </head>
 <body>
