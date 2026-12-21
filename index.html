@@ -1314,6 +1314,46 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .map-landmark-wrap {
+      background: transparent !important;
+      border: none !important;
+      pointer-events: none !important;
+    }
+
+    .map-landmark {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4A3F35;
+      text-shadow: -1px -1px 0 rgba(255,255,255,0.92), 1px -1px 0 rgba(255,255,255,0.92), -1px 1px 0 rgba(255,255,255,0.92), 1px 1px 0 rgba(255,255,255,0.92), 0 1px 3px rgba(0,0,0,0.12);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.02em;
+    }
+
+    .map-landmark.major {
+      font-size: 11px;
+      font-weight: 800;
+      color: #2E4A3B;
+    }
+
+    .btn-navi {
+      flex: 0 0 auto;
+      padding: 0 10px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -1382,7 +1422,6 @@
             <div class="layer-toggle-group" role="group" aria-label="지도 스타일">
               <button class="layer-btn active" data-layer="topo">도로·지형</button>
               <button class="layer-btn" data-layer="street">일반도로</button>
-              <button class="layer-btn" data-layer="sat">위성</button>
             </div>
             <button class="map-fit-btn" id="btn-fit-jeju">
               <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>제주 전체 보기
@@ -1776,22 +1815,20 @@
       center: JEJU_CENTER,
       zoom: JEJU_ZOOM,
       minZoom: 9,
-      maxZoom: 18,
+      maxZoom: 16,
       zoomControl: true
     });
 
     const tileLayers = {
       topo: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
         attribution: "Tiles &copy; Esri — Jeju Map",
-        maxZoom: 18
+        maxNativeZoom: 16,
+        maxZoom: 16
       }),
       street: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
         attribution: "Tiles &copy; Esri",
-        maxZoom: 18
-      }),
-      sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Tiles &copy; Esri",
-        maxZoom: 18
+        maxNativeZoom: 16,
+        maxZoom: 16
       })
     };
 
@@ -1853,13 +1890,26 @@
         .addTo(userLocLayer);
     }
 
+    function stopLocationWatch() {
+      if (state.watchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(state.watchId);
+      }
+      state.watchId = null;
+      state.userLoc = null;
+      state.etaCache = {};
+      renderUserLocation();
+      showToast("현위치 표시를 껐어요.");
+      if (state.selectedId) openDetailSheet(state.selectedId, false);
+    }
+
     function startLocationWatch() {
       if (!navigator.geolocation) {
         showToast("이 브라우저는 위치 정보를 지원하지 않아요.");
         return;
       }
-      if (state.userLoc) {
-        map.flyTo([state.userLoc.lat, state.userLoc.lng], Math.max(map.getZoom(), 13), { duration: 0.45 });
+      // Toggle OFF if already active
+      if (state.watchId !== null) {
+        stopLocationWatch();
         return;
       }
       showToast("현위치를 확인하고 있어요...");
@@ -1869,12 +1919,15 @@
           state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
           renderUserLocation();
           if (firstFix) {
-            showToast("현위치 표시 완료! 장소 핀을 누르면 예상 이동시간이 떠요.");
+            showToast("현위치 표시 ON! 다시 누르면 꺼져요.");
             map.flyTo([state.userLoc.lat, state.userLoc.lng], Math.max(map.getZoom(), 12), { duration: 0.45 });
           }
           if (state.selectedId) openDetailSheet(state.selectedId, false);
         },
         err => {
+          state.watchId = null;
+          state.userLoc = null;
+          renderUserLocation();
           if (err.code === 1) {
             showToast("위치 권한이 거부되어 현위치를 표시할 수 없어요.");
           } else {
@@ -1885,104 +1938,176 @@
       );
     }
 
-    // Green walking trail routes (산책추천)
+    const landmarkLayer = L.layerGroup().addTo(map);
+    const BASE_LANDMARKS = [
+      { name: "한라산 백록담 (1,947m)", lat: 33.3617, lng: 126.5292, major: true },
+      { name: "성산일출봉", lat: 33.4584, lng: 126.9425, major: true },
+      { name: "우도", lat: 33.5043, lng: 126.9540, major: true },
+      { name: "산방산", lat: 33.2414, lng: 126.3133, major: true },
+      { name: "중문관광단지", lat: 33.2495, lng: 126.4125, major: true },
+      { name: "비양도", lat: 33.4090, lng: 126.2280 },
+      { name: "마라도", lat: 33.1170, lng: 126.2683 },
+      { name: "제주국제공항", lat: 33.5070, lng: 126.4928 },
+      { name: "서귀포시", lat: 33.2541, lng: 126.5600 },
+      { name: "애월", lat: 33.4648, lng: 126.3185 },
+      { name: "협재", lat: 33.3945, lng: 126.2450 },
+      { name: "함덕", lat: 33.5418, lng: 126.6705 },
+      { name: "월정리", lat: 33.5558, lng: 126.7942 },
+      { name: "표선", lat: 33.3260, lng: 126.8355 },
+      { name: "용눈이오름", lat: 33.4596, lng: 126.8325 },
+      { name: "새별오름", lat: 33.3666, lng: 126.3578 }
+    ];
+
+    function renderBaseLandmarks() {
+      landmarkLayer.clearLayers();
+      const z = map.getZoom();
+      BASE_LANDMARKS.forEach(lm => {
+        if (!lm.major && z < 11) return;
+        const icon = L.divIcon({
+          className: "map-landmark-wrap",
+          html: `<span class="map-landmark ${lm.major ? "major" : ""}">${lm.name}</span>`,
+          iconSize: [0, 0]
+        });
+        L.marker([lm.lat, lm.lng], { icon, interactive: false, zIndexOffset: -200 }).addTo(landmarkLayer);
+      });
+    }
+
+    // Green walking trail routes (산책추천) — detailed curved paths + optional OSRM refinement
     const WALK_TRAILS = [
       {
+        id: "handam",
         name: "애월 한담~곽지 해안산책로 (약 1.2km)",
         color: "#16A34A",
+        profile: "foot",
         coords: [
-          [33.4628, 126.3095],
-          [33.4622, 126.3082],
-          [33.4596, 126.3072],
-          [33.4568, 126.3061],
-          [33.4540, 126.3052],
-          [33.4513, 126.3041]
+          [33.4628, 126.3095], [33.4624, 126.3085], [33.4616, 126.3078],
+          [33.4604, 126.3076], [33.4591, 126.3071], [33.4578, 126.3065],
+          [33.4563, 126.3059], [33.4549, 126.3056], [33.4535, 126.3050],
+          [33.4523, 126.3046], [33.4513, 126.3041]
         ]
       },
       {
+        id: "hwasun",
         name: "화순곶자왈생태탐방숲길 (A코스 약 1.5km)",
         color: "#16A34A",
+        profile: "foot",
         coords: [
-          [33.2646, 126.3312],
-          [33.2662, 126.3292],
-          [33.2684, 126.3304],
-          [33.2689, 126.3338],
-          [33.2666, 126.3350],
-          [33.2646, 126.3312]
+          [33.2646, 126.3312], [33.2653, 126.3301], [33.2662, 126.3293],
+          [33.2673, 126.3295], [33.2683, 126.3303], [33.2690, 126.3316],
+          [33.2688, 126.3332], [33.2681, 126.3344], [33.2669, 126.3349],
+          [33.2657, 126.3341], [33.2650, 126.3327], [33.2646, 126.3312]
         ]
       },
       {
+        id: "saryeoni",
         name: "한라산둘레길(사려니숲길)",
         color: "#16A34A",
+        profile: "foot",
         coords: [
-          [33.4079, 126.6433],
-          [33.4135, 126.6398],
-          [33.4198, 126.6352],
-          [33.4256, 126.6318],
-          [33.4310, 126.6275]
+          [33.4079, 126.6433], [33.4105, 126.6416], [33.4134, 126.6400],
+          [33.4160, 126.6378], [33.4188, 126.6358], [33.4216, 126.6339],
+          [33.4245, 126.6324], [33.4272, 126.6305], [33.4301, 126.6284],
+          [33.4325, 126.6263]
         ]
       },
       {
+        id: "keuneong",
         name: "큰엉해안경승지 산책로",
         color: "#16A34A",
+        profile: "foot",
         coords: [
-          [33.2762, 126.7052],
-          [33.2750, 126.7082],
-          [33.2742, 126.7118],
-          [33.2751, 126.7155],
-          [33.2768, 126.7176]
+          [33.2762, 126.7052], [33.2756, 126.7068], [33.2750, 126.7086],
+          [33.2745, 126.7103], [33.2742, 126.7120], [33.2746, 126.7139],
+          [33.2754, 126.7156], [33.2763, 126.7170], [33.2772, 126.7181]
         ]
       },
       {
+        id: "songak",
         name: "송악산둘레길",
         color: "#16A34A",
+        profile: "foot",
         coords: [
-          [33.1995, 126.2899],
-          [33.1972, 126.2925],
-          [33.1942, 126.2918],
-          [33.1924, 126.2886],
-          [33.1939, 126.2852],
-          [33.1975, 126.2862],
+          [33.1995, 126.2899], [33.1984, 126.2914], [33.1971, 126.2926],
+          [33.1955, 126.2928], [33.1941, 126.2920], [33.1930, 126.2906],
+          [33.1924, 126.2887], [33.1928, 126.2869], [33.1939, 126.2853],
+          [33.1956, 126.2849], [33.1972, 126.2858], [33.1984, 126.2877],
           [33.1995, 126.2899]
         ]
       },
       {
+        id: "seopjikoji",
         name: "섭지코지 해안 산책로",
         color: "#16A34A",
+        profile: "foot",
         coords: [
-          [33.4285, 126.9242],
-          [33.4265, 126.9270],
-          [33.4245, 126.9298],
-          [33.4228, 126.9319],
-          [33.4215, 126.9306],
-          [33.4234, 126.9276]
+          [33.4288, 126.9241], [33.4275, 126.9254], [33.4262, 126.9268],
+          [33.4252, 126.9284], [33.4243, 126.9301], [33.4234, 126.9316],
+          [33.4224, 126.9321], [33.4216, 126.9310], [33.4222, 126.9292],
+          [33.4233, 126.9275]
         ]
       }
     ];
 
+    const osrmTrailCache = {};
+    async function fetchOsrmTrail(trail) {
+      if (osrmTrailCache[trail.id]) return osrmTrailCache[trail.id];
+      const start = trail.coords[0];
+      const end = trail.coords[trail.coords.length - 1];
+      if (start[0] === end[0] && start[1] === end[1]) return null; // keep curated loop
+      try {
+        const url = `https://router.project-osrm.org/route/v1/foot/${start[1]},${start[0]};${end[1]},${end[0]}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.routes && data.routes[0] && data.routes[0].geometry) {
+          const pts = data.routes[0].geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+          osrmTrailCache[trail.id] = pts;
+          return pts;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function drawTrailPolyline(coords, name, color) {
+      L.polyline(coords, {
+        color: "#FFFFFF",
+        weight: 6.5,
+        opacity: 0.78,
+        lineJoin: "round",
+        lineCap: "round",
+        smoothFactor: 1.5
+      }).addTo(trailLayer);
+      const line = L.polyline(coords, {
+        color,
+        weight: 3.8,
+        opacity: 0.94,
+        dashArray: "7, 5",
+        lineJoin: "round",
+        lineCap: "round",
+        smoothFactor: 1.5
+      }).addTo(trailLayer);
+      line.bindTooltip(`🚶 ${name}`, {
+        sticky: true,
+        className: "pin-label",
+        opacity: 0.96
+      });
+    }
+
     function renderWalkTrails() {
       trailLayer.clearLayers();
       WALK_TRAILS.forEach(t => {
-        L.polyline(t.coords, {
-          color: "#FFFFFF",
-          weight: 6.5,
-          opacity: 0.78,
-          lineJoin: "round",
-          lineCap: "round"
-        }).addTo(trailLayer);
-        const line = L.polyline(t.coords, {
-          color: t.color,
-          weight: 3.8,
-          opacity: 0.92,
-          dashArray: "7, 5",
-          lineJoin: "round",
-          lineCap: "round"
-        }).addTo(trailLayer);
-        line.bindTooltip(`🌿 ${t.name}`, {
-          sticky: true,
-          className: "pin-label",
-          opacity: 0.96
-        });
+        const coords = osrmTrailCache[t.id] || t.coords;
+        drawTrailPolyline(coords, t.name, t.color);
+        if (!osrmTrailCache[t.id]) {
+          fetchOsrmTrail(t).then(realPts => {
+            if (realPts && realPts.length > 3) {
+              trailLayer.clearLayers();
+              WALK_TRAILS.forEach(item => {
+                drawTrailPolyline(osrmTrailCache[item.id] || item.coords, item.name, item.color);
+              });
+            }
+          });
+        }
       });
     }
 
@@ -1996,6 +2121,7 @@
     function renderMapMarkers() {
       markerLayer.clearLayers();
       routeLayer.clearLayers();
+      renderBaseLandmarks();
       renderWalkTrails();
 
       const activeDayObj = state.activeDay === "all" ? null : DAYS.find(d => d.day === Number(state.activeDay));
@@ -2014,21 +2140,46 @@
           const p = placeById[s.id];
           return [p.lat, p.lng];
         });
-        L.polyline(latlngs, {
-          color: "#FFFFFF",
-          weight: 7,
-          opacity: 0.9,
-          lineJoin: "round",
-          lineCap: "round"
-        }).addTo(routeLayer);
-        L.polyline(latlngs, {
-          color: activeDayObj.color,
-          weight: 4,
-          opacity: 0.95,
-          dashArray: "8, 7",
-          lineJoin: "round",
-          lineCap: "round"
-        }).addTo(routeLayer);
+        const drawDayLine = (pts, dashed = false) => {
+          L.polyline(pts, {
+            color: "#FFFFFF",
+            weight: 7,
+            opacity: 0.9,
+            lineJoin: "round",
+            lineCap: "round"
+          }).addTo(routeLayer);
+          L.polyline(pts, {
+            color: activeDayObj.color,
+            weight: 4,
+            opacity: 0.95,
+            dashArray: dashed ? "8, 7" : null,
+            lineJoin: "round",
+            lineCap: "round"
+          }).addTo(routeLayer);
+        };
+        const dayKey = `day_${activeDayObj.day}`;
+        if (window.__dayRouteCache && window.__dayRouteCache[dayKey]) {
+          drawDayLine(window.__dayRouteCache[dayKey], false);
+        } else {
+          drawDayLine(latlngs, true);
+          const coordStr = activeDayObj.stops.map(s => {
+            const p = placeById[s.id];
+            return `${p.lng},${p.lat}`;
+          }).join(";");
+          fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`)
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+              if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
+                const pts = data.routes[0].geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+                window.__dayRouteCache = window.__dayRouteCache || {};
+                window.__dayRouteCache[dayKey] = pts;
+                if (state.activeDay === activeDayObj.day) {
+                  routeLayer.clearLayers();
+                  drawDayLine(pts, false);
+                }
+              }
+            }).catch(() => {});
+        }
 
         // Optional dotted line for 12/25 Christmas Village
         if (activeDayObj.optional) {
@@ -2146,20 +2297,64 @@
       document.getElementById("sheet-badges").innerHTML = badges.join("");
       document.getElementById("sheet-title").textContent = p.name;
 
+      state.etaCache = state.etaCache || {};
       let etaHtml = "";
       if (state.userLoc) {
-        const km = haversineKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng);
-        const distText = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
-        const driveMins = (km * 1.35) / 38 * 60;
-        const walkMins = (km * 1.25) / 4.5 * 60;
-        etaHtml = `
-          <div class="eta-box">
-            <span>📍 ${distText}</span>
-            <span>🚗 ${formatDuration(driveMins)}</span>
-            <span>🚶 ${formatDuration(walkMins)}</span>
-            <span class="eta-sub">직선 기반 예상</span>
-          </div>
-        `;
+        const kmFallback = haversineKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng);
+        const distFallback = kmFallback < 1 ? `${Math.round(kmFallback * 1000)}m` : `${kmFallback.toFixed(1)}km`;
+        const driveFallback = (kmFallback * 1.35) / 38 * 60;
+        const walkFallback = (kmFallback * 1.25) / 4.5 * 60;
+        const cached = state.etaCache[p.id];
+        if (cached) {
+          etaHtml = `
+            <div class="eta-box" id="eta-live-box">
+              <span>🛣️ ${cached.driveDist}</span>
+              <span>🚗 ${cached.driveTime}</span>
+              <span>🚶 ${cached.walkTime}</span>
+              <span class="eta-sub">도로 경로 기준</span>
+            </div>
+          `;
+        } else {
+          etaHtml = `
+            <div class="eta-box" id="eta-live-box">
+              <span>📍 ${distFallback}</span>
+              <span>🚗 ${formatDuration(driveFallback)}</span>
+              <span>🚶 ${formatDuration(walkFallback)}</span>
+              <span class="eta-sub">도로 계산 중…</span>
+            </div>
+          `;
+          const from = `${state.userLoc.lng},${state.userLoc.lat}`;
+          const to = `${p.lng},${p.lat}`;
+          Promise.all([
+            fetch(`https://router.project-osrm.org/route/v1/driving/${from};${to}?overview=false`).then(r => r.ok ? r.json() : null).catch(() => null),
+            fetch(`https://router.project-osrm.org/route/v1/foot/${from};${to}?overview=false`).then(r => r.ok ? r.json() : null).catch(() => null)
+          ]).then(([dr, ft]) => {
+            const dRoute = dr && dr.routes && dr.routes[0];
+            const fRoute = ft && ft.routes && ft.routes[0];
+            if (!dRoute && !fRoute) {
+              const box = document.getElementById("eta-live-box");
+              if (box && state.selectedId === p.id) {
+                const sub = box.querySelector(".eta-sub");
+                if (sub) sub.textContent = "추정치 (연결 지연)";
+              }
+              return;
+            }
+            const driveKm = dRoute ? dRoute.distance / 1000 : kmFallback * 1.35;
+            const driveDist = driveKm < 1 ? `${Math.round(driveKm * 1000)}m` : `${driveKm.toFixed(1)}km`;
+            const driveTime = dRoute ? formatDuration(dRoute.duration / 60) : formatDuration(driveFallback);
+            const walkTime = fRoute ? formatDuration(fRoute.duration / 60) : formatDuration(walkFallback);
+            state.etaCache[p.id] = { driveDist, driveTime, walkTime };
+            const box = document.getElementById("eta-live-box");
+            if (box && state.selectedId === p.id) {
+              box.innerHTML = `
+                <span>🛣️ ${driveDist}</span>
+                <span>🚗 ${driveTime}</span>
+                <span>🚶 ${walkTime}</span>
+                <span class="eta-sub">도로 경로 기준</span>
+              `;
+            }
+          });
+        }
       }
       document.getElementById("sheet-body").innerHTML = `
         ${etaHtml}
@@ -2181,6 +2376,14 @@
           <i data-lucide="zoom-in" style="width:14px;height:14px;"></i>지도에서 크게 보기
         </button>
       `;
+      if (state.userLoc) {
+        const navDirUrl = `https://map.naver.com/p/directions/${state.userLoc.lng},${state.userLoc.lat},내위치,,/${p.lng},${p.lat},${encodeURIComponent(p.short || p.name)},,/car`;
+        actionsHtml += `
+          <a class="btn-navi" href="${navDirUrl}" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="navigation" style="width:13px;height:13px;"></i>네이버 길찾기
+          </a>
+        `;
+      }
       if (p.blog) {
         actionsHtml += `
           <a class="btn-blog" href="${p.blog}" target="_blank" rel="noopener noreferrer">
@@ -2460,6 +2663,7 @@
 
     let lastLabelMode = map.getZoom() >= LABEL_ZOOM_THRESHOLD;
     map.on("zoomend", () => {
+      renderBaseLandmarks();
       const nextMode = map.getZoom() >= LABEL_ZOOM_THRESHOLD;
       if (nextMode !== lastLabelMode) {
         lastLabelMode = nextMode;
