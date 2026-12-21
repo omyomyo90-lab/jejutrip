@@ -3862,7 +3862,11 @@
       { name: "CU 제주남문점", lat: 33.5082, lng: 126.5226, brand: "cu", note: "제주시 삼도2동 803-25 (24시간)" },
       { name: "CU 제주시민점", lat: 33.5112, lng: 126.5205, brand: "cu", note: "제주시 삼도2동 228-35 (24시간)" },
       { name: "세븐일레븐 제주이도아람점", lat: 33.4979, lng: 126.5301, brand: "seven", note: "제주시 이도이동 1011-6" },
-      { name: "세븐일레븐 제주고마로점", lat: 33.5011, lng: 126.5433, brand: "seven", note: "제주시 이도이동 409-5" }
+      { name: "세븐일레븐 제주고마로점", lat: 33.5011, lng: 126.5433, brand: "seven", note: "제주시 이도이동 409-5" },
+      { name: "GS25 서귀중문점", lat: 33.2518, lng: 126.4281, brand: "gs", note: "서귀포시 천제연로 210" },
+      { name: "GS25 제주함덕점", lat: 33.5425, lng: 126.6694, brand: "gs", note: "조천읍 함덕리 1002-16" },
+      { name: "세븐일레븐 제주법원점", lat: 33.4932, lng: 126.5356, brand: "seven", note: "제주시 이도이동 1082-3" },
+      { name: "세븐일레븐 제주화물터미널점", lat: 33.5112, lng: 126.5789, brand: "seven", note: "제주시 도련일동 2574-1" }
     ];
 
     function drawConvPoints(items) {
@@ -3951,40 +3955,43 @@
       if (label) label.textContent = "편의점 불러오는 중...";
       if (showMsg) showToast("제주 전역 GS25·CU·세븐일레븐·이마트24·에브리데이 검색 중...");
 
-      const query = `[out:json][timeout:18];(node["shop"="convenience"](33.10,126.14,33.58,126.98);way["shop"="convenience"](33.10,126.14,33.58,126.98););out center;`;
+      const query = `[out:json][timeout:15];node["shop"="convenience"](33.10,126.14,33.58,126.98);out;`;
       const mirrors = [
         "https://overpass-api.de/api/interpreter",
-        "https://lz4.overpass-api.de/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter",
-        "https://z.overpass-api.de/api/interpreter"
+        "https://overpass.private.coffee/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
       ];
+
+      const fetchMirror = async (base) => {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 14000) : null;
+        try {
+          const res = await fetch(`${base}?data=${encodeURIComponent(query)}`, ctrl ? { signal: ctrl.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error("not ok");
+          const json = await res.json();
+          if (json && Array.isArray(json.elements) && json.elements.length > 20) return json;
+          throw new Error("empty");
+        } catch (e) {
+          if (timer) clearTimeout(timer);
+          throw e;
+        }
+      };
 
       (async () => {
         let data = null;
-        for (const base of mirrors) {
-          if (!state.showConv) return;
-          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
-          try {
-            const res = await fetch(`${base}?data=${encodeURIComponent(query)}`, ctrl ? { signal: ctrl.signal } : undefined);
-            if (timer) clearTimeout(timer);
-            if (res.ok) {
-              const json = await res.json();
-              if (json && Array.isArray(json.elements) && json.elements.length > 20) {
-                data = json;
-                break;
-              }
-            }
-          } catch (e) {
-            if (timer) clearTimeout(timer);
-          }
+        try {
+          data = await Promise.any(mirrors.map(m => fetchMirror(m)));
+        } catch (e) {
+          data = null;
         }
 
         if (!state.showConv) return;
         if (!data) {
           updateConvBrandCounts(FALLBACK_CONV);
           drawConvPoints(FALLBACK_CONV);
-          showToast("외부 지도 서버 응답이 막혀 기본 9곳만 표시 중 (배포 페이지에서 전체 조회됨)");
+          showToast(`미리보기 창은 외부 서버가 차단돼 기본 ${FALLBACK_CONV.length}곳만 표시됨 · GitHub Pages 링크에서 전체 조회됩니다`);
           return;
         }
 
