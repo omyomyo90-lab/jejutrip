@@ -1429,26 +1429,26 @@
       gap: 4px;
       white-space: nowrap;
     }
-    /* Zero-scroll compact D-Day & Weather View */
+    /* Zero-scroll spacious D-Day & Weather View */
     #view-dday .dday-no-scroll {
       height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 10px 12px 12px;
+      gap: 10px;
+      padding: 12px 14px 12px;
       overflow: hidden;
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
     }
     .weather-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 11px 8px;
+      border-radius: 15px;
+      padding: 11px 13px 10px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       flex: 0 0 auto;
     }
     .weather-top {
@@ -1465,17 +1465,17 @@
       min-width: 0;
     }
     .weather-title {
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
     }
     .weather-src-tag {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #0369A1;
       background: #E0F2FE;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -1491,9 +1491,9 @@
       border: none;
       background: transparent;
       color: #6E6259;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -1506,13 +1506,13 @@
     .weather-days-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
     }
     .weather-day-btn {
       border: 1px solid #EFE5D8;
       background: #FFFBF6;
-      border-radius: 10px;
-      padding: 5px 5px 6px;
+      border-radius: 11px;
+      padding: 7px 6px 7px;
       text-align: center;
       cursor: pointer;
       display: flex;
@@ -1522,11 +1522,11 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .weather-day-btn.active {
-      border: 1.8px solid var(--tangerine);
+      border: 2px solid var(--tangerine);
       background: #FFF4E5;
     }
     .wd-date {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
@@ -1535,14 +1535,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 10px;
-      line-height: 1.15;
+      gap: 4px;
+      font-size: 11.5px;
+      line-height: 1.2;
       color: #3D352E;
       white-space: nowrap;
     }
     .wd-half-lbl {
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
       color: #8C7E71;
     }
@@ -1551,9 +1551,9 @@
       color: #1E293B;
     }
     .wd-meta {
-      font-size: 8.8px;
+      font-size: 9.8px;
       color: #64748B;
-      line-height: 1.1;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1561,60 +1561,71 @@
     .weather-trend-box {
       background: #F8FAFC;
       border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 5px 8px 4px;
+      border-radius: 11px;
+      padding: 6px 10px 4px;
     }
     .weather-trend-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: #475569;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
     .weather-trend-svg {
       width: 100%;
-      height: 76px;
+      height: 86px;
       display: block;
     }
     .weather-status-msg {
-      font-size: 11px;
+      font-size: 12px;
       color: #64748B;
       text-align: center;
-      padding: 18px 8px;
+      padding: 20px 8px;
       font-weight: 600;
     }
     #view-dday .dday-progress-card {
-      padding: 8px 11px;
+      padding: 10px 14px;
       margin-bottom: 0;
-      border-radius: 12px;
+      border-radius: 14px;
       flex: 0 0 auto;
     }
-    #view-dday .dday-progress-top { margin-bottom: 5px; }
-    #view-dday .dday-progress-title { font-size: 12.5px; }
-    #view-dday .dday-bar-bg { height: 7px; }
-    #view-dday .dday-bar-labels { margin-top: 3px; font-size: 10px; }
+    #view-dday .dday-progress-top { margin-bottom: 6px; }
+    #view-dday .dday-progress-title { font-size: 14px; }
+    #view-dday .dday-progress-badge { font-size: 11.5px; padding: 3px 9px; }
+    #view-dday .dday-bar-bg { height: 10px; }
+    #view-dday .dday-bar-labels { margin-top: 4px; font-size: 11.5px; }
     #view-dday .dday-grid {
       flex: 1 1 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 12px;
       margin-bottom: 0;
       min-height: 0;
-      align-content: start;
+      align-items: stretch;
     }
     #view-dday .dday-card {
-      padding: 10px 11px;
-      gap: 5px;
-      border-radius: 13px;
+      padding: 16px 16px 14px;
+      gap: 8px;
+      border-radius: 16px;
+      justify-content: space-between;
     }
-    #view-dday .dday-card-title { font-size: 13px; }
-    #view-dday .dday-target-time { font-size: 10.5px; }
-    #view-dday .dday-countdown { font-size: 17px; }
-    #view-dday .dday-footer { padding-top: 6px; font-size: 10.5px; }
+    #view-dday .dday-card-title { font-size: 17px; line-height: 1.25; }
+    #view-dday .dday-next-badge { font-size: 11px; padding: 3px 8px; }
+    #view-dday .dday-target-time { font-size: 13px; }
+    #view-dday .dday-countdown {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 4px 0;
+    }
+    #view-dday .dday-footer {
+      padding-top: 10px;
+      font-size: 12.5px;
+    }
     #view-dday .dday-note {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--text-muted);
       text-align: center;
       margin: 0;
@@ -1622,21 +1633,30 @@
       flex: 0 0 auto;
     }
     @media (max-width: 640px) {
-      #view-dday .dday-no-scroll { padding: 7px 8px 8px; gap: 6px; }
-      .weather-card { padding: 7px 8px 6px; gap: 5px; }
-      .weather-title { font-size: 12px; }
+      #view-dday .dday-no-scroll { padding: 8px 9px 9px; gap: 7px; }
+      .weather-card { padding: 8px 9px 7px; gap: 6px; }
+      .weather-title { font-size: 13px; }
       .weather-src-tag { display: none; }
+      .weather-city-btn { font-size: 11px; padding: 3px 9px; }
       .weather-days-grid { gap: 4px; }
-      .weather-day-btn { padding: 4px 2px 5px; }
-      .wd-date { font-size: 10px; }
-      .wd-half { font-size: 9.5px; gap: 2px; }
-      .wd-meta { font-size: 8.2px; }
-      .weather-trend-svg { height: 66px; }
-      #view-dday .dday-grid { grid-template-columns: 1fr; gap: 6px; }
-      #view-dday .dday-card { padding: 8px 10px; gap: 3px; }
-      #view-dday .dday-countdown { font-size: 15.5px; }
-      #view-dday .dday-card-title { font-size: 12.5px; }
-      #view-dday .dday-footer { padding-top: 4px; }
+      .weather-day-btn { padding: 5px 2px 5px; }
+      .wd-date { font-size: 11px; }
+      .wd-half { font-size: 10.5px; gap: 2px; }
+      .wd-meta { font-size: 8.6px; }
+      .weather-trend-svg { height: 70px; }
+      #view-dday .dday-progress-card { padding: 8px 11px; }
+      #view-dday .dday-progress-title { font-size: 13px; }
+      #view-dday .dday-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+      #view-dday .dday-card { padding: 10px 13px; gap: 4px; justify-content: center; }
+      #view-dday .dday-card-title { font-size: 15px; }
+      #view-dday .dday-target-time { font-size: 11.5px; }
+      #view-dday .dday-countdown { font-size: 22px; margin: 1px 0; }
+      #view-dday .dday-footer { padding-top: 6px; font-size: 11.5px; }
+      #view-dday .dday-note { font-size: 10px; }
     }
     .flight-risk-bar {
       display: grid;
@@ -1697,9 +1717,9 @@
     }
     @media (max-width: 640px) {
       .flight-risk-item { padding: 4px 6px; }
-      .fr-route { font-size: 9.5px; }
-      .fr-metrics { font-size: 8.2px; }
-      .fr-badge { font-size: 9px; padding: 1px 5px; }
+      .fr-route { font-size: 10.5px; }
+      .fr-metrics { font-size: 9px; }
+      .fr-badge { font-size: 10px; padding: 2px 6px; }
       .weather-kma-link { font-size: 9px; }
     }
     /* D-Day View */
@@ -1880,6 +1900,305 @@
     .scroll-view {
       overflow-x: hidden;
     }
+
+    /* Senior-friendly high-contrast large typography & comfortable tap targets */
+    :root {
+      --text: #1A1614;
+      --text-muted: #4A3F35;
+    }
+    body { font-size: 16.5px; color: #1A1614; }
+    .header-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .header-sub { font-size: 13.5px; color: #4A3F35; font-weight: 600; }
+    .tab-btn { font-size: 14.5px; font-weight: 800; padding: 10px 6px; min-height: 44px; }
+    .strip-label { font-size: 13.5px; font-weight: 800; color: #3D332B; }
+    .pill-chip { font-size: 14px; font-weight: 700; padding: 7px 13px; min-height: 36px; }
+    .map-fit-btn, .layer-btn { font-size: 13.5px; font-weight: 800; padding: 6px 11px; }
+    .legend-toggle { font-size: 14px; font-weight: 800; }
+    .legend-item { font-size: 13.5px; font-weight: 600; padding: 2px 0; }
+    .map-landmark {
+      font-size: 13px;
+      font-weight: 800;
+      color: #2B2118;
+      text-shadow: -1.5px -1.5px 0 #FFFFFF, 1.5px -1.5px 0 #FFFFFF, -1.5px 1.5px 0 #FFFFFF, 1.5px 1.5px 0 #FFFFFF, 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .map-landmark.major { font-size: 14.5px; color: #1A3A2E; }
+    .route-banner-title { font-size: 14.5px; font-weight: 800; }
+    .route-banner-stops { font-size: 13.5px; line-height: 1.45; }
+    .conv-brand-pill { font-size: 13.5px; padding: 6px 12px; }
+    .sheet-title { font-size: 21px; font-weight: 800; }
+    .sheet-body { font-size: 15.5px; line-height: 1.6; color: #1A1614; }
+    .sheet-actions a, .sheet-actions button { font-size: 14.5px; font-weight: 800; min-height: 42px; }
+    .badge { font-size: 12px; font-weight: 800; padding: 3px 8px; }
+    .place-card { padding: 15px; }
+    .place-card-name { font-size: 17.5px; font-weight: 800; }
+    .place-card-addr { font-size: 14px; color: #4A3F35; }
+    .place-card-meta { font-size: 14px; line-height: 1.5; color: #3A312A; }
+    .place-card-footer { font-size: 14px; }
+    .mini-link { font-size: 13.5px; font-weight: 800; }
+    .list-count { font-size: 14.5px; font-weight: 700; color: #3D332B; }
+    .search-box input { font-size: 16px; }
+    .trip-hero-title { font-size: 18.5px; }
+    .trip-tag { font-size: 13.5px; font-weight: 700; }
+    .section-title { font-size: 17.5px; }
+    .day-card-title { font-size: 17px; }
+    .tl-num { width: 26px; height: 26px; font-size: 13.5px; }
+    .tl-time { font-size: 14px; font-weight: 800; }
+    .tl-name { font-size: 16px; font-weight: 800; }
+    .tl-note { font-size: 14px; color: #3D332B; line-height: 1.45; }
+    .food5-name { font-size: 16px; }
+    .food5-meta { font-size: 14px; }
+    .check-item label { font-size: 15.5px; font-weight: 600; }
+    .check-add-row input { font-size: 15px; }
+    .check-add-row button { font-size: 14px; font-weight: 800; }
+    /* D-Day & Weather: bigger, crisper, higher contrast */
+    .weather-title { font-size: 16.5px; }
+    .weather-city-btn { font-size: 13.5px; padding: 5px 14px; }
+    .weather-kma-link { font-size: 11.5px; padding: 3px 8px; }
+    .weather-src-tag { font-size: 11.5px; padding: 3px 8px; }
+    .wd-date { font-size: 14px; }
+    .wd-half { font-size: 13px; gap: 4px; }
+    .wd-half-lbl { font-size: 11.5px; color: #5C4E42; }
+    .wd-meta { font-size: 11px; color: #475569; font-weight: 600; }
+    .weather-trend-head { font-size: 12.5px; color: #334155; }
+    .weather-trend-svg { height: 94px; }
+    .fr-route { font-size: 12px; }
+    .fr-metrics { font-size: 10.5px; color: #475569; }
+    .fr-badge { font-size: 11.5px; padding: 3px 8px; }
+    #view-dday .dday-progress-title { font-size: 15.5px; }
+    #view-dday .dday-progress-badge { font-size: 12.5px; padding: 4px 10px; }
+    #view-dday .dday-bar-labels { font-size: 12.5px; }
+    #view-dday .dday-card-title { font-size: 19px; }
+    #view-dday .dday-next-badge { font-size: 12px; padding: 3px 9px; }
+    #view-dday .dday-target-time { font-size: 14.5px; color: #4A3F35; }
+    #view-dday .dday-countdown { font-size: clamp(26px, 3.3vw, 38px); }
+    #view-dday .dday-footer { font-size: 13.5px; color: #4A3F35; }
+    #view-dday .dday-note { font-size: 12.5px; color: #4A3F35; }
+    @media (max-width: 640px) {
+      .header-title { font-size: 17px; }
+      .header-sub { font-size: 12px; }
+      .tab-btn { font-size: 13px; padding: 8px 4px; min-height: 42px; }
+      .pill-chip { font-size: 13px; padding: 6px 11px; min-height: 34px; }
+      .map-fit-btn, .layer-btn { font-size: 12.5px; padding: 5px 9px; }
+      .weather-title { font-size: 14.5px; }
+      .weather-city-btn { font-size: 12.5px; padding: 4px 10px; }
+      .wd-date { font-size: 12.5px; }
+      .wd-half { font-size: 11.5px; gap: 2px; }
+      .wd-half-lbl { font-size: 10px; }
+      .wd-meta { font-size: 9.8px; }
+      .weather-trend-svg { height: 78px; }
+      .flight-risk-bar { grid-template-columns: 1fr; gap: 5px; }
+      .fr-route { font-size: 12.5px; }
+      .fr-metrics { font-size: 11px; }
+      .fr-badge { font-size: 11.5px; }
+      #view-dday .dday-no-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 8px; padding: 9px 9px 14px; }
+      #view-dday .dday-grid { grid-template-rows: auto; gap: 8px; }
+      #view-dday .dday-card { padding: 13px 14px; gap: 6px; }
+      #view-dday .dday-card-title { font-size: 17px; }
+      #view-dday .dday-target-time { font-size: 13px; }
+      #view-dday .dday-countdown { font-size: 26px; }
+      #view-dday .dday-footer { font-size: 12.5px; }
+    }
+    .traffic-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1E293B;
+      padding: 4px 7px;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.45);
+      flex: 0 0 auto;
+    }
+    .tl-bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #334155;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tl-bulb.red.on {
+      background: #EF4444;
+      box-shadow: 0 0 8px #EF4444, 0 0 2px #FCA5A5;
+    }
+    .tl-bulb.yellow.on {
+      background: #FACC15;
+      box-shadow: 0 0 8px #FACC15, 0 0 2px #FEF08A;
+    }
+    .tl-bulb.green.on {
+      background: #22C55E;
+      box-shadow: 0 0 8px #22C55E, 0 0 2px #86EFAC;
+    }
+    .tl-bulb.dim-red { background: #4C1D24; }
+    .tl-bulb.dim-yellow { background: #4A3B12; }
+    .tl-bulb.dim-green { background: #143D29; }
+    /* Refined Full-Bleed Zero-Scroll D-Day & Weather Layout */
+    #view-dday .dday-no-scroll {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px 10px;
+      overflow: hidden !important;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    #view-dday .weather-card {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px 9px;
+      border-radius: 14px;
+    }
+    #view-dday #weather-content {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #view-dday .weather-days-grid {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    #view-dday .weather-day-btn {
+      padding: 7px 6px;
+      gap: 3px;
+      border-radius: 10px;
+    }
+    #view-dday .wd-date { font-size: 13.5px; }
+    #view-dday .wd-half { font-size: 12.5px; }
+    #view-dday .wd-half-lbl { font-size: 11px; }
+    #view-dday .wd-meta { font-size: 10.5px; }
+    #view-dday .weather-trend-box {
+      flex: 0 0 auto;
+      height: 196px;
+      min-height: 180px;
+      max-height: 204px;
+      display: flex;
+      flex-direction: column;
+      padding: 7px 10px 4px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+    #view-dday .weather-trend-head {
+      flex: 0 0 auto;
+      font-size: 12px;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    #view-dday .weather-trend-svg-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    #view-dday .weather-trend-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #view-dday .flight-risk-bar {
+      flex: 0 0 auto;
+      padding-top: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    #view-dday .flight-risk-item {
+      padding: 6px 10px;
+      border-radius: 9px;
+    }
+    #view-dday .fr-route { font-size: 12.5px; }
+    #view-dday .fr-metrics { font-size: 10.5px; }
+    #view-dday .dday-progress-card {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 12px;
+    }
+    #view-dday .dday-progress-top { margin-bottom: 4px; }
+    #view-dday .dday-progress-title { font-size: 13.5px; }
+    #view-dday .dday-bar-bg { height: 7px; }
+    #view-dday .dday-bar-labels { font-size: 11px; margin-top: 3px; }
+    #view-dday .dday-grid {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      gap: 7px;
+      margin-bottom: 0;
+    }
+    #view-dday .dday-card.is-hero {
+      grid-column: 1 / -1;
+      padding: 10px 14px;
+      border: 2px solid var(--tangerine);
+      background: linear-gradient(135deg, #FFF8EE 0%, #FFFFFF 65%);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "top top"
+        "cd time"
+        "foot foot";
+      align-items: center;
+      gap: 4px 12px;
+    }
+    #view-dday .dday-card.is-hero .dday-card-top { grid-area: top; }
+    #view-dday .dday-card.is-hero .dday-countdown { grid-area: cd; font-size: clamp(24px, 3vw, 32px); margin: 0; line-height: 1.1; }
+    #view-dday .dday-card.is-hero .dday-target-time { grid-area: time; font-size: 13px; text-align: right; white-space: nowrap; }
+    #view-dday .dday-card.is-hero .dday-footer { grid-area: foot; padding-top: 5px; font-size: 12px; }
+    #view-dday .dday-card.is-hero .dday-card-title { font-size: 17px; }
+    #view-dday .dday-card.is-compact {
+      padding: 8px 11px 7px;
+      gap: 3px;
+      justify-content: space-between;
+    }
+    #view-dday .dday-card.is-compact .dday-card-title { font-size: 14px; line-height: 1.2; }
+    #view-dday .dday-card.is-compact .dday-target-time { font-size: 11px; }
+    #view-dday .dday-card.is-compact .dday-countdown { font-size: 16.5px; line-height: 1.15; margin: 1px 0; }
+    #view-dday .dday-card.is-compact .dday-footer { padding-top: 4px; font-size: 11px; }
+    #view-dday .dday-card.is-compact .dday-map-cta { font-size: 10.5px; }
+    #view-dday .dday-note { display: none; }
+    @media (max-width: 640px) {
+      #view-dday .dday-no-scroll { padding: 6px 7px 7px; gap: 5px; }
+      #view-dday .weather-card { padding: 8px 8px 7px; gap: 5px; }
+      #view-dday .weather-days-grid { gap: 4px; }
+      #view-dday .weather-day-btn { padding: 5px 2px; gap: 2px; }
+      #view-dday .wd-date { font-size: 11.5px; }
+      #view-dday .wd-half { font-size: 11px; gap: 2px; }
+      #view-dday .wd-half-lbl { font-size: 9.5px; }
+      #view-dday .wd-meta { font-size: 9px; }
+      #view-dday .weather-trend-box { height: 158px; min-height: 146px; max-height: 164px; padding: 6px 7px 4px; }
+      #view-dday .weather-trend-head { font-size: 10.5px; }
+      #view-dday .flight-risk-item { padding: 4px 6px; }
+      #view-dday .fr-route { font-size: 10.5px; }
+      #view-dday .fr-metrics { font-size: 8.8px; }
+      .tl-bulb { width: 9.5px; height: 9.5px; }
+      .traffic-light { gap: 3.5px; padding: 3px 5px; }
+      #view-dday .dday-card.is-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: "top" "cd" "time" "foot";
+        padding: 8px 10px 7px;
+        gap: 2px;
+      }
+      #view-dday .dday-card.is-hero .dday-card-title { font-size: 15px; }
+      #view-dday .dday-card.is-hero .dday-countdown { font-size: 22px; }
+      #view-dday .dday-card.is-hero .dday-target-time { font-size: 11px; text-align: left; }
+      #view-dday .dday-card.is-hero .dday-footer { padding-top: 4px; font-size: 11px; }
+      #view-dday .dday-card.is-compact { padding: 6px 8px 5px; gap: 1px; }
+      #view-dday .dday-card.is-compact .dday-card-title { font-size: 12px; }
+      #view-dday .dday-card.is-compact .dday-target-time { font-size: 9.5px; }
+      #view-dday .dday-card.is-compact .dday-countdown { font-size: 14px; }
+      #view-dday .dday-card.is-compact .dday-footer { padding-top: 3px; font-size: 9.5px; gap: 3px; flex-wrap: wrap; }
+      #view-dday .dday-card.is-compact .trip-tag { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1927,11 +2246,9 @@
             <span class="strip-label">분류</span>
             <button class="pill-chip active" data-filter="all">전체</button>
             <button class="pill-chip active" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
-            <button class="pill-chip active" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
-            <button class="pill-chip active" data-filter="스타벅스"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
+            <button class="pill-chip active" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페 48</button>
             <button class="pill-chip active" data-filter="마트"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
             <button class="pill-chip active" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
-            <button class="pill-chip active" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 42</button>
           </div>
         </div>
 
@@ -2030,7 +2347,6 @@
               <button class="pill-chip active" data-cat="all">전체</button>
               <button class="pill-chip" data-cat="식당">식당</button>
               <button class="pill-chip" data-cat="카페">카페</button>
-              <button class="pill-chip" data-cat="스타벅스">스타벅스</button>
               <button class="pill-chip" data-cat="마트">마트</button>
               <button class="pill-chip" data-cat="편의점">편의점</button>
               <button class="pill-chip" data-cat="관광지">관광지</button>
@@ -2128,27 +2444,27 @@
       { id: 1, name: "헤리티크제주(결혼식장)", short: "헤리티크제주", source: "dd", cat: "이동·예식", special: "wedding", addr: "제주 제주시 한북로 154", lat: 33.4898, lng: 126.4733, url: "https://naver.me/x2YrstXS", inviteUrl: "https://salondeletter.com/w/gazjtqo9lo", hours: "수~일 10:00~19:00 (월·화 휴무)", menu: "결혼식장 / 웨딩홀", memo: "소중한 예식 장소 · 주차 여유 확인", phone: "064-900-1716" },
       { id: 2, name: "제주공항", short: "제주공항", source: "dd", cat: "이동·예식", special: "airport", addr: "제주 제주시 공항로 2", lat: 33.5104, lng: 126.4914, url: "https://naver.me/FWTgwRUK", hours: "상시 운영 (항공편 시간 확인)", menu: "출발·도착 거점", memo: "1층 렌터카하우스 1구역 2승차장에서 SK렌터카 셔틀 탑승", phone: "방문 전 네이버 지도 확인" },
       { id: 3, name: "렌터카(SK렌터카 제주지점)", short: "SK렌터카 제주지점", source: "dd", cat: "이동·예식", special: "car", addr: "제주 제주시 공항로1길 44", lat: 33.5042, lng: 126.4789, url: "https://naver.me/GDQhjKGd", hours: "대여 06:30~22:00 / 반납 06:00~21:00", menu: "차량 인수·반납 (셔틀 운행)", memo: "공항 셔틀 6~16분 간격 운행 · 운전면허증 필수 지참", phone: "064-726-6460" },
-      { id: 4, name: "맛나식당", source: "dd", cat: "식당", addr: "제주 서귀포시 동류암로 41", lat: 33.4494, lng: 126.9154, url: "https://naver.me/xEX4vakz", hours: "방문 전 네이버 지도 확인", menu: "갈치조림, 고등어조림", memo: "딸램추천 성산 갈치조림 맛집 (조기 마감 주의)", phone: "네이버 지도 확인" },
-      { id: 5, name: "한라산아래첫마을 영농조합법인", source: "dd", cat: "식당", addr: "제주 서귀포시 산록남로 675", lat: 33.3079, lng: 126.3568, url: "https://naver.me/FVFIariW", hours: "방문 전 네이버 지도 확인", menu: "제주 메밀 비비작작면, 들기름메밀면", memo: "딸램추천 메밀국수 맛집 · 산록남로 드라이브 코스", phone: "네이버 지도 확인" },
-      { id: 6, name: "커피템플", source: "dd", cat: "카페", addr: "제주 제주시 영평길 269", lat: 33.4748, lng: 126.5786, url: "https://naver.me/G8fANFH3", hours: "방문 전 네이버 지도 확인", menu: "텐저린 카푸치노, 드립 커피", memo: "딸램추천 스페셜티 카페 · 감귤밭 뷰 인기", phone: "네이버 지도 확인" },
-      { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "방문 전 네이버 지도 확인", menu: "고기국수", memo: "딸램추천 제주시 대표 고기국수 · 신라스테이 인근", phone: "네이버 지도 확인" },
+      { id: 4, name: "맛나식당", source: "dd", cat: "식당", addr: "제주 서귀포시 동류암로 41", lat: 33.4494, lng: 126.9154, url: "https://naver.me/xEX4vakz", hours: "방문 전 네이버 지도 확인", menu: "갈치조림, 고등어조림", memo: "성산 갈치조림 맛집 (조기 마감 주의)", phone: "네이버 지도 확인" },
+      { id: 5, name: "한라산아래첫마을 영농조합법인", source: "dd", cat: "식당", addr: "제주 서귀포시 산록남로 675", lat: 33.3079, lng: 126.3568, url: "https://naver.me/FVFIariW", hours: "방문 전 네이버 지도 확인", menu: "제주 메밀 비비작작면, 들기름메밀면", memo: "메밀국수 맛집 · 산록남로 드라이브 코스", phone: "네이버 지도 확인" },
+      { id: 6, name: "커피템플", source: "dd", cat: "카페", addr: "제주 제주시 영평길 269", lat: 33.4748, lng: 126.5786, url: "https://naver.me/G8fANFH3", hours: "방문 전 네이버 지도 확인", menu: "텐저린 카푸치노, 드립 커피", memo: "스페셜티 카페 · 감귤밭 뷰 인기", phone: "네이버 지도 확인" },
+      { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "방문 전 네이버 지도 확인", menu: "고기국수", memo: "제주시 대표 고기국수 · 신라스테이 인근", phone: "네이버 지도 확인" },
       { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 표선면 가시리 (산158-4, 붉은오름 출입구)", lat: 33.4079, lng: 126.6433, url: "https://naver.me/G8fAS9oE", hours: "09:00~17:00 (17:00까지 퇴장 완료 · 연중무휴)", menu: "무료 입장 (예약 불필요)", memo: "붉은오름 입구 주차장 이용 추천 · 우천·폭설 시 통제 가능 · 왕복 2~2.5시간", phone: "064-784-4280" },
-      { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남원읍 남한로21번길 56", lat: 33.2842, lng: 126.7165, url: "https://naver.me/5g4jNjce", hours: "07:30~15:00 (화요일 휴무 · 재료 소진 시 마감)", menu: "찹쌀꽈배기, 대파꽈배기, 팥도넛, 식빵", memo: "딸램추천 빵지순례 명소 · 오전 일찍 방문 권장", phone: "064-764-5006" },
-      { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "방문 전 네이버 지도 확인", menu: "치즈크러스트 피자, 김치볶음밥", memo: "딸램추천 인기 피자 맛집 (대기 확인 권장)", phone: "네이버 지도 확인" },
+      { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남원읍 남한로21번길 56", lat: 33.2842, lng: 126.7165, url: "https://naver.me/5g4jNjce", hours: "07:30~15:00 (화요일 휴무 · 재료 소진 시 마감)", menu: "찹쌀꽈배기, 대파꽈배기, 팥도넛, 식빵", memo: "빵지순례 명소 · 오전 일찍 방문 권장", phone: "064-764-5006" },
+      { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "방문 전 네이버 지도 확인", menu: "치즈크러스트 피자, 김치볶음밥", memo: "인기 피자 맛집 (대기 확인 권장)", phone: "네이버 지도 확인" },
       { id: 11, name: "송악산둘레길", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 대정읍 상모리 245", lat: 33.1995, lng: 126.2899, url: "https://naver.me/FEgEmkuW", hours: "상시 개방 (강풍 시 주의)", menu: "무료 입장", memo: "마라도·형제섬 전망이 펼쳐지는 해안 둘레길", phone: "네이버 지도 확인" },
       { id: 12, name: "한라생태숲", source: "dd", cat: "관광지", addr: "제주 제주시 516로 2596", lat: 33.4316, lng: 126.5964, url: "https://naver.me/58qoT1sQ", hours: "동절기 운영시간 확인", menu: "무료 입장", memo: "516도로 드라이브와 함께 즐기기 좋은 겨울 숲", phone: "네이버 지도 확인" },
-      { id: 13, name: "광어다 표선 본점", source: "dd", cat: "식당", addr: "제주 서귀포시 민속해안로 73", lat: 33.3248, lng: 126.8428, url: "https://naver.me/52afyPqT", hours: "방문 전 네이버 지도 확인", menu: "숙성 광어회, 회덮밥, 초밥", memo: "딸램추천 표선 횟집", phone: "네이버 지도 확인" },
-      { id: 14, name: "담소요 편집샵", source: "dd", cat: "카페", addr: "제주 서귀포시 신례천로 195", lat: 33.2856, lng: 126.6251, url: "https://naver.me/I5wpfSYz", hours: "방문 전 네이버 지도 확인", menu: "제주 소품·편집샵", memo: "딸램추천 감성 소품샵 · 남원·신례 인근", phone: "네이버 지도 확인" },
-      { id: 15, name: "마노커피하우스", source: "dd", cat: "카페", addr: "제주 서귀포시 천제연로188번길 6-6", lat: 33.2519, lng: 126.4258, url: "https://naver.me/FAAKTrkJ", hours: "방문 전 네이버 지도 확인", menu: "핸드드립, 스페셜티 커피", memo: "딸램추천 중문 인근 조용한 카페", phone: "네이버 지도 확인" },
-      { id: 16, name: "홉히", source: "dd", cat: "카페", addr: "제주 제주시 서해안로 468-2", lat: 33.5169, lng: 126.4946, url: "https://naver.me/5kPltq5K", hours: "방문 전 네이버 지도 확인", menu: "수제 디저트, 커피", memo: "딸램추천 제주시 서해안로 바다 앞 카페", phone: "네이버 지도 확인" },
-      { id: 17, name: "카멜커피 제주점", source: "dd", cat: "카페", addr: "제주 제주시 해맞이해안로 617-3", lat: 33.5536, lng: 126.8271, url: "https://naver.me/FVFIkbTd", hours: "방문 전 네이버 지도 확인", menu: "카멜커피, 아인슈페너", memo: "딸램추천 구좌 해안도로 카페", phone: "네이버 지도 확인" },
-      { id: 18, name: "명진전복", source: "dd", cat: "식당", addr: "제주 제주시 해맞이해안로 1282", lat: 33.5327, lng: 126.8891, url: "https://naver.me/5SKmCaYy", hours: "방문 전 네이버 지도 확인", menu: "전복돌솥밥, 전복구이, 전복죽", memo: "딸램추천 구좌·평대 바다 앞 전복 맛집", phone: "네이버 지도 확인" },
-      { id: 19, name: "구씨커피로스터스", source: "dd", cat: "카페", addr: "제주 제주시 구좌로 21", lat: 33.5249, lng: 126.8548, url: "https://naver.me/Fae7cSKq", hours: "방문 전 네이버 지도 확인", menu: "로스팅 원두, 필터 커피", memo: "딸램추천 구좌읍 로스터리 카페", phone: "네이버 지도 확인" },
+      { id: 13, name: "광어다 표선 본점", source: "dd", cat: "식당", addr: "제주 서귀포시 민속해안로 73", lat: 33.3248, lng: 126.8428, url: "https://naver.me/52afyPqT", hours: "방문 전 네이버 지도 확인", menu: "숙성 광어회, 회덮밥, 초밥", memo: "표선 횟집", phone: "네이버 지도 확인" },
+      { id: 14, name: "담소요 편집샵", source: "dd", cat: "카페", addr: "제주 서귀포시 신례천로 195", lat: 33.2856, lng: 126.6251, url: "https://naver.me/I5wpfSYz", hours: "방문 전 네이버 지도 확인", menu: "제주 소품·편집샵", memo: "감성 소품샵 · 남원·신례 인근", phone: "네이버 지도 확인" },
+      { id: 15, name: "마노커피하우스", source: "dd", cat: "카페", addr: "제주 서귀포시 천제연로188번길 6-6", lat: 33.2519, lng: 126.4258, url: "https://naver.me/FAAKTrkJ", hours: "방문 전 네이버 지도 확인", menu: "핸드드립, 스페셜티 커피", memo: "중문 인근 조용한 카페", phone: "네이버 지도 확인" },
+      { id: 16, name: "홉히", source: "dd", cat: "카페", addr: "제주 제주시 서해안로 468-2", lat: 33.5169, lng: 126.4946, url: "https://naver.me/5kPltq5K", hours: "방문 전 네이버 지도 확인", menu: "수제 디저트, 커피", memo: "제주시 서해안로 바다 앞 카페", phone: "네이버 지도 확인" },
+      { id: 17, name: "카멜커피 제주점", source: "dd", cat: "카페", addr: "제주 제주시 해맞이해안로 617-3", lat: 33.5536, lng: 126.8271, url: "https://naver.me/FVFIkbTd", hours: "방문 전 네이버 지도 확인", menu: "카멜커피, 아인슈페너", memo: "구좌 해안도로 카페", phone: "네이버 지도 확인" },
+      { id: 18, name: "명진전복", source: "dd", cat: "식당", addr: "제주 제주시 해맞이해안로 1282", lat: 33.5327, lng: 126.8891, url: "https://naver.me/5SKmCaYy", hours: "방문 전 네이버 지도 확인", menu: "전복돌솥밥, 전복구이, 전복죽", memo: "구좌·평대 바다 앞 전복 맛집", phone: "네이버 지도 확인" },
+      { id: 19, name: "구씨커피로스터스", source: "dd", cat: "카페", addr: "제주 제주시 구좌로 21", lat: 33.5249, lng: 126.8548, url: "https://naver.me/Fae7cSKq", hours: "방문 전 네이버 지도 확인", menu: "로스팅 원두, 필터 커피", memo: "구좌읍 로스터리 카페", phone: "네이버 지도 확인" },
       { id: 20, name: "위미동백나무군락", source: "dd", cat: "관광지", addr: "제주 서귀포시 남원읍 위미중앙로300번길 15", lat: 33.2747, lng: 126.6634, url: "https://naver.me/5p0puwja", blog: "https://m.blog.naver.com/lifeliking/224504243730", hours: "동절기 일몰 전 방문 권장", menu: "현장 확인 (사유지 참고: 기존 3,000원 안내)", memo: "제주도 기념물 제39호 · 제주동백수목원과 별개 입구 (참고 블로그 링크 있음)", phone: "네이버 지도 확인" },
-      { id: 21, name: "유동커피", source: "dd", cat: "카페", addr: "제주 서귀포시 태평로 406-1", lat: 33.2471, lng: 126.5648, hours: "방문 전 네이버 지도 확인", menu: "송산동커피, 아메리카노", memo: "딸램추천 서귀포 대표 로스터리 카페", phone: "네이버 지도 확인" },
+      { id: 21, name: "유동커피", source: "dd", cat: "카페", addr: "제주 서귀포시 태평로 406-1", lat: 33.2471, lng: 126.5648, hours: "방문 전 네이버 지도 확인", menu: "송산동커피, 아메리카노", memo: "서귀포 대표 로스터리 카페", phone: "네이버 지도 확인" },
       { id: 22, name: "큰엉해안경승지", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 남원읍 태위로 522-17", lat: 33.2762, lng: 126.7052, hours: "상시 개방", menu: "무료 입장", memo: "한반도 모양 숲길 포토존으로 유명한 해안 산책로", phone: "네이버 지도 확인" },
       { id: 23, name: "봄날", source: "dd", cat: "카페", addr: "제주 제주시 애월읍 애월로1길 25", lat: 33.4628, lng: 126.3095, hours: "방문 전 네이버 지도 확인", menu: "한라봉차, 아메리카노, 디저트", memo: "애월 한담해안산책로 바로 앞 오션뷰 카페 (12/25 동선)", phone: "네이버 지도 확인" },
-      { id: 24, name: "우진해장국", source: "dd", cat: "식당", addr: "제주 제주시 서사로 11", lat: 33.5117, lng: 126.5200, hours: "방문 전 네이버 지도 확인", menu: "고사리육개장, 몸국", memo: "딸램추천 제주시 대표 해장국 맛집 (웨이팅 확인)", phone: "네이버 지도 확인" },
+      { id: 24, name: "우진해장국", source: "dd", cat: "식당", addr: "제주 제주시 서사로 11", lat: 33.5117, lng: 126.5200, hours: "방문 전 네이버 지도 확인", menu: "고사리육개장, 몸국", memo: "제주시 대표 해장국 맛집 (웨이팅 확인)", phone: "네이버 지도 확인" },
       { id: 25, name: "협재해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 한림읍 한림로 329-10", lat: 33.3940, lng: 126.2397, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드빛 바다와 비양도 전망", phone: "네이버 지도 확인" },
       { id: 26, name: "함덕해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 조천읍 조함해안로 525", lat: 33.5432, lng: 126.6695, hours: "상시 개방", menu: "무료 입장", memo: "서우봉과 어우러진 맑은 해변 산책", phone: "네이버 지도 확인" },
       { id: 27, name: "월정리해변", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 해맞이해안로 485", lat: 33.5562, lng: 126.7960, hours: "상시 개방", menu: "무료 입장", memo: "카페거리와 투명한 바다가 예쁜 동쪽 해변", phone: "네이버 지도 확인" },
@@ -2202,43 +2518,43 @@
       { id: 65, name: "1158족욕카페", short: "1158족욕카페", source: "dd", cat: "카페", addr: "제주 제주시 애월해안로 230 2층 1158족욕카페", lat: 33.4675, lng: 126.3408, url: "https://naver.me/xiLlj6rC", hours: "12:00~18:00 (수요일 휴무)", menu: "족욕 + 차 (오션뷰 30분 체험)", memo: "고내포구 앞 공영주차장 이용 권장 · 애월 바다 뷰", phone: "064-799-1152" },
       // [스타벅스 · 36곳]
       // 서귀포시 (13곳)
-      { id: 101, name: "스타벅스 서귀포DT점", short: "스벅 서귀포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 11 (강정동)", lat: 33.2498, lng: 126.5067, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포월드컵경기장·이마트 인근", phone: "1522-3232" },
-      { id: 102, name: "스타벅스 서귀포토평DT점", short: "스벅 토평DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주동로 8516 (토평동)", lat: 33.2586, lng: 126.5882, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포 동쪽 이동 길목", phone: "1522-3232" },
-      { id: 103, name: "스타벅스 서귀포올레점", short: "스벅 서귀포올레", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 중정로 69 (서귀동)", lat: 33.2478, lng: 126.5637, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "서귀포매일올레시장 바로 근처 도심 매장", phone: "1522-3232" },
-      { id: 104, name: "스타벅스 성산일출봉점", short: "스벅 성산일출봉", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일출로 284-5 (성산읍 성산리)", lat: 33.4622, lng: 126.9351, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "성산일출봉 입구 옆 · 공영주차장 이용 편리", phone: "1522-3232" },
-      { id: 105, name: "스타벅스 제주서귀포남원DT점", short: "스벅 남원DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주동로 7129 (남원읍 남원리)", lat: 33.2810, lng: 126.7186, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 위미/큰엉/남원 이동 시 편리", phone: "1522-3232" },
-      { id: 106, name: "스타벅스 제주성산DT점", short: "스벅 성산DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일출로 80 (성산읍 고성리)", lat: 33.4486, lng: 126.9158, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 성산리 진입 남쪽 길목", phone: "1522-3232" },
-      { id: 107, name: "스타벅스 제주송악산점", short: "스벅 송악산", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 형제해안로 322 (대정읍 상모리)", lat: 33.2007, lng: 126.2904, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "대한민국 최남단 스타벅스 · 송악산·바다 전망", phone: "1522-3232" },
-      { id: 108, name: "스타벅스 제주신화월드R점", short: "스벅 신화월드R", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 신화역사로304번길 38 B1-29", lat: 33.3069, lng: 126.3177, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "리저브(R) 커피, 제주 한정 음료", memo: "제주도 1호 리저브 매장 · 오설록 인근", phone: "1522-3232" },
-      { id: 109, name: "스타벅스 제주에듀시티점", short: "스벅 에듀시티", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 에듀시티로 36 (대정읍 보성리)", lat: 33.2856, lng: 126.2775, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "영어교육도시 내 매장", phone: "1522-3232" },
-      { id: 110, name: "스타벅스 제주중문DT점", short: "스벅 중문DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 천제연로 95 (색달동)", lat: 33.2528, lng: 126.4222, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 중문관광단지 진입 직전", phone: "1522-3232" },
-      { id: 111, name: "스타벅스 제주중문점", short: "스벅 중문", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 중문관광로110번길 32 (색달동)", lat: 33.2498, lng: 126.4162, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "중문관광단지 내 · 독특한 테마 외관", phone: "1522-3232" },
-      { id: 112, name: "스타벅스 모슬포DT점", short: "스벅 모슬포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 2549 (하모리)", lat: 33.2248, lng: 126.2588, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서남부 모슬포 거점", phone: "1522-3232" },
-      { id: 113, name: "스타벅스 그랜드조선제주점", short: "스벅 그랜드조선", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 중문관광로72번길 60 (색달동)", lat: 33.2468, lng: 126.4126, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 베이커리", memo: "중문 그랜드 조선 제주 내 매장", phone: "1522-3232" },
+      { id: 101, name: "스타벅스 서귀포DT점", short: "스벅 서귀포DT", source: "sbux", cat: "카페", addr: "제주 서귀포시 일주서로 11 (강정동)", lat: 33.2498, lng: 126.5067, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포월드컵경기장·이마트 인근", phone: "1522-3232" },
+      { id: 102, name: "스타벅스 서귀포토평DT점", short: "스벅 토평DT", source: "sbux", cat: "카페", addr: "제주 서귀포시 일주동로 8516 (토평동)", lat: 33.2586, lng: 126.5882, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포 동쪽 이동 길목", phone: "1522-3232" },
+      { id: 103, name: "스타벅스 서귀포올레점", short: "스벅 서귀포올레", source: "sbux", cat: "카페", addr: "제주 서귀포시 중정로 69 (서귀동)", lat: 33.2478, lng: 126.5637, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "서귀포매일올레시장 바로 근처 도심 매장", phone: "1522-3232" },
+      { id: 104, name: "스타벅스 성산일출봉점", short: "스벅 성산일출봉", source: "sbux", cat: "카페", addr: "제주 서귀포시 일출로 284-5 (성산읍 성산리)", lat: 33.4622, lng: 126.9351, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "성산일출봉 입구 옆 · 공영주차장 이용 편리", phone: "1522-3232" },
+      { id: 105, name: "스타벅스 제주서귀포남원DT점", short: "스벅 남원DT", source: "sbux", cat: "카페", addr: "제주 서귀포시 일주동로 7129 (남원읍 남원리)", lat: 33.2810, lng: 126.7186, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 위미/큰엉/남원 이동 시 편리", phone: "1522-3232" },
+      { id: 106, name: "스타벅스 제주성산DT점", short: "스벅 성산DT", source: "sbux", cat: "카페", addr: "제주 서귀포시 일출로 80 (성산읍 고성리)", lat: 33.4486, lng: 126.9158, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 성산리 진입 남쪽 길목", phone: "1522-3232" },
+      { id: 107, name: "스타벅스 제주송악산점", short: "스벅 송악산", source: "sbux", cat: "카페", addr: "제주 서귀포시 형제해안로 322 (대정읍 상모리)", lat: 33.2007, lng: 126.2904, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "대한민국 최남단 스타벅스 · 송악산·바다 전망", phone: "1522-3232" },
+      { id: 108, name: "스타벅스 제주신화월드R점", short: "스벅 신화월드R", source: "sbux", cat: "카페", addr: "제주 서귀포시 신화역사로304번길 38 B1-29", lat: 33.3069, lng: 126.3177, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "리저브(R) 커피, 제주 한정 음료", memo: "제주도 1호 리저브 매장 · 오설록 인근", phone: "1522-3232" },
+      { id: 109, name: "스타벅스 제주에듀시티점", short: "스벅 에듀시티", source: "sbux", cat: "카페", addr: "제주 서귀포시 에듀시티로 36 (대정읍 보성리)", lat: 33.2856, lng: 126.2775, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "영어교육도시 내 매장", phone: "1522-3232" },
+      { id: 110, name: "스타벅스 제주중문DT점", short: "스벅 중문DT", source: "sbux", cat: "카페", addr: "제주 서귀포시 천제연로 95 (색달동)", lat: 33.2528, lng: 126.4222, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 중문관광단지 진입 직전", phone: "1522-3232" },
+      { id: 111, name: "스타벅스 제주중문점", short: "스벅 중문", source: "sbux", cat: "카페", addr: "제주 서귀포시 중문관광로110번길 32 (색달동)", lat: 33.2498, lng: 126.4162, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "중문관광단지 내 · 독특한 테마 외관", phone: "1522-3232" },
+      { id: 112, name: "스타벅스 모슬포DT점", short: "스벅 모슬포DT", source: "sbux", cat: "카페", addr: "제주 서귀포시 일주서로 2549 (하모리)", lat: 33.2248, lng: 126.2588, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서남부 모슬포 거점", phone: "1522-3232" },
+      { id: 113, name: "스타벅스 그랜드조선제주점", short: "스벅 그랜드조선", source: "sbux", cat: "카페", addr: "제주 서귀포시 중문관광로72번길 60 (색달동)", lat: 33.2468, lng: 126.4126, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 베이커리", memo: "중문 그랜드 조선 제주 내 매장", phone: "1522-3232" },
       // 제주시 (23곳)
-      { id: 114, name: "스타벅스 신제주이마트점", short: "스벅 신제주이마트", source: "sbux", cat: "스타벅스", addr: "제주 제주시 1100로 3348 (노형동)", lat: 33.4852, lng: 126.4804, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "이마트 신제주점 1층 · 주차 편리", phone: "1522-3232" },
-      { id: 115, name: "스타벅스 제주공항DT점", short: "스벅 공항DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 서광로 83 (용담2동)", lat: 33.5015, lng: 126.4958, hours: "07:30~21:00 (방문 전 확인)", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 공항 인근 오라오거리", phone: "1522-3232" },
-      { id: 116, name: "스타벅스 제주노형점", short: "스벅 노형", source: "sbux", cat: "스타벅스", addr: "제주 제주시 도령로 27 (노형동)", lat: 33.4864, lng: 126.4832, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "노형오거리 · 신라스테이 제주 인근", phone: "1522-3232" },
-      { id: 117, name: "스타벅스 제주노형로점", short: "스벅 노형로", source: "sbux", cat: "스타벅스", addr: "제주 제주시 노형로 376 (노형동)", lat: 33.4820, lng: 126.4765, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "노형동 도심 매장", phone: "1522-3232" },
-      { id: 118, name: "스타벅스 제주노형DT점", short: "스벅 노형DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 월랑로 68 (노형동)", lat: 33.4888, lng: 126.4756, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 노형/연동 인근", phone: "1522-3232" },
-      { id: 119, name: "스타벅스 제주도남DT점", short: "스벅 도남DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 연북로 394 (도남동)", lat: 33.4822, lng: 126.5284, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 연북로 동서 연결 길목", phone: "1522-3232" },
-      { id: 120, name: "스타벅스 제주삼화DT점", short: "스벅 삼화DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 연삼로 884 (도련1동)", lat: 33.5112, lng: 126.5784, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 동부 이동 길목", phone: "1522-3232" },
-      { id: 121, name: "스타벅스 제주서해안로DT점", short: "스벅 서해안로DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 서해안로 624 (용담3동)", lat: 33.5179, lng: 126.5076, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 용두암·서해안로 바다 뷰", phone: "1522-3232" },
-      { id: 122, name: "스타벅스 제주시청점", short: "스벅 시청", source: "sbux", cat: "스타벅스", addr: "제주 제주시 중앙로 215 (이도동)", lat: 33.4998, lng: 126.5298, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "제주시청 인근 도심 매장", phone: "1522-3232" },
-      { id: 123, name: "스타벅스 제주애월DT점", short: "스벅 애월DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 애월읍 애월해안로 376 (고내리)", lat: 33.4718, lng: 126.3514, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 2층 테라스 오션뷰 명소", phone: "1522-3232" },
-      { id: 124, name: "스타벅스 제주외도DT점", short: "스벅 외도DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 일주서로 7306 (외도1동)", lat: 33.4892, lng: 126.4258, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 2층 높은 층고 & 전용 주차장", phone: "1522-3232" },
-      { id: 125, name: "스타벅스 제주일도DT점", short: "스벅 일도DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 동광로 130 (일도2동)", lat: 33.5056, lng: 126.5396, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 동광로 매장", phone: "1522-3232" },
-      { id: 126, name: "스타벅스 제주용담DT점", short: "스벅 용담DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 서해안로 380 (용담3동)", lat: 33.5161, lng: 126.4867, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 공항 근처 오션뷰 카페거리", phone: "1522-3232" },
-      { id: 127, name: "스타벅스 제주칠성점", short: "스벅 칠성", source: "sbux", cat: "스타벅스", addr: "제주 제주시 관덕로 55 (일도1동)", lat: 33.5142, lng: 126.5256, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "동문시장·관덕정·칠성로 구도심 인근", phone: "1522-3232" },
-      { id: 128, name: "스타벅스 제주한라수목원DT점", short: "스벅 한라수목원DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 수목원서길 3-5 (노형동)", lat: 33.4702, lng: 126.4894, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 한라수목원 인근", phone: "1522-3232" },
-      { id: 129, name: "스타벅스 제주협재점", short: "스벅 협재", source: "sbux", cat: "스타벅스", addr: "제주 제주시 한림로 337 (협재리)", lat: 33.3948, lng: 126.2412, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "협재해수욕장 바로 근처", phone: "1522-3232" },
-      { id: 130, name: "스타벅스 더제주송당파크R점", short: "스벅 송당파크R", source: "sbux", cat: "스타벅스", addr: "제주 제주시 구좌읍 비자림로 1189 (송당리)", lat: 33.4611, lng: 126.7745, hours: "매일 09:00~20:00", menu: "리저브·특화 음료/푸드 (일반 아메리카노 미판매)", memo: "약 3만 평 동화마을 내 초대형 특화 매장 · 겨울 뷰 명소", phone: "1522-3232" },
-      { id: 131, name: "스타벅스 제주세화DT점", short: "스벅 세화DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 구좌읍 일주동로 3121 (세화리)", lat: 33.5244, lng: 126.8588, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 세화해변 인근", phone: "1522-3232" },
-      { id: 132, name: "스타벅스 제주한담해변DT점", short: "스벅 한담해변DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 애월읍 일주서로 6142 (애월리)", lat: 33.4586, lng: 126.3121, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 애월 한담해안산책로 인근 (12/25)", phone: "1522-3232" },
-      { id: 133, name: "스타벅스 제주평화로DT점", short: "스벅 평화로DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 노형로 37 (해안동)", lat: 33.4618, lng: 126.4534, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 평화로 진입 길목", phone: "1522-3232" },
-      { id: 134, name: "스타벅스 제주금악DT점", short: "스벅 금악DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 한림읍 평화로 1360-2 (금악리)", lat: 33.3622, lng: 126.3192, hours: "매일 07:00~20:00", menu: "커피, 제주 한정 음료·푸드", memo: "제주 최대 규모 야외 좌석 · 현무암 돌담 특화 DT", phone: "1522-3232" },
-      { id: 135, name: "스타벅스 제주함덕해변점", short: "스벅 함덕해변", source: "sbux", cat: "스타벅스", addr: "제주 제주시 조천읍 조함해안로 526 (함덕리)", lat: 33.5432, lng: 126.6708, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "함덕해수욕장 앞 바다 전망", phone: "1522-3232" },
-      { id: 136, name: "스타벅스 제주쉐라톤점", short: "스벅 쉐라톤", source: "sbux", cat: "스타벅스", addr: "제주 제주시 탑동로 66 (삼도2동)", lat: 33.5180, lng: 126.5198, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "탑동 해안광장 인근", phone: "1522-3232" },
+      { id: 114, name: "스타벅스 신제주이마트점", short: "스벅 신제주이마트", source: "sbux", cat: "카페", addr: "제주 제주시 1100로 3348 (노형동)", lat: 33.4852, lng: 126.4804, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "이마트 신제주점 1층 · 주차 편리", phone: "1522-3232" },
+      { id: 115, name: "스타벅스 제주공항DT점", short: "스벅 공항DT", source: "sbux", cat: "카페", addr: "제주 제주시 서광로 83 (용담2동)", lat: 33.5015, lng: 126.4958, hours: "07:30~21:00 (방문 전 확인)", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 공항 인근 오라오거리", phone: "1522-3232" },
+      { id: 116, name: "스타벅스 제주노형점", short: "스벅 노형", source: "sbux", cat: "카페", addr: "제주 제주시 도령로 27 (노형동)", lat: 33.4864, lng: 126.4832, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "노형오거리 · 신라스테이 제주 인근", phone: "1522-3232" },
+      { id: 117, name: "스타벅스 제주노형로점", short: "스벅 노형로", source: "sbux", cat: "카페", addr: "제주 제주시 노형로 376 (노형동)", lat: 33.4820, lng: 126.4765, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "노형동 도심 매장", phone: "1522-3232" },
+      { id: 118, name: "스타벅스 제주노형DT점", short: "스벅 노형DT", source: "sbux", cat: "카페", addr: "제주 제주시 월랑로 68 (노형동)", lat: 33.4888, lng: 126.4756, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 노형/연동 인근", phone: "1522-3232" },
+      { id: 119, name: "스타벅스 제주도남DT점", short: "스벅 도남DT", source: "sbux", cat: "카페", addr: "제주 제주시 연북로 394 (도남동)", lat: 33.4822, lng: 126.5284, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 연북로 동서 연결 길목", phone: "1522-3232" },
+      { id: 120, name: "스타벅스 제주삼화DT점", short: "스벅 삼화DT", source: "sbux", cat: "카페", addr: "제주 제주시 연삼로 884 (도련1동)", lat: 33.5112, lng: 126.5784, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 동부 이동 길목", phone: "1522-3232" },
+      { id: 121, name: "스타벅스 제주서해안로DT점", short: "스벅 서해안로DT", source: "sbux", cat: "카페", addr: "제주 제주시 서해안로 624 (용담3동)", lat: 33.5179, lng: 126.5076, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 용두암·서해안로 바다 뷰", phone: "1522-3232" },
+      { id: 122, name: "스타벅스 제주시청점", short: "스벅 시청", source: "sbux", cat: "카페", addr: "제주 제주시 중앙로 215 (이도동)", lat: 33.4998, lng: 126.5298, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "제주시청 인근 도심 매장", phone: "1522-3232" },
+      { id: 123, name: "스타벅스 제주애월DT점", short: "스벅 애월DT", source: "sbux", cat: "카페", addr: "제주 제주시 애월읍 애월해안로 376 (고내리)", lat: 33.4718, lng: 126.3514, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 2층 테라스 오션뷰 명소", phone: "1522-3232" },
+      { id: 124, name: "스타벅스 제주외도DT점", short: "스벅 외도DT", source: "sbux", cat: "카페", addr: "제주 제주시 일주서로 7306 (외도1동)", lat: 33.4892, lng: 126.4258, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 2층 높은 층고 & 전용 주차장", phone: "1522-3232" },
+      { id: 125, name: "스타벅스 제주일도DT점", short: "스벅 일도DT", source: "sbux", cat: "카페", addr: "제주 제주시 동광로 130 (일도2동)", lat: 33.5056, lng: 126.5396, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 동광로 매장", phone: "1522-3232" },
+      { id: 126, name: "스타벅스 제주용담DT점", short: "스벅 용담DT", source: "sbux", cat: "카페", addr: "제주 제주시 서해안로 380 (용담3동)", lat: 33.5161, lng: 126.4867, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 공항 근처 오션뷰 카페거리", phone: "1522-3232" },
+      { id: 127, name: "스타벅스 제주칠성점", short: "스벅 칠성", source: "sbux", cat: "카페", addr: "제주 제주시 관덕로 55 (일도1동)", lat: 33.5142, lng: 126.5256, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "동문시장·관덕정·칠성로 구도심 인근", phone: "1522-3232" },
+      { id: 128, name: "스타벅스 제주한라수목원DT점", short: "스벅 한라수목원DT", source: "sbux", cat: "카페", addr: "제주 제주시 수목원서길 3-5 (노형동)", lat: 33.4702, lng: 126.4894, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 한라수목원 인근", phone: "1522-3232" },
+      { id: 129, name: "스타벅스 제주협재점", short: "스벅 협재", source: "sbux", cat: "카페", addr: "제주 제주시 한림로 337 (협재리)", lat: 33.3948, lng: 126.2412, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "협재해수욕장 바로 근처", phone: "1522-3232" },
+      { id: 130, name: "스타벅스 더제주송당파크R점", short: "스벅 송당파크R", source: "sbux", cat: "카페", addr: "제주 제주시 구좌읍 비자림로 1189 (송당리)", lat: 33.4611, lng: 126.7745, hours: "매일 09:00~20:00", menu: "리저브·특화 음료/푸드 (일반 아메리카노 미판매)", memo: "약 3만 평 동화마을 내 초대형 특화 매장 · 겨울 뷰 명소", phone: "1522-3232" },
+      { id: 131, name: "스타벅스 제주세화DT점", short: "스벅 세화DT", source: "sbux", cat: "카페", addr: "제주 제주시 구좌읍 일주동로 3121 (세화리)", lat: 33.5244, lng: 126.8588, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 세화해변 인근", phone: "1522-3232" },
+      { id: 132, name: "스타벅스 제주한담해변DT점", short: "스벅 한담해변DT", source: "sbux", cat: "카페", addr: "제주 제주시 애월읍 일주서로 6142 (애월리)", lat: 33.4586, lng: 126.3121, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 애월 한담해안산책로 인근 (12/25)", phone: "1522-3232" },
+      { id: 133, name: "스타벅스 제주평화로DT점", short: "스벅 평화로DT", source: "sbux", cat: "카페", addr: "제주 제주시 노형로 37 (해안동)", lat: 33.4618, lng: 126.4534, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 평화로 진입 길목", phone: "1522-3232" },
+      { id: 134, name: "스타벅스 제주금악DT점", short: "스벅 금악DT", source: "sbux", cat: "카페", addr: "제주 제주시 한림읍 평화로 1360-2 (금악리)", lat: 33.3622, lng: 126.3192, hours: "매일 07:00~20:00", menu: "커피, 제주 한정 음료·푸드", memo: "제주 최대 규모 야외 좌석 · 현무암 돌담 특화 DT", phone: "1522-3232" },
+      { id: 135, name: "스타벅스 제주함덕해변점", short: "스벅 함덕해변", source: "sbux", cat: "카페", addr: "제주 제주시 조천읍 조함해안로 526 (함덕리)", lat: 33.5432, lng: 126.6708, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "함덕해수욕장 앞 바다 전망", phone: "1522-3232" },
+      { id: 136, name: "스타벅스 제주쉐라톤점", short: "스벅 쉐라톤", source: "sbux", cat: "카페", addr: "제주 제주시 탑동로 66 (삼도2동)", lat: 33.5180, lng: 126.5198, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "탑동 해안광장 인근", phone: "1522-3232" },
       { id: 201, name: "이마트 서귀포점", short: "이마트 서귀포", source: "mart", cat: "마트", addr: "제주 서귀포시 일주동로 9209 (법환동)", lat: 33.2483, lng: 126.5092, hours: "10:00~22:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "064-797-1234", menu: "대형마트 · 장보기/감귤/간식", memo: "골드원호텔 인근(약 800m) · 월드컵경기장 옆 2시간 무료주차 · 12/26(토) 의무휴업 주의!" },
       { id: 202, name: "이마트 신제주점", short: "이마트 신제주", source: "mart", cat: "마트", addr: "제주 제주시 1100로 3348 (노형동)", lat: 33.4850, lng: 126.4806, hours: "10:00~22:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "064-798-1234", menu: "대형마트 · 장보기/기념품", memo: "신라스테이 인근 · 2시간 무료주차 · 12/26(토) 의무휴업 주의!" },
       { id: 203, name: "롯데마트 제주점", short: "롯데마트 제주", source: "mart", cat: "마트", addr: "제주 제주시 연북로 1 (노형동 708)", lat: 33.4808, lng: 126.4820, hours: "10:00~23:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "1899-3000", menu: "대형마트 · 장보기/야식", memo: "노형오거리 인근 · 2시간 무료주차 · 12/26(토) 의무휴업 주의!" },
@@ -2370,7 +2686,7 @@
     let state = {
       activeTab: "map",
       activeDay: "all",       // "all" or 1..4
-      activeMapCats: new Set(["식당", "카페", "스타벅스", "마트", "관광지", "dd"]),
+      activeMapCats: new Set(["식당", "카페", "마트", "관광지"]),
       selectedId: null,
       listQuery: "",
       listSource: "all",
@@ -2805,7 +3121,7 @@
       });
     }
 
-    const ALL_MAP_CATS = ["식당", "카페", "스타벅스", "마트", "관광지", "dd"];
+    const ALL_MAP_CATS = ["식당", "카페", "마트", "관광지"];
 
     function syncMapCatChips() {
       const allOn = ALL_MAP_CATS.every(k => state.activeMapCats.has(k));
@@ -2819,7 +3135,6 @@
       if (p.source === "conv") return false;
       if (p.cat === "이동·예식" || p.source === "stay") return true;
       if (!state.activeMapCats.has(p.cat)) return false;
-      if (p.source === "dd" && !state.activeMapCats.has("dd")) return false;
       return true;
     }
 
@@ -3800,25 +4115,29 @@
         statusEl.textContent = `여행 진행 중 · ${pct}%`;
       }
 
-      const nextUpcoming = DDAY_EVENTS.find(e => new Date(e.targetIso).getTime() > now);
+      const nextUpcoming = DDAY_EVENTS.find(e => new Date(e.targetIso).getTime() > now) || DDAY_EVENTS[DDAY_EVENTS.length - 1];
+      const ordered = [
+        nextUpcoming,
+        ...DDAY_EVENTS.filter(e => e.id !== nextUpcoming.id)
+      ];
       const grid = document.getElementById("dday-grid");
-      grid.innerHTML = DDAY_EVENTS.map(ev => {
+      grid.innerHTML = ordered.map((ev, idx) => {
         const diff = new Date(ev.targetIso).getTime() - now;
         const rem = formatRemaining(diff);
-        const isNext = nextUpcoming && nextUpcoming.id === ev.id;
+        const isHero = idx === 0;
         return `
-          <article class="dday-card ${isNext ? "is-next" : ""} ${ev.isWedding ? "is-wedding" : ""} ${!rem ? "is-done" : ""}" data-dday-id="${ev.id}">
+          <article class="dday-card ${isHero ? "is-hero is-next" : "is-compact"} ${ev.isWedding ? "is-wedding" : ""} ${!rem ? "is-done" : ""}" data-dday-id="${ev.id}">
             <div class="dday-card-top">
               <div class="dday-card-title">${ev.title}</div>
-              ${isNext ? '<span class="dday-next-badge">다가오는 일정</span>' : (rem ? `<span class="trip-tag">${rem.dLabel}</span>` : '<span class="badge" style="background:#CCFBF1;color:#0F766E;">완료</span>')}
+              ${isHero && rem ? '<span class="dday-next-badge">가장 임박</span>' : (rem ? `<span class="trip-tag">${rem.dLabel}</span>` : '<span class="badge" style="background:#CCFBF1;color:#0F766E;">완료</span>')}
             </div>
             <div class="dday-target-time">${ev.label}</div>
             <div class="dday-countdown">${rem ? rem.text : ev.doneText}</div>
             <div class="dday-footer">
               <span>${ev.placeLabel}</span>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-                ${ev.inviteUrl ? `<a href="${ev.inviteUrl}" target="_blank" rel="noopener noreferrer" data-stop-card="true" style="color:#BE185D;background:#FDF2F8;border:1px solid #FBCFE8;padding:2px 8px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;">💌 청첩장 보기</a>` : ""}
-                <span class="dday-map-cta">지도에서 보기 →</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                ${ev.inviteUrl ? `<a href="${ev.inviteUrl}" target="_blank" rel="noopener noreferrer" data-stop-card="true" style="color:#BE185D;background:#FDF2F8;border:1px solid #FBCFE8;padding:2px 7px;border-radius:999px;text-decoration:none;font-size:${isHero ? "11.5px" : "10px"};font-weight:700;white-space:nowrap;">💌 청첩장</a>` : ""}
+                <span class="dday-map-cta">${isHero ? "지도에서 보기 →" : "지도 →"}</span>
               </div>
             </div>
           </article>
@@ -3875,44 +4194,88 @@
       return { temp, pop, rain, wind, icon: wmoIcon(mid.code) };
     }
 
-    function buildHourlyTrendSvg(hoursArr) {
+    function getGlobalTempBounds(cityData) {
+      let minT = Infinity, maxT = -Infinity;
+      WEATHER_DAYS.forEach(d => {
+        const list = cityData && cityData[d.date];
+        if (!list) return;
+        list.forEach(h => {
+          if (typeof h.temp === "number") {
+            minT = Math.min(minT, h.temp);
+            maxT = Math.max(maxT, h.temp);
+          }
+        });
+      });
+      if (!isFinite(minT) || !isFinite(maxT)) return { minT: 0, maxT: 15 };
+      const lo = Math.floor(minT - 1);
+      const hi = Math.ceil(maxT + 1);
+      return { minT: lo, maxT: Math.max(lo + 4, hi) };
+    }
+
+    function buildHourlyTrendSvg(hoursArr, cityData) {
       if (!hoursArr.length) return "";
-      const W = 520, H = 76, padL = 22, padR = 16, padT = 16, padB = 18;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-      const temps = hoursArr.map(h => h.temp);
-      const minT = Math.min(...temps) - 1;
-      const maxT = Math.max(...temps) + 1;
+      const wrap = document.querySelector(".weather-trend-svg-wrap");
+      const rect = wrap ? wrap.getBoundingClientRect() : null;
+      const W = rect && rect.width > 120 ? Math.round(rect.width) : 640;
+      const H = rect && rect.height > 70 ? Math.round(rect.height) : 162;
+      const isNarrow = W < 420;
+      const padL = isNarrow ? 34 : 42;
+      const padR = isNarrow ? 36 : 44;
+      const padT = isNarrow ? 22 : 24;
+      const padB = isNarrow ? 22 : 24;
+      const plotW = Math.max(40, W - padL - padR);
+      const plotH = Math.max(40, H - padT - padB);
+
+      const { minT, maxT } = getGlobalTempBounds(cityData);
+      const midT = Math.round((minT + maxT) / 2);
       const span = Math.max(2, maxT - minT);
 
       const xOf = idx => padL + (idx / Math.max(1, hoursArr.length - 1)) * plotW;
-      const yOf = t => padT + ((maxT - t) / span) * plotH;
+      const yOfTemp = t => padT + ((maxT - t) / span) * plotH;
+      const yOfPop = p => padT + ((100 - Math.max(0, Math.min(100, p))) / 100) * plotH;
 
+      // Dashed horizontal gridlines at 0%, 50%, 100% (aligned with min/mid/max temp ticks)
+      const gridLevels = [
+        { y: padT, tLabel: `${maxT}°`, pLabel: "100%" },
+        { y: padT + plotH / 2, tLabel: `${midT}°`, pLabel: "50%" },
+        { y: H - padB, tLabel: `${minT}°`, pLabel: "0%" }
+      ];
+      const axisFont = isNarrow ? 9.5 : 11;
+      const grids = gridLevels.map((g, gi) => `
+        <line x1="${padL}" y1="${g.y.toFixed(1)}" x2="${W - padR}" y2="${g.y.toFixed(1)}" stroke="${gi === 2 ? "#CBD5E1" : "#E2E8F0"}" stroke-width="1" ${gi === 2 ? "" : 'stroke-dasharray="3,3"'}/>
+        <text x="${(padL - 5).toFixed(1)}" y="${(g.y + 3.5).toFixed(1)}" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="${axisFont}" font-weight="800" fill="#C2410C">${g.tLabel}</text>
+        <text x="${(W - padR + 5).toFixed(1)}" y="${(g.y + 3.5).toFixed(1)}" text-anchor="start" font-family="Noto Sans KR, sans-serif" font-size="${axisFont}" font-weight="700" fill="#0284C7">${g.pLabel}</text>
+      `).join("");
+
+      const barW = Math.max(5, Math.min(16, Math.floor((plotW / hoursArr.length) * 0.54)));
       const bars = hoursArr.map((h, i) => {
-        const bh = Math.round((Math.max(0, Math.min(100, h.pop)) / 100) * (plotH * 0.65));
-        const x = xOf(i) - 4;
-        const y = H - padB - bh;
-        return bh > 0 ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="8" height="${bh}" rx="2" fill="rgba(56,189,248,0.28)"/>` : "";
+        const yTop = yOfPop(h.pop);
+        const bh = Math.max(0, (H - padB) - yTop);
+        const x = xOf(i) - barW / 2;
+        return bh > 0 ? `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="2.5" fill="rgba(56,189,248,0.34)"/>` : "";
       }).join("");
 
-      const pathD = hoursArr.map((h, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(h.temp).toFixed(1)}`).join(" ");
+      const pathD = hoursArr.map((h, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOfTemp(h.temp).toFixed(1)}`).join(" ");
       const areaD = `${pathD} L${xOf(hoursArr.length - 1).toFixed(1)},${(H - padB).toFixed(1)} L${xOf(0).toFixed(1)},${(H - padB).toFixed(1)} Z`;
 
+      const tempFont = isNarrow ? 11 : 12.5;
+      const hourFont = isNarrow ? 9.5 : 11;
       const labels = hoursArr.map((h, i) => {
         if (i % 3 !== 0 && i !== hoursArr.length - 1) return "";
         const x = xOf(i).toFixed(1);
-        const y = yOf(h.temp).toFixed(1);
+        const y = yOfTemp(h.temp).toFixed(1);
         return `
-          <circle cx="${x}" cy="${y}" r="2.7" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
-          <text x="${x}" y="${(Number(y) - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#1E293B">${Math.round(h.temp)}°</text>
-          <text x="${x}" y="${(H - 4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748B">${String(h.hour).padStart(2, "0")}시</text>
+          <circle cx="${x}" cy="${y}" r="${isNarrow ? 3.5 : 4}" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"/>
+          <text x="${x}" y="${(Number(y) - (isNarrow ? 7 : 9)).toFixed(1)}" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="${tempFont}" font-weight="800" fill="#1A1614">${Math.round(h.temp)}°</text>
+          <text x="${x}" y="${(H - 6).toFixed(1)}" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="${hourFont}" font-weight="700" fill="#475569">${String(h.hour).padStart(2, "0")}시</text>
         `;
       }).join("");
 
-      return `<svg class="weather-trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="시간별 기온 및 강수확률">
+      return `<svg class="weather-trend-svg" viewBox="0 0 ${W} ${H}" aria-label="시간별 기온 및 강수확률">
+        ${grids}
         ${bars}
         <path d="${areaD}" fill="rgba(249,115,22,0.12)"/>
-        <path d="${pathD}" fill="none" stroke="#EA580C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="${pathD}" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
         ${labels}
       </svg>`;
     }
@@ -3964,13 +4327,17 @@
         <div class="weather-days-grid">${daysHtml}</div>
         <div class="weather-trend-box">
           <div class="weather-trend-head">
-            <span>${WEATHER_CITIES[weatherState.city].name} ${selObj.label} 시간별 기온 · 강수확률</span>
+            <span>${WEATHER_CITIES[weatherState.city].name} ${selObj.label} <span style="color:#C2410C">● 기온</span> · <span style="color:#0284C7">▮ 강수확률</span></span>
             <span>강수 ${totalRainDay}mm · 최대바람 ${maxWindDay}m/s</span>
           </div>
-          ${buildHourlyTrendSvg(selList)}
+          <div class="weather-trend-svg-wrap">${buildHourlyTrendSvg(selList, cityData)}</div>
         </div>
       `;
 
+      requestAnimationFrame(() => {
+        const w = container.querySelector(".weather-trend-svg-wrap");
+        if (w) w.innerHTML = buildHourlyTrendSvg(selList, cityData);
+      });
       container.querySelectorAll(".weather-day-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           weatherState.selectedDate = btn.dataset.wdate;
@@ -4061,6 +4428,17 @@
       return { cls: "good", text: "양호" };
     }
 
+    function renderTrafficLight(mode) {
+      // mode: "risk" (red), "caution" (yellow), "good" (green), "off" (all dim)
+      return `
+        <div class="traffic-light" aria-label="운항 신호등">
+          <span class="tl-bulb ${mode === "risk" ? "red on" : "dim-red"}"></span>
+          <span class="tl-bulb ${mode === "caution" ? "yellow on" : "dim-yellow"}"></span>
+          <span class="tl-bulb ${mode === "good" ? "green on" : "dim-green"}"></span>
+        </div>
+      `;
+    }
+
     async function loadFlightRiskBar() {
       const bar = document.getElementById("flight-risk-bar");
       if (!bar) return;
@@ -4071,7 +4449,7 @@
             <div class="fr-route">✈️ ${fc.label}</div>
             <div class="fr-metrics">예보 확인 중...</div>
           </div>
-          <span class="fr-badge loading">확인 중</span>
+          ${renderTrafficLight("off")}
         </div>
       `).join("");
 
@@ -4114,7 +4492,7 @@
                 <div class="fr-route">✈️ ${fc.label}</div>
                 <div class="fr-metrics">바람 ${maxWind.toFixed(1)} · 돌풍 ${maxGust.toFixed(1)}m/s · 시정 ${visKm}</div>
               </div>
-              <span class="fr-badge ${status.cls}">${status.text}</span>
+              ${renderTrafficLight(status.cls)}
             </div>
           `;
         }).join("");
@@ -4125,7 +4503,7 @@
               <div class="fr-route">✈️ ${fc.label}</div>
               <div class="fr-metrics">배포 페이지에서 실시간 판정</div>
             </div>
-            <span class="fr-badge loading">참고 대기</span>
+            ${renderTrafficLight("off")}
           </div>
         `).join("");
       }
@@ -4141,7 +4519,11 @@
     loadFlightRiskBar();
     setInterval(renderDdayView, 30000);
     lucide.createIcons();
-    window.addEventListener("resize", () => map.invalidateSize());
+    window.addEventListener("resize", () => {
+      map.invalidateSize();
+      const ddayPanel = document.getElementById("view-dday");
+      if (ddayPanel && ddayPanel.classList.contains("active")) renderWeatherCard();
+    });
   </script>
 </body>
 </html>
