@@ -1429,6 +1429,279 @@
       gap: 4px;
       white-space: nowrap;
     }
+    /* Zero-scroll compact D-Day & Weather View */
+    #view-dday .dday-no-scroll {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px 12px;
+      overflow: hidden;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .weather-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px 8px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+    .weather-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .weather-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .weather-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .weather-src-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0369A1;
+      background: #E0F2FE;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .weather-city-toggle {
+      display: inline-flex;
+      background: #F3EDE4;
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex: 0 0 auto;
+    }
+    .weather-city-btn {
+      border: none;
+      background: transparent;
+      color: #6E6259;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .weather-city-btn.active {
+      background: var(--tangerine);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(242, 125, 22, 0.3);
+    }
+    .weather-days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .weather-day-btn {
+      border: 1px solid #EFE5D8;
+      background: #FFFBF6;
+      border-radius: 10px;
+      padding: 5px 5px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .weather-day-btn.active {
+      border: 1.8px solid var(--tangerine);
+      background: #FFF4E5;
+    }
+    .wd-date {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .wd-half {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      line-height: 1.15;
+      color: #3D352E;
+      white-space: nowrap;
+    }
+    .wd-half-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      color: #8C7E71;
+    }
+    .wd-half-temp {
+      font-weight: 800;
+      color: #1E293B;
+    }
+    .wd-meta {
+      font-size: 8.8px;
+      color: #64748B;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .weather-trend-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 5px 8px 4px;
+    }
+    .weather-trend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 2px;
+    }
+    .weather-trend-svg {
+      width: 100%;
+      height: 76px;
+      display: block;
+    }
+    .weather-status-msg {
+      font-size: 11px;
+      color: #64748B;
+      text-align: center;
+      padding: 18px 8px;
+      font-weight: 600;
+    }
+    #view-dday .dday-progress-card {
+      padding: 8px 11px;
+      margin-bottom: 0;
+      border-radius: 12px;
+      flex: 0 0 auto;
+    }
+    #view-dday .dday-progress-top { margin-bottom: 5px; }
+    #view-dday .dday-progress-title { font-size: 12.5px; }
+    #view-dday .dday-bar-bg { height: 7px; }
+    #view-dday .dday-bar-labels { margin-top: 3px; font-size: 10px; }
+    #view-dday .dday-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 0;
+      min-height: 0;
+      align-content: start;
+    }
+    #view-dday .dday-card {
+      padding: 10px 11px;
+      gap: 5px;
+      border-radius: 13px;
+    }
+    #view-dday .dday-card-title { font-size: 13px; }
+    #view-dday .dday-target-time { font-size: 10.5px; }
+    #view-dday .dday-countdown { font-size: 17px; }
+    #view-dday .dday-footer { padding-top: 6px; font-size: 10.5px; }
+    #view-dday .dday-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 0;
+      line-height: 1.25;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 640px) {
+      #view-dday .dday-no-scroll { padding: 7px 8px 8px; gap: 6px; }
+      .weather-card { padding: 7px 8px 6px; gap: 5px; }
+      .weather-title { font-size: 12px; }
+      .weather-src-tag { display: none; }
+      .weather-days-grid { gap: 4px; }
+      .weather-day-btn { padding: 4px 2px 5px; }
+      .wd-date { font-size: 10px; }
+      .wd-half { font-size: 9.5px; gap: 2px; }
+      .wd-meta { font-size: 8.2px; }
+      .weather-trend-svg { height: 66px; }
+      #view-dday .dday-grid { grid-template-columns: 1fr; gap: 6px; }
+      #view-dday .dday-card { padding: 8px 10px; gap: 3px; }
+      #view-dday .dday-countdown { font-size: 15.5px; }
+      #view-dday .dday-card-title { font-size: 12.5px; }
+      #view-dday .dday-footer { padding-top: 4px; }
+    }
+    .flight-risk-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed #E2E8F0;
+    }
+    .flight-risk-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      min-width: 0;
+    }
+    .fr-left { min-width: 0; }
+    .fr-route {
+      font-size: 10px;
+      font-weight: 800;
+      color: #1E293B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fr-metrics {
+      font-size: 8.8px;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fr-badge {
+      flex: 0 0 auto;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .fr-badge.good { background: #DCFCE7; color: #166534; }
+    .fr-badge.caution { background: #FEF3C7; color: #92400E; }
+    .fr-badge.risk { background: #FEE2E2; color: #991B1B; }
+    .fr-badge.loading { background: #E2E8F0; color: #475569; }
+    .weather-kma-link {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0369A1;
+      text-decoration: none;
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .flight-risk-item { padding: 4px 6px; }
+      .fr-route { font-size: 9.5px; }
+      .fr-metrics { font-size: 8.2px; }
+      .fr-badge { font-size: 9px; padding: 1px 5px; }
+      .weather-kma-link { font-size: 9px; }
+    }
     /* D-Day View */
     .dday-progress-card {
       background: linear-gradient(135deg, #FFF3E2 0%, #FFE4C2 100%);
@@ -1653,14 +1926,12 @@
           <div class="strip-scroll" id="map-cat-bar">
             <span class="strip-label">분류</span>
             <button class="pill-chip active" data-filter="all">전체</button>
-            <button class="pill-chip" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
-            <button class="pill-chip" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
-            <button class="pill-chip" data-filter="스타벅스"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
-            <button class="pill-chip" data-filter="마트"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
-            <button class="pill-chip" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
-            <button class="pill-chip" data-filter="이동·예식"><span class="dot" style="background:var(--wedding)"></span>이동·예식</button>
-            <button class="pill-chip" data-filter="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
-            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 42</button>
+            <button class="pill-chip active" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
+            <button class="pill-chip active" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
+            <button class="pill-chip active" data-filter="스타벅스"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
+            <button class="pill-chip active" data-filter="마트"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
+            <button class="pill-chip active" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
+            <button class="pill-chip active" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 42</button>
           </div>
         </div>
 
@@ -1749,7 +2020,6 @@
             <div class="strip-scroll" id="list-source-bar">
               <span class="strip-label">구분</span>
               <button class="pill-chip active" data-source="all">전체 111</button>
-              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 42</button>
               <button class="pill-chip" data-source="sbux"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
               <button class="pill-chip" data-source="mart"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
               <button class="pill-chip" data-source="conv"><span class="dot" style="background:var(--conv)"></span>편의점 1</button>
@@ -1812,7 +2082,23 @@
 
       <!-- TAB 4: D-DAY COUNTDOWN -->
       <section class="view-panel" id="view-dday">
-        <div class="scroll-view">
+        <div class="dday-no-scroll">
+          <div class="weather-card" id="dday-weather-card">
+            <div class="weather-top">
+              <div class="weather-title-wrap">
+                <span class="weather-title">🌤 제주 여행 날씨 (12/23~26)</span>
+                <span class="weather-src-tag" id="weather-src-tag">실시간 예보</span>
+                <a class="weather-kma-link" href="https://amo.kma.go.kr/weather/airport.do?icaoCode=RKPC" target="_blank" rel="noopener noreferrer">항공기상청 ↗</a>
+              </div>
+              <div class="weather-city-toggle" role="group" aria-label="지역 선택">
+                <button class="weather-city-btn active" data-wcity="seogwipo">서귀포</button>
+                <button class="weather-city-btn" data-wcity="jeju">제주시</button>
+              </div>
+            </div>
+            <div id="weather-content"><div class="weather-status-msg">날씨 예보를 불러오는 중...</div></div>
+            <div class="flight-risk-bar" id="flight-risk-bar"></div>
+          </div>
+
           <div class="dday-progress-card">
             <div class="dday-progress-top">
               <div class="dday-progress-title">🍊 그림자씨와 맹꽁씨의 여행 타임라인</div>
@@ -1826,7 +2112,7 @@
           </div>
 
           <div class="dday-grid" id="dday-grid"></div>
-          <p class="dday-note">각 카드를 누르면 해당 장소의 지도 위치로 바로 이동해요.<br/>(현재 기기 시간 기준 · 1분 단위로 자동 갱신)</p>
+          <p class="dday-note">카드를 누르면 지도로 이동해요 · 기기 시간 기준 30초마다 자동 갱신</p>
         </div>
       </section>
     </main>
@@ -1902,7 +2188,7 @@
       { id: 55, name: "곽지해수욕장교육원앞주차장 (해안산책로)", short: "곽지 해안산책로 주차장", source: "dd", cat: "관광지", special: "walk", addr: "제주 제주시 곽지5길 28", lat: 33.4513, lng: 126.3041, url: "https://naver.me/5Yo36b2e", hours: "상시 개방", menu: "무료 산책로 연결 (주차 거점)", memo: "애월 한담해안산책로~곽지과물해변 약 1.2km(편도 20~30분) 해안산책로 진입점", phone: "네이버 지도 확인" },
       { id: 56, name: "화순곶자왈생태탐방숲길", short: "화순곶자왈숲길", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 안덕면 화순리 2045", lat: 33.2646, lng: 126.3312, url: "https://naver.me/5KZOEI9h", hours: "상시 개방", menu: "무료 입장 (A코스 1.5km, 약 30~40분)", memo: "한라산과 산방산이 보이는 곶자왈 숲길 산책 코스", phone: "064-740-6000" },
       { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" },
-      { id: 58, name: "동복-김녕해안도로", short: "동복-김녕해안도로", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 동복리~김녕리 (구좌해안로)", lat: 33.5538, lng: 126.7310, hours: "상시 개방", menu: "무료 (해안 드라이브 코스)", memo: "동복리에서 김녕해수욕장까지 이어지는 에메랄드빛 동쪽 해안도로 (12/23 경유)", phone: "네이버 지도 확인" },
+      { id: 58, name: "동복-김녕해안도로", short: "동복-김녕해안도로", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 동복리~김녕리 (구좌해안로·해안도로)", lat: 33.5622, lng: 126.7297, hours: "상시 개방", menu: "무료 (해안 드라이브 코스)", memo: "동복리에서 김녕해수욕장까지 이어지는 에메랄드빛 동쪽 해안도로 (12/23 경유)", phone: "네이버 지도 확인" },
 
       // [제주 유명 폭포 · 4곳 추가 (관광지 통합, 파란 폭포 아이콘)]
       { id: 59, name: "천제연폭포", short: "천제연폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 천제연로 132 (중문동)", lat: 33.2512, lng: 126.4184, hours: "09:00~17:50 (입장마감 17:10)", menu: "일반 2,500원", memo: "연중무휴 · 1~3폭포와 선임교 산책 · 일몰·기상 상황에 따라 변동/통제", phone: "064-760-6331" },
@@ -1982,8 +2268,8 @@
           { id: 2, time: "오전", note: "제주 도착 · 셔틀 탑승" },
           { id: 3, time: "오전", note: "차량 인수 및 안전 확인" },
           { id: 7, time: "점심", note: "올래국수 본점 고기국수" },
-          { id: 58, time: "오후", note: "동복~김녕 에메랄드 해안도로 드라이브" },
-          { id: 17, time: "오후", note: "카멜커피 제주점 해안 카페 휴식" },
+          { id: 58, time: "오후", note: "동복~김녕 해안도로 → 해맞이해안로 드라이브" },
+          { id: 17, time: "오후", note: "해맞이해안로 따라 카멜커피 → 세화·하도·종달" },
           { id: 4, time: "오후", note: "맛나식당 갈치·고등어조림" },
           { id: 57, time: "오후", note: "섭지코지 해안 산책로" },
           { id: 31, time: "오후", note: "바다로 떨어지는 해안 폭포 관람" },
@@ -2084,7 +2370,7 @@
     let state = {
       activeTab: "map",
       activeDay: "all",       // "all" or 1..4
-      mapFilter: "all",       // "all", "dd", "gpt", "stay", or category
+      activeMapCats: new Set(["식당", "카페", "스타벅스", "마트", "관광지", "dd"]),
       selectedId: null,
       listQuery: "",
       listSource: "all",
@@ -2519,12 +2805,22 @@
       });
     }
 
+    const ALL_MAP_CATS = ["식당", "카페", "스타벅스", "마트", "관광지", "dd"];
+
+    function syncMapCatChips() {
+      const allOn = ALL_MAP_CATS.every(k => state.activeMapCats.has(k));
+      document.querySelectorAll("#map-cat-bar .pill-chip").forEach(btn => {
+        const key = btn.dataset.filter;
+        btn.classList.toggle("active", key === "all" ? allOn : state.activeMapCats.has(key));
+      });
+    }
+
     function matchesMapFilter(p) {
-      const f = state.mapFilter;
-      if (p.source === "conv" && !state.showConv && f !== "편의점" && f !== "conv") return false;
-      if (f === "all") return true;
-      if (f === "dd" || f === "gpt" || f === "stay" || f === "mart" || f === "conv") return p.source === f;
-      return p.cat === f;
+      if (p.source === "conv") return false;
+      if (p.cat === "이동·예식" || p.source === "stay") return true;
+      if (!state.activeMapCats.has(p.cat)) return false;
+      if (p.source === "dd" && !state.activeMapCats.has("dd")) return false;
+      return true;
     }
 
     function renderMapMarkers() {
@@ -2551,10 +2847,23 @@
       // Draw Route Polyline & Banner if a day is selected
       const routeBanner = document.getElementById("route-banner");
       if (activeDayObj) {
-        const latlngs = activeDayObj.stops.map(s => {
+        const COASTAL_VIA = {
+          1: {
+            58: [[33.5579, 126.7595], [33.5562, 126.7960]], // 김녕해수욕장 → 월정리 해맞이해안로
+            17: [[33.5256, 126.8602], [33.5162, 126.8935], [33.4955, 126.9118]] // 세화 → 하도 → 종달 해맞이해안로
+          }
+        };
+        const routePts = [];
+        activeDayObj.stops.forEach(s => {
           const p = placeById[s.id];
-          return [p.lat, p.lng];
+          if (activeDayObj.day === 1 && s.id === 58) {
+            routePts.push([33.5558, 126.7128]); // 동복해안도로 진입
+          }
+          routePts.push([p.lat, p.lng]);
+          const vias = COASTAL_VIA[activeDayObj.day] && COASTAL_VIA[activeDayObj.day][s.id];
+          if (vias) vias.forEach(v => routePts.push(v));
         });
+        const latlngs = routePts;
         const drawDayLine = (pts, dashed = false) => {
           L.polyline(pts, {
             color: "#FFFFFF",
@@ -2577,10 +2886,7 @@
           drawDayLine(window.__dayRouteCache[dayKey], false);
         } else {
           drawDayLine(latlngs, true);
-          const coordStr = activeDayObj.stops.map(s => {
-            const p = placeById[s.id];
-            return `${p.lng},${p.lat}`;
-          }).join(";");
+          const coordStr = routePts.map(([lat, lng]) => `${lng},${lat}`).join(";");
           fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`)
             .then(r => r.ok ? r.json() : null)
             .then(data => {
@@ -2840,8 +3146,8 @@
       if (dayToShow !== null) {
         setActiveDay(dayToShow, false);
       } else {
-        state.mapFilter = "all";
-        updateChipActive("#map-cat-bar", "[data-filter='all']");
+        state.activeMapCats = new Set(ALL_MAP_CATS);
+        syncMapCatChips();
       }
       setTimeout(() => {
         map.invalidateSize();
@@ -3063,8 +3369,17 @@
     document.querySelectorAll("#map-cat-bar .pill-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         if (state.showConv) setConvMode(false, false);
-        state.mapFilter = btn.dataset.filter;
-        updateChipActive("#map-cat-bar", `[data-filter='${btn.dataset.filter}']`);
+        const key = btn.dataset.filter;
+        if (key === "all") {
+          state.activeMapCats = new Set(ALL_MAP_CATS);
+        } else {
+          if (state.activeMapCats.has(key)) {
+            state.activeMapCats.delete(key);
+          } else {
+            state.activeMapCats.add(key);
+          }
+        }
+        syncMapCatChips();
         renderMapMarkers();
       });
     });
@@ -3519,11 +3834,311 @@
       });
     }
 
+    // =========================================================================
+    // 11. Live Weather Forecast (Open-Meteo · 서귀포 / 제주시 · 2026-12-23~26)
+    // =========================================================================
+    const WEATHER_CITIES = {
+      seogwipo: { name: "서귀포시", lat: 33.2541, lng: 126.5600 },
+      jeju:     { name: "제주시",   lat: 33.4996, lng: 126.5312 }
+    };
+    const WEATHER_DAYS = [
+      { date: "2026-12-23", label: "23(수)" },
+      { date: "2026-12-24", label: "24(목)" },
+      { date: "2026-12-25", label: "25(금)" },
+      { date: "2026-12-26", label: "26(토)" }
+    ];
+    const weatherState = {
+      city: "seogwipo",
+      selectedDate: "2026-12-23",
+      cache: {},
+      loading: {}
+    };
+
+    function wmoIcon(code) {
+      if (code === 0) return "☀️";
+      if (code <= 2) return "⛅";
+      if (code === 3) return "☁️";
+      if (code >= 45 && code <= 48) return "🌫";
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "🌧";
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "❄️";
+      if (code >= 95) return "⛈";
+      return "🌤";
+    }
+
+    function summarizeHalf(hoursArr) {
+      if (!hoursArr.length) return { temp: "-", pop: 0, rain: 0, wind: 0, icon: "🌤" };
+      const temp = Math.round(hoursArr.reduce((s, h) => s + h.temp, 0) / hoursArr.length);
+      const pop = Math.max(...hoursArr.map(h => h.pop));
+      const rain = +(hoursArr.reduce((s, h) => s + h.rain, 0)).toFixed(1);
+      const wind = +(hoursArr.reduce((s, h) => s + h.wind, 0) / hoursArr.length).toFixed(1);
+      const mid = hoursArr[Math.floor(hoursArr.length / 2)] || hoursArr[0];
+      return { temp, pop, rain, wind, icon: wmoIcon(mid.code) };
+    }
+
+    function buildHourlyTrendSvg(hoursArr) {
+      if (!hoursArr.length) return "";
+      const W = 520, H = 76, padL = 22, padR = 16, padT = 16, padB = 18;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const temps = hoursArr.map(h => h.temp);
+      const minT = Math.min(...temps) - 1;
+      const maxT = Math.max(...temps) + 1;
+      const span = Math.max(2, maxT - minT);
+
+      const xOf = idx => padL + (idx / Math.max(1, hoursArr.length - 1)) * plotW;
+      const yOf = t => padT + ((maxT - t) / span) * plotH;
+
+      const bars = hoursArr.map((h, i) => {
+        const bh = Math.round((Math.max(0, Math.min(100, h.pop)) / 100) * (plotH * 0.65));
+        const x = xOf(i) - 4;
+        const y = H - padB - bh;
+        return bh > 0 ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="8" height="${bh}" rx="2" fill="rgba(56,189,248,0.28)"/>` : "";
+      }).join("");
+
+      const pathD = hoursArr.map((h, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(h.temp).toFixed(1)}`).join(" ");
+      const areaD = `${pathD} L${xOf(hoursArr.length - 1).toFixed(1)},${(H - padB).toFixed(1)} L${xOf(0).toFixed(1)},${(H - padB).toFixed(1)} Z`;
+
+      const labels = hoursArr.map((h, i) => {
+        if (i % 3 !== 0 && i !== hoursArr.length - 1) return "";
+        const x = xOf(i).toFixed(1);
+        const y = yOf(h.temp).toFixed(1);
+        return `
+          <circle cx="${x}" cy="${y}" r="2.7" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+          <text x="${x}" y="${(Number(y) - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#1E293B">${Math.round(h.temp)}°</text>
+          <text x="${x}" y="${(H - 4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748B">${String(h.hour).padStart(2, "0")}시</text>
+        `;
+      }).join("");
+
+      return `<svg class="weather-trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="시간별 기온 및 강수확률">
+        ${bars}
+        <path d="${areaD}" fill="rgba(249,115,22,0.12)"/>
+        <path d="${pathD}" fill="none" stroke="#EA580C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        ${labels}
+      </svg>`;
+    }
+
+    function renderWeatherCard() {
+      const container = document.getElementById("weather-content");
+      const srcTag = document.getElementById("weather-src-tag");
+      if (!container) return;
+
+      document.querySelectorAll(".weather-city-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.wcity === weatherState.city);
+      });
+
+      const cityData = weatherState.cache[weatherState.city];
+      if (!cityData) {
+        if (weatherState.loading[weatherState.city]) {
+          container.innerHTML = `<div class="weather-status-msg">${WEATHER_CITIES[weatherState.city].name} 날씨를 불러오는 중...</div>`;
+        } else {
+          container.innerHTML = `<div class="weather-status-msg">외부 날씨 서버 연결이 제한되어 예보를 표시하지 못했어요.<br/>배포 페이지(GitHub Pages)에서는 실시간 예보가 자동으로 뜹니다.</div>`;
+        }
+        return;
+      }
+
+      if (srcTag) srcTag.textContent = `${WEATHER_CITIES[weatherState.city].name} 실시간`;
+
+      const daysHtml = WEATHER_DAYS.map(d => {
+        const list = cityData[d.date] || [];
+        const am = summarizeHalf(list.filter(h => h.hour >= 6 && h.hour < 12));
+        const pm = summarizeHalf(list.filter(h => h.hour >= 12 && h.hour < 21));
+        const active = d.date === weatherState.selectedDate;
+        const maxRain = +(am.rain + pm.rain).toFixed(1);
+        const avgWind = +(((am.wind || 0) + (pm.wind || 0)) / 2).toFixed(1);
+        return `
+          <button class="weather-day-btn ${active ? "active" : ""}" data-wdate="${d.date}">
+            <div class="wd-date">${d.label}</div>
+            <div class="wd-half"><span class="wd-half-lbl">오전</span><span>${am.icon}</span><span class="wd-half-temp">${am.temp}°</span></div>
+            <div class="wd-half"><span class="wd-half-lbl">오후</span><span>${pm.icon}</span><span class="wd-half-temp">${pm.temp}°</span></div>
+            <div class="wd-meta">💧${Math.max(am.pop, pm.pop)}%${maxRain > 0 ? `(${maxRain}mm)` : ""} · 💨${avgWind}m/s</div>
+          </button>
+        `;
+      }).join("");
+
+      const selList = cityData[weatherState.selectedDate] || [];
+      const selObj = WEATHER_DAYS.find(d => d.date === weatherState.selectedDate) || WEATHER_DAYS[0];
+      const maxWindDay = selList.length ? Math.max(...selList.map(h => h.wind)).toFixed(1) : "0.0";
+      const totalRainDay = selList.length ? selList.reduce((s, h) => s + h.rain, 0).toFixed(1) : "0.0";
+
+      container.innerHTML = `
+        <div class="weather-days-grid">${daysHtml}</div>
+        <div class="weather-trend-box">
+          <div class="weather-trend-head">
+            <span>${WEATHER_CITIES[weatherState.city].name} ${selObj.label} 시간별 기온 · 강수확률</span>
+            <span>강수 ${totalRainDay}mm · 최대바람 ${maxWindDay}m/s</span>
+          </div>
+          ${buildHourlyTrendSvg(selList)}
+        </div>
+      `;
+
+      container.querySelectorAll(".weather-day-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          weatherState.selectedDate = btn.dataset.wdate;
+          renderWeatherCard();
+        });
+      });
+    }
+
+    async function fetchCityWeather(cityKey) {
+      if (weatherState.cache[cityKey] || weatherState.loading[cityKey]) {
+        renderWeatherCard();
+        return;
+      }
+      const c = WEATHER_CITIES[cityKey];
+      weatherState.loading[cityKey] = true;
+      renderWeatherCard();
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lng}&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m&wind_speed_unit=ms&start_date=2026-12-23&end_date=2026-12-26&timezone=Asia%2FSeoul`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("weather fetch failed");
+        const json = await res.json();
+        const hr = json.hourly;
+        const byDate = {};
+        if (hr && Array.isArray(hr.time)) {
+          hr.time.forEach((iso, i) => {
+            const [dateStr, timeStr] = iso.split("T");
+            const hour = parseInt(timeStr.slice(0, 2), 10);
+            if (!byDate[dateStr]) byDate[dateStr] = [];
+            byDate[dateStr].push({
+              hour,
+              temp: hr.temperature_2m[i] ?? 0,
+              rain: hr.precipitation[i] ?? 0,
+              pop: hr.precipitation_probability[i] ?? 0,
+              code: hr.weather_code[i] ?? 0,
+              wind: hr.wind_speed_10m[i] ?? 0
+            });
+          });
+        }
+        weatherState.cache[cityKey] = byDate;
+      } catch (e) {
+        weatherState.cache[cityKey] = null;
+      } finally {
+        weatherState.loading[cityKey] = false;
+        renderWeatherCard();
+      }
+    }
+
+    document.querySelectorAll(".weather-city-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        weatherState.city = btn.dataset.wcity;
+        fetchCityWeather(weatherState.city);
+      });
+    });
+
+    // =========================================================================
+    // 12. Flight Status Traffic Light (예보 기반 참고 · 청주공항 ↔ 제주공항)
+    // =========================================================================
+    const FLIGHT_CHECKS = [
+      {
+        id: "dep",
+        label: "23(수) 청주→제주",
+        date: "2026-12-23",
+        hours: [8, 9, 10, 11],
+        airports: [
+          { name: "청주", lat: 36.7167, lng: 127.4992 },
+          { name: "제주", lat: 33.5104, lng: 126.4914 }
+        ]
+      },
+      {
+        id: "ret",
+        label: "26(토) 제주→청주",
+        date: "2026-12-26",
+        hours: [15, 16, 17, 18],
+        airports: [
+          { name: "제주", lat: 33.5104, lng: 126.4914 },
+          { name: "청주", lat: 36.7167, lng: 127.4992 }
+        ]
+      }
+    ];
+
+    function judgeFlightRisk(wind, gust, vis, rain, code) {
+      if (wind >= 14 || gust >= 20 || vis < 1000 || code >= 95) {
+        return { cls: "risk", text: "위험" };
+      }
+      if (wind >= 10 || gust >= 14 || vis < 3000 || rain >= 3 || (code >= 71 && code <= 86)) {
+        return { cls: "caution", text: "주의" };
+      }
+      return { cls: "good", text: "양호" };
+    }
+
+    async function loadFlightRiskBar() {
+      const bar = document.getElementById("flight-risk-bar");
+      if (!bar) return;
+
+      bar.innerHTML = FLIGHT_CHECKS.map(fc => `
+        <div class="flight-risk-item">
+          <div class="fr-left">
+            <div class="fr-route">✈️ ${fc.label}</div>
+            <div class="fr-metrics">예보 확인 중...</div>
+          </div>
+          <span class="fr-badge loading">확인 중</span>
+        </div>
+      `).join("");
+
+      const fetchAirport = async (ap) => {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${ap.lat}&longitude=${ap.lng}&hourly=wind_speed_10m,wind_gusts_10m,visibility,precipitation,weather_code&wind_speed_unit=ms&start_date=2026-12-23&end_date=2026-12-26&timezone=Asia%2FSeoul`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("airport weather error");
+        return res.json();
+      };
+
+      try {
+        const [cjjData, cjuData] = await Promise.all([
+          fetchAirport({ lat: 36.7167, lng: 127.4992 }),
+          fetchAirport({ lat: 33.5104, lng: 126.4914 })
+        ]);
+        const byName = { "청주": cjjData.hourly, "제주": cjuData.hourly };
+
+        bar.innerHTML = FLIGHT_CHECKS.map(fc => {
+          let maxWind = 0, maxGust = 0, minVis = 99999, maxRain = 0, worstCode = 0;
+          fc.airports.forEach(ap => {
+            const hr = byName[ap.name];
+            if (!hr || !Array.isArray(hr.time)) return;
+            hr.time.forEach((iso, i) => {
+              const [d, t] = iso.split("T");
+              const h = parseInt(t.slice(0, 2), 10);
+              if (d === fc.date && fc.hours.includes(h)) {
+                maxWind = Math.max(maxWind, hr.wind_speed_10m[i] ?? 0);
+                maxGust = Math.max(maxGust, hr.wind_gusts_10m[i] ?? 0);
+                minVis = Math.min(minVis, hr.visibility[i] ?? 10000);
+                maxRain = Math.max(maxRain, hr.precipitation[i] ?? 0);
+                worstCode = Math.max(worstCode, hr.weather_code[i] ?? 0);
+              }
+            });
+          });
+          const status = judgeFlightRisk(maxWind, maxGust, minVis, maxRain, worstCode);
+          const visKm = minVis >= 10000 ? "10km+" : `${(minVis / 1000).toFixed(1)}km`;
+          return `
+            <div class="flight-risk-item">
+              <div class="fr-left">
+                <div class="fr-route">✈️ ${fc.label}</div>
+                <div class="fr-metrics">바람 ${maxWind.toFixed(1)} · 돌풍 ${maxGust.toFixed(1)}m/s · 시정 ${visKm}</div>
+              </div>
+              <span class="fr-badge ${status.cls}">${status.text}</span>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        bar.innerHTML = FLIGHT_CHECKS.map(fc => `
+          <div class="flight-risk-item">
+            <div class="fr-left">
+              <div class="fr-route">✈️ ${fc.label}</div>
+              <div class="fr-metrics">배포 페이지에서 실시간 판정</div>
+            </div>
+            <span class="fr-badge loading">참고 대기</span>
+          </div>
+        `).join("");
+      }
+    }
+
     // Initial render
     renderMapMarkers();
     renderListView();
     renderScheduleView();
     renderDdayView();
+    fetchCityWeather("seogwipo");
+    fetchCityWeather("jeju");
+    loadFlightRiskBar();
     setInterval(renderDdayView, 30000);
     lucide.createIcons();
     window.addEventListener("resize", () => map.invalidateSize());
