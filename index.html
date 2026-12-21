@@ -29,6 +29,8 @@
       --waterfall: #0284C7;
       --walk: #16A34A;
       --sbux: #00704A;
+      --mart: #0891B2;
+      --conv: #4F46E5;
       --wedding: #E11D48;
       --transit: #334155;
       --gpt: #9CA3AF;
@@ -161,22 +163,44 @@
 
     .tab-btn {
       flex: 1;
+      min-width: 0;
       max-width: 180px;
       height: 30px;
+      padding: 0 4px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       border-radius: 8px 8px 0 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       position: relative;
       transition: color 0.16s, background 0.16s;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 400px) {
+      .tab-btn {
+        font-size: 11px;
+        gap: 3px;
+        padding: 0 2px;
+      }
+      .tab-btn i {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    .tab-label-short { display: none; }
+    @media (max-width: 430px) {
+      .tab-label-full { display: none; }
+      .tab-label-short { display: inline; }
     }
 
     .tab-btn:hover {
@@ -603,6 +627,50 @@
     .badge-source-gpt { background: #F3F4F6; color: #4B5563; }
     .badge-source-stay { background: #F3E8FF; color: #6D28D9; }
     .badge-source-sbux { background: #E6F4EF; color: #00704A; border: 1px solid #9AD1BD; }
+    .badge-source-mart { background: #E0F2FE; color: #0E7490; border: 1px solid #7DD3FC; }
+    .badge-source-conv { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+    .map-fit-btn.conv-active { background: #4F46E5; color: #FFFFFF; border-color: #4338CA; }
+    .conv-popup-link { display: inline-block; margin-top: 6px; padding: 4px 8px; border-radius: 7px; background: #03C75A; color: #fff !important; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .conv-brand-bar {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 116px;
+      z-index: 430;
+      background: rgba(255, 251, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(199, 210, 254, 0.95);
+      border-radius: 12px;
+      padding: 6px 8px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      white-space: nowrap;
+      gap: 5px;
+      align-items: center;
+      scrollbar-width: none;
+    }
+    .conv-brand-bar::-webkit-scrollbar { display: none; }
+    .conv-brand-bar.show { display: flex; }
+    .conv-brand-pill {
+      flex: 0 0 auto;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .conv-brand-pill.active {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
     .badge-cat { background: #FFF7ED; color: #7C2D12; border: 1px solid #FED7AA; }
     .badge-day { color: #FFFFFF; }
     .badge-opt { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
@@ -1340,8 +1408,8 @@
       color: #2E4A3B;
     }
 
-    .leaflet-tile-pane.soft-tone {
-      filter: saturate(0.62) brightness(1.06) contrast(0.92) sepia(0.1);
+    .leaflet-tile-pane.clean-soft {
+      filter: contrast(1.06) brightness(1.0);
     }
 
     .btn-navi {
@@ -1361,6 +1429,184 @@
       gap: 4px;
       white-space: nowrap;
     }
+    /* D-Day View */
+    .dday-progress-card {
+      background: linear-gradient(135deg, #FFF3E2 0%, #FFE4C2 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dday-progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dday-progress-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .dday-progress-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--tangerine-dark);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(242, 125, 22, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dday-bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(242, 125, 22, 0.2);
+      overflow: hidden;
+    }
+
+    .dday-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B, #EA580C);
+      transition: width 0.35s ease;
+    }
+
+    .dday-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7C5C3D;
+      margin-top: 5px;
+      gap: 8px;
+    }
+
+    .dday-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dday-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dday-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--tangerine);
+      box-shadow: 0 6px 18px rgba(242, 125, 22, 0.14);
+    }
+
+    .dday-card.is-next {
+      border: 2px solid var(--tangerine);
+      background: linear-gradient(180deg, #FFFBF5 0%, #FFFFFF 45%);
+    }
+
+    .dday-card.is-wedding {
+      border-left: 4px solid #E11D48;
+    }
+
+    .dday-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dday-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .dday-next-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--tangerine);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dday-target-time {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dday-countdown {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--tangerine-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .dday-card.is-wedding .dday-countdown {
+      color: #BE123C;
+    }
+
+    .dday-card.is-done .dday-countdown {
+      font-size: 14px;
+      color: #0D9488;
+    }
+
+    .dday-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dday-map-cta {
+      color: var(--tangerine-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .dday-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px 8px 20px 8px;
+      line-height: 1.45;
+    }
+
+    .scroll-view {
+      overflow-x: hidden;
+    }
   </style>
 </head>
 <body>
@@ -1379,10 +1625,13 @@
           <i data-lucide="map"></i><span>지도</span>
         </button>
         <button class="tab-btn" data-tab="list" id="tab-btn-list">
-          <i data-lucide="list"></i><span>전체 리스트 (98)</span>
+          <i data-lucide="list"></i><span class="tab-label-full">전체 리스트 (111)</span><span class="tab-label-short">리스트 (111)</span>
         </button>
         <button class="tab-btn" data-tab="schedule" id="tab-btn-schedule">
-          <i data-lucide="calendar-days"></i><span>일정·경로</span>
+          <i data-lucide="calendar-days"></i><span class="tab-label-full">일정·경로</span><span class="tab-label-short">일정</span>
+        </button>
+        <button class="tab-btn" data-tab="dday" id="tab-btn-dday">
+          <i data-lucide="timer"></i><span>디데이</span>
         </button>
       </nav>
     </header>
@@ -1394,7 +1643,7 @@
           <!-- Slim Route Day Bar -->
           <div class="strip-scroll" id="route-bar">
             <span class="strip-label">동선</span>
-            <button class="pill-chip route-day active" data-day="all">전체 98</button>
+            <button class="pill-chip route-day active" data-day="all">전체 111</button>
             <button class="pill-chip route-day" data-day="1"><span class="dot" style="background:var(--day1)"></span>12/23 수</button>
             <button class="pill-chip route-day" data-day="2"><span class="dot" style="background:var(--day2)"></span>12/24 목</button>
             <button class="pill-chip route-day" data-day="3"><span class="dot" style="background:var(--day3)"></span>12/25 금</button>
@@ -1407,15 +1656,26 @@
             <button class="pill-chip" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
             <button class="pill-chip" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
             <button class="pill-chip" data-filter="스타벅스"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
+            <button class="pill-chip" data-filter="마트"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
             <button class="pill-chip" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
             <button class="pill-chip" data-filter="이동·예식"><span class="dot" style="background:var(--wedding)"></span>이동·예식</button>
             <button class="pill-chip" data-filter="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
-            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 39</button>
+            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 42</button>
           </div>
         </div>
 
         <div class="map-wrapper">
           <div id="jeju-map"></div>
+
+          <!-- Convenience Brand Filter Bar (shown only when 편의점 ON) -->
+          <div class="conv-brand-bar" id="conv-brand-bar" role="group" aria-label="편의점 브랜드 필터">
+            <button class="conv-brand-pill active" data-brand="all">전체</button>
+            <button class="conv-brand-pill" data-brand="gs"><span class="dot" style="background:#007CFF"></span>GS25</button>
+            <button class="conv-brand-pill" data-brand="cu"><span class="dot" style="background:#6E2A8E"></span>CU</button>
+            <button class="conv-brand-pill" data-brand="seven"><span class="dot" style="background:#F26522"></span>세븐일레븐</button>
+            <button class="conv-brand-pill" data-brand="emart"><span class="dot" style="background:#EAB308"></span>이마트24·에브리데이</button>
+            <button class="conv-brand-pill" data-brand="etc"><span class="dot" style="background:#64748B"></span>기타</button>
+          </div>
 
           <!-- Active Route Floating Banner -->
           <div class="route-banner" id="route-banner">
@@ -1435,6 +1695,9 @@
             <button class="map-fit-btn" id="btn-my-loc">
               <i data-lucide="crosshair" style="width:12px;height:12px;"></i><span id="my-loc-label">내 위치</span>
             </button>
+            <button class="map-fit-btn" id="btn-toggle-conv" aria-pressed="false" title="제주 전역 편의점 표시 켜기/끄기">
+              <i data-lucide="store" style="width:12px;height:12px;"></i><span id="conv-toggle-label">편의점</span>
+            </button>
             <div class="legend-card collapsed" id="legend-card">
               <button class="legend-toggle" id="legend-toggle">
                 <span>범례</span>
@@ -1450,6 +1713,8 @@
                 <div class="legend-item"><span class="dot" style="background:var(--transit)"></span>제주공항 / SK렌터카</div>
                 <div class="legend-item"><span class="dot" style="background:var(--stay)"></span>숙소 · 침대 아이콘 (2)</div>
                 <div class="legend-item"><span class="dot" style="background:var(--sbux)"></span>스타벅스 (36) · 스벅 아이콘</div>
+                <div class="legend-item"><span class="dot" style="background:var(--mart)"></span>마트 (9) · 카트 아이콘</div>
+                <div class="legend-item"><span class="dot" style="background:#007CFF"></span>GS25 · <span style="color:#6E2A8E;font-weight:700">CU</span> · <span style="color:#F26522;font-weight:700">세븐</span> · <span style="color:#CA8A04;font-weight:700">이마트24/에브리데이</span></div>
                 <div class="legend-item"><span class="dot" style="background:var(--gpt);border:1px solid var(--gpt-border)"></span>추가 장소 (회색 핀 유지)</div>
               </div>
             </div>
@@ -1483,9 +1748,11 @@
           <div class="filter-panel">
             <div class="strip-scroll" id="list-source-bar">
               <span class="strip-label">구분</span>
-              <button class="pill-chip active" data-source="all">전체 98</button>
-              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 39</button>
+              <button class="pill-chip active" data-source="all">전체 111</button>
+              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 42</button>
               <button class="pill-chip" data-source="sbux"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
+              <button class="pill-chip" data-source="mart"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
+              <button class="pill-chip" data-source="conv"><span class="dot" style="background:var(--conv)"></span>편의점 1</button>
               <button class="pill-chip" data-source="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
             </div>
             <div class="strip-scroll" id="list-cat-bar">
@@ -1494,6 +1761,8 @@
               <button class="pill-chip" data-cat="식당">식당</button>
               <button class="pill-chip" data-cat="카페">카페</button>
               <button class="pill-chip" data-cat="스타벅스">스타벅스</button>
+              <button class="pill-chip" data-cat="마트">마트</button>
+              <button class="pill-chip" data-cat="편의점">편의점</button>
               <button class="pill-chip" data-cat="관광지">관광지</button>
               <button class="pill-chip" data-cat="이동·예식">이동·예식</button>
               <button class="pill-chip" data-cat="숙소">숙소</button>
@@ -1540,6 +1809,26 @@
           </div>
         </div>
       </section>
+
+      <!-- TAB 4: D-DAY COUNTDOWN -->
+      <section class="view-panel" id="view-dday">
+        <div class="scroll-view">
+          <div class="dday-progress-card">
+            <div class="dday-progress-top">
+              <div class="dday-progress-title">🍊 그림자씨와 맹꽁씨의 여행 타임라인</div>
+              <span class="dday-progress-badge" id="dday-progress-status">계산 중</span>
+            </div>
+            <div class="dday-bar-bg"><div class="dday-bar-fill" id="dday-bar-fill"></div></div>
+            <div class="dday-bar-labels">
+              <span>출발 12/23 09:35</span>
+              <span>귀가 12/26 16:45</span>
+            </div>
+          </div>
+
+          <div class="dday-grid" id="dday-grid"></div>
+          <p class="dday-note">각 카드를 누르면 해당 장소의 지도 위치로 바로 이동해요.<br/>(현재 기기 시간 기준 · 1분 단위로 자동 갱신)</p>
+        </div>
+      </section>
     </main>
   </div>
   <div class="toast-msg" id="toast-msg"></div>
@@ -1550,7 +1839,7 @@
     // =========================================================================
     const PLACES = [
       // [딸램추천 · 30곳]
-      { id: 1, name: "헤리티크제주(결혼식장)", short: "헤리티크제주", source: "dd", cat: "이동·예식", special: "wedding", addr: "제주 제주시 한북로 154", lat: 33.4898, lng: 126.4733, url: "https://naver.me/x2YrstXS", hours: "수~일 10:00~19:00 (월·화 휴무)", menu: "결혼식장 / 웨딩홀", memo: "소중한 예식 장소 · 주차 여유 확인", phone: "064-900-1716" },
+      { id: 1, name: "헤리티크제주(결혼식장)", short: "헤리티크제주", source: "dd", cat: "이동·예식", special: "wedding", addr: "제주 제주시 한북로 154", lat: 33.4898, lng: 126.4733, url: "https://naver.me/x2YrstXS", inviteUrl: "https://salondeletter.com/w/gazjtqo9lo", hours: "수~일 10:00~19:00 (월·화 휴무)", menu: "결혼식장 / 웨딩홀", memo: "소중한 예식 장소 · 주차 여유 확인", phone: "064-900-1716" },
       { id: 2, name: "제주공항", short: "제주공항", source: "dd", cat: "이동·예식", special: "airport", addr: "제주 제주시 공항로 2", lat: 33.5104, lng: 126.4914, url: "https://naver.me/FWTgwRUK", hours: "상시 운영 (항공편 시간 확인)", menu: "출발·도착 거점", memo: "1층 렌터카하우스 1구역 2승차장에서 SK렌터카 셔틀 탑승", phone: "방문 전 네이버 지도 확인" },
       { id: 3, name: "렌터카(SK렌터카 제주지점)", short: "SK렌터카 제주지점", source: "dd", cat: "이동·예식", special: "car", addr: "제주 제주시 공항로1길 44", lat: 33.5042, lng: 126.4789, url: "https://naver.me/GDQhjKGd", hours: "대여 06:30~22:00 / 반납 06:00~21:00", menu: "차량 인수·반납 (셔틀 운행)", memo: "공항 셔틀 6~16분 간격 운행 · 운전면허증 필수 지참", phone: "064-726-6460" },
       { id: 4, name: "맛나식당", source: "dd", cat: "식당", addr: "제주 서귀포시 동류암로 41", lat: 33.4494, lng: 126.9154, url: "https://naver.me/xEX4vakz", hours: "방문 전 네이버 지도 확인", menu: "갈치조림, 고등어조림", memo: "딸램추천 성산 갈치조림 맛집 (조기 마감 주의)", phone: "네이버 지도 확인" },
@@ -1620,6 +1909,11 @@
       { id: 60, name: "엉또폭포", short: "엉또폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 염돈로 121-8 (강정동)", lat: 33.2684, lng: 126.5000, hours: "09:00~18:00", menu: "무료 입장 (공용주차장)", memo: "비가 많이 온 뒤에만 50m 물줄기가 나타나는 건천 폭포 (강정동 마을회 064-738-4280 문의 가능)", phone: "064-760-3192" },
       { id: 61, name: "소정방폭포", short: "소정방폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 송산동 278", lat: 33.2435, lng: 126.5784, hours: "상시 개방 (연중무휴)", menu: "무료 입장 (주차 무료)", memo: "정방폭포 동쪽 옆 아담한 해안 폭포 · 화장실 있음", phone: "064-733-1530" },
       { id: 62, name: "원앙폭포 (돈내코)", short: "원앙폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 돈내코로 137 (상효동)", lat: 33.3005, lng: 126.5817, hours: "상시 개방 (연중무휴)", menu: "무료 입장", memo: "돈내코 계곡 내 비취색 쌍폭포 · 우천·수량 증가 시 안전상 출입 통제 가능", phone: "064-733-1584" },
+
+      // [족욕카페 · 3곳 추가]
+      { id: 63, name: "니나수 족욕카페", short: "니나수 족욕카페", source: "dd", cat: "카페", addr: "제주 서귀포시 대평로 29 3층", lat: 33.2374, lng: 126.3602, url: "https://naver.me/GM39jXF3", hours: "방문 전 네이버 지도 확인", menu: "족욕 + 음료 체험", memo: "서귀포 대평리 전망 3층 족욕카페", phone: "네이버 지도 확인" },
+      { id: 64, name: "담앙족욕카페", short: "담앙족욕카페", source: "dd", cat: "카페", addr: "제주 제주시 녹차분재로 594-2", lat: 33.3226, lng: 126.2633, url: "https://naver.me/FTdQsVNv", hours: "매주 일요일 휴무 (방문 전 확인)", menu: "곶자왈 족욕 + 차 체험", memo: "환상숲곶자왈 바로 옆 힐링 족욕카페", phone: "064-772-2848" },
+      { id: 65, name: "1158족욕카페", short: "1158족욕카페", source: "dd", cat: "카페", addr: "제주 제주시 애월해안로 230 2층 1158족욕카페", lat: 33.4675, lng: 126.3408, url: "https://naver.me/xiLlj6rC", hours: "12:00~18:00 (수요일 휴무)", menu: "족욕 + 차 (오션뷰 30분 체험)", memo: "고내포구 앞 공영주차장 이용 권장 · 애월 바다 뷰", phone: "064-799-1152" },
       // [스타벅스 · 36곳]
       // 서귀포시 (13곳)
       { id: 101, name: "스타벅스 서귀포DT점", short: "스벅 서귀포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 11 (강정동)", lat: 33.2498, lng: 126.5067, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포월드컵경기장·이마트 인근", phone: "1522-3232" },
@@ -1658,7 +1952,17 @@
       { id: 133, name: "스타벅스 제주평화로DT점", short: "스벅 평화로DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 노형로 37 (해안동)", lat: 33.4618, lng: 126.4534, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 평화로 진입 길목", phone: "1522-3232" },
       { id: 134, name: "스타벅스 제주금악DT점", short: "스벅 금악DT", source: "sbux", cat: "스타벅스", addr: "제주 제주시 한림읍 평화로 1360-2 (금악리)", lat: 33.3622, lng: 126.3192, hours: "매일 07:00~20:00", menu: "커피, 제주 한정 음료·푸드", memo: "제주 최대 규모 야외 좌석 · 현무암 돌담 특화 DT", phone: "1522-3232" },
       { id: 135, name: "스타벅스 제주함덕해변점", short: "스벅 함덕해변", source: "sbux", cat: "스타벅스", addr: "제주 제주시 조천읍 조함해안로 526 (함덕리)", lat: 33.5432, lng: 126.6708, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "함덕해수욕장 앞 바다 전망", phone: "1522-3232" },
-      { id: 136, name: "스타벅스 제주쉐라톤점", short: "스벅 쉐라톤", source: "sbux", cat: "스타벅스", addr: "제주 제주시 탑동로 66 (삼도2동)", lat: 33.5180, lng: 126.5198, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "탑동 해안광장 인근", phone: "1522-3232" }
+      { id: 136, name: "스타벅스 제주쉐라톤점", short: "스벅 쉐라톤", source: "sbux", cat: "스타벅스", addr: "제주 제주시 탑동로 66 (삼도2동)", lat: 33.5180, lng: 126.5198, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "탑동 해안광장 인근", phone: "1522-3232" },
+      { id: 201, name: "이마트 서귀포점", short: "이마트 서귀포", source: "mart", cat: "마트", addr: "제주 서귀포시 일주동로 9209 (법환동)", lat: 33.2483, lng: 126.5092, hours: "10:00~22:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "064-797-1234", menu: "대형마트 · 장보기/감귤/간식", memo: "골드원호텔 인근(약 800m) · 월드컵경기장 옆 2시간 무료주차 · 12/26(토) 의무휴업 주의!" },
+      { id: 202, name: "이마트 신제주점", short: "이마트 신제주", source: "mart", cat: "마트", addr: "제주 제주시 1100로 3348 (노형동)", lat: 33.4850, lng: 126.4806, hours: "10:00~22:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "064-798-1234", menu: "대형마트 · 장보기/기념품", memo: "신라스테이 인근 · 2시간 무료주차 · 12/26(토) 의무휴업 주의!" },
+      { id: 203, name: "롯데마트 제주점", short: "롯데마트 제주", source: "mart", cat: "마트", addr: "제주 제주시 연북로 1 (노형동 708)", lat: 33.4808, lng: 126.4820, hours: "10:00~23:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "1899-3000", menu: "대형마트 · 장보기/야식", memo: "노형오거리 인근 · 2시간 무료주차 · 12/26(토) 의무휴업 주의!" },
+      { id: 204, name: "이마트 제주점", short: "이마트 제주", source: "mart", cat: "마트", addr: "제주 제주시 탑동로 38 (삼도2동)", lat: 33.5175, lng: 126.5205, hours: "10:00~23:00 (2번째 금·4번째 토 휴무 · 12/26(토) 휴무)", phone: "064-729-1234", menu: "대형마트 · 장보기/특산품", memo: "탑동 해안 인근 · 주차 475대 · 12/26(토) 의무휴업 주의!" },
+      { id: 205, name: "하나로마트 중문농협본점", short: "하나로마트 중문", source: "mart", cat: "마트", addr: "제주 서귀포시 중문동 1928 (천제연로 242)", lat: 33.2508, lng: 126.4307, hours: "동절기(10~4월) 08:30~21:00", phone: "064-738-9883", menu: "하나로마트 · 제주 감귤/특산품", memo: "중문관광단지 인근 · 대형마트 휴무일 대안" },
+      { id: 206, name: "서귀포농협 하나로마트", short: "하나로마트 서귀포", source: "mart", cat: "마트", addr: "제주 서귀포시 516로 40", lat: 33.2585, lng: 126.5618, hours: "08:30~21:00", phone: "064-767-5101", menu: "하나로마트 · 식자재/감귤", memo: "서귀포 시내 · 26일(토) 장보기 대안" },
+      { id: 207, name: "제주시농협 하나로마트 제주점", short: "하나로마트 제주", source: "mart", cat: "마트", addr: "제주 제주시 남광로 206", lat: 33.4955, lng: 126.5390, hours: "08:30~22:00", phone: "064-729-1551", menu: "하나로마트 · 대형 장보기/특산품", memo: "제주시 동부 대형 하나로마트" },
+      { id: 208, name: "제주남원농협 하나로마트", short: "하나로마트 남원", source: "mart", cat: "마트", addr: "제주 서귀포시 남원읍 남조로 52", lat: 33.2797, lng: 126.7186, hours: "방문 전 네이버 지도 확인", phone: "064-764-8400", menu: "하나로마트 · 지역 농산물/간식", memo: "24일(목) 백한철꽈배기&식빵 인근" },
+      { id: 209, name: "표선농협 하나로마트", short: "하나로마트 표선", source: "mart", cat: "마트", addr: "제주 서귀포시 표선면 표선리 684", lat: 33.3257, lng: 126.8323, hours: "방문 전 네이버 지도 확인", phone: "064-787-2740", menu: "하나로마트 · 생수/간식/특산품", memo: "24일(목) 광어다 표선 본점 인근" },
+      { id: 210, name: "골드원호텔 1층 편의점", short: "골드원 편의점", source: "conv", cat: "편의점", addr: "제주 서귀포시 이어도로 1032 (1층)", lat: 33.2412, lng: 126.5121, hours: "방문 전 현장 확인", phone: "방문 전 현장 확인", menu: "편의점 · 야간 간식/생수/생필품", memo: "1·2일차 숙소(골드원호텔앤스위트) 1층 편의점 · 도보 1분" }
     ];
 
     const placeById = Object.fromEntries(PLACES.map(p => [p.id, p]));
@@ -1786,6 +2090,8 @@
       listSource: "all",
       listCat: "all",
       activeLayer: "street",
+      showConv: false,
+      convBrand: "all",
       userLoc: null,
       watchId: null,
       checklist: []
@@ -1826,6 +2132,8 @@
       if (p.special === "walk") return "#16A34A";
       if (p.source === "stay") return "#7C3AED";
       if (p.source === "sbux") return "#00704A";
+      if (p.source === "mart") return "#0891B2";
+      if (p.source === "conv") return "#4F46E5";
       if (p.source === "gpt") return "#9CA3AF";
       if (p.cat === "식당") return "#EA580C";
       if (p.cat === "카페") return "#8B5E3C";
@@ -1856,6 +2164,9 @@
       if (p.source === "sbux") {
         return `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="#FFFFFF" stroke-width="1.8"/><path d="M12 5.4l1.7 3.6 3.9.5-2.9 2.7.7 3.9L12 14.2 8.6 16.1l.7-3.9-2.9-2.7 3.9-.5L12 5.4z" fill="#FFFFFF"/></svg>`;
       }
+      if (p.source === "mart") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/><path d="M2.5 4h2.8l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h9.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/></svg>`;
+      }
       if (p.cat === "식당") {
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v7a2 2 0 0 0 4 0V3"/><path d="M7 10v11"/><path d="M16 3v18"/><path d="M16 3c2 0 3 2.5 3 6s-1 4-3 4"/></svg>`;
       }
@@ -1874,6 +2185,8 @@
     function getSourceBadge(p) {
       if (p.source === "stay") return `<span class="badge badge-source-stay">숙소</span>`;
       if (p.source === "sbux") return `<span class="badge badge-source-sbux">스타벅스</span>`;
+      if (p.source === "mart") return `<span class="badge badge-source-mart">마트</span>`;
+      if (p.source === "conv") return `<span class="badge badge-source-conv">편의점</span>`;
       if (p.source === "gpt") return `<span class="badge badge-source-gpt">${p.cat}</span>`;
       return `<span class="badge badge-source-dd">딸램추천</span>`;
     }
@@ -1898,10 +2211,19 @@
       maxZoom: 17
     }).addTo(map);
 
+    const cleanGrayLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
+      maxNativeZoom: 13,
+      maxZoom: 17
+    });
+
+
+
     const markerLayer = L.layerGroup().addTo(map);
     const trailLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
     const userLocLayer = L.layerGroup().addTo(map);
+    const convLayer = L.layerGroup().addTo(map);
     const markersById = {};
     const LABEL_ZOOM_THRESHOLD = 12;
 
@@ -2004,22 +2326,44 @@
 
     const landmarkLayer = L.layerGroup().addTo(map);
     const BASE_LANDMARKS = [
+      // 핵심 대표 명소 14곳 (기본 줌에서도 표시)
       { name: "한라산 백록담 (1,947m)", lat: 33.3617, lng: 126.5292, major: true },
       { name: "성산일출봉", lat: 33.4584, lng: 126.9425, major: true },
       { name: "우도", lat: 33.5043, lng: 126.9540, major: true },
+      { name: "섭지코지", lat: 33.4245, lng: 126.9298, major: true },
       { name: "산방산", lat: 33.2414, lng: 126.3133, major: true },
       { name: "중문관광단지", lat: 33.2495, lng: 126.4125, major: true },
+      { name: "협재해수욕장", lat: 33.3940, lng: 126.2397, major: true },
+      { name: "함덕해수욕장", lat: 33.5432, lng: 126.6695, major: true },
+      { name: "월정리해변", lat: 33.5562, lng: 126.7960, major: true },
+      { name: "애월 한담해안", lat: 33.4622, lng: 126.3082, major: true },
+      { name: "표선해수욕장", lat: 33.3269, lng: 126.8358, major: true },
+      { name: "서귀포매일올레시장", lat: 33.2485, lng: 126.5646, major: true },
+      { name: "제주국제공항", lat: 33.5070, lng: 126.4928, major: true },
+      { name: "마라도", lat: 33.1170, lng: 126.2683, major: true },
+      // 인기 관광지 22곳 (zoom 11+ 확대 시 표시 · 총 36곳)
+      { name: "용두암", lat: 33.5162, lng: 126.5120 },
+      { name: "도두 무지개해안", lat: 33.5059, lng: 126.4638 },
+      { name: "이호테우해변", lat: 33.4979, lng: 126.4530 },
+      { name: "곽지해수욕장", lat: 33.4513, lng: 126.3041 },
+      { name: "신창풍차해안", lat: 33.3422, lng: 126.1749 },
       { name: "비양도", lat: 33.4090, lng: 126.2280 },
-      { name: "마라도", lat: 33.1170, lng: 126.2683 },
-      { name: "제주국제공항", lat: 33.5070, lng: 126.4928 },
-      { name: "서귀포시", lat: 33.2541, lng: 126.5600 },
-      { name: "애월", lat: 33.4648, lng: 126.3185 },
-      { name: "협재", lat: 33.3945, lng: 126.2450 },
-      { name: "함덕", lat: 33.5418, lng: 126.6705 },
-      { name: "월정리", lat: 33.5558, lng: 126.7942 },
-      { name: "표선", lat: 33.3260, lng: 126.8355 },
-      { name: "용눈이오름", lat: 33.4596, lng: 126.8325 },
-      { name: "새별오름", lat: 33.3666, lng: 126.3578 }
+      { name: "송악산둘레길", lat: 33.1995, lng: 126.2899 },
+      { name: "화순곶자왈", lat: 33.2646, lng: 126.3312 },
+      { name: "카멜리아힐", lat: 33.2896, lng: 126.3693 },
+      { name: "오설록 티뮤지엄", lat: 33.3059, lng: 126.2894 },
+      { name: "천제연폭포", lat: 33.2512, lng: 126.4184 },
+      { name: "천지연폭포", lat: 33.2469, lng: 126.5546 },
+      { name: "정방폭포", lat: 33.2448, lng: 126.5718 },
+      { name: "외돌개", lat: 33.2398, lng: 126.5458 },
+      { name: "쇠소깍", lat: 33.2524, lng: 126.6232 },
+      { name: "휴애리자연생활공원", lat: 33.3091, lng: 126.6345 },
+      { name: "제주동백수목원", lat: 33.3027, lng: 126.6569 },
+      { name: "위미동백나무군락", lat: 33.2747, lng: 126.6634 },
+      { name: "큰엉해안경승지", lat: 33.2762, lng: 126.7052 },
+      { name: "사려니숲길", lat: 33.4079, lng: 126.6433 },
+      { name: "새별오름", lat: 33.3666, lng: 126.3578 },
+      { name: "용눈이오름", lat: 33.4596, lng: 126.8325 }
     ];
 
     function renderBaseLandmarks() {
@@ -2177,8 +2521,9 @@
 
     function matchesMapFilter(p) {
       const f = state.mapFilter;
+      if (p.source === "conv" && !state.showConv && f !== "편의점" && f !== "conv") return false;
       if (f === "all") return true;
-      if (f === "dd" || f === "gpt" || f === "stay") return p.source === f;
+      if (f === "dd" || f === "gpt" || f === "stay" || f === "mart" || f === "conv") return p.source === f;
       return p.cat === f;
     }
 
@@ -2186,6 +2531,12 @@
       markerLayer.clearLayers();
       routeLayer.clearLayers();
       renderBaseLandmarks();
+      if (state.showConv) {
+        trailLayer.clearLayers();
+        const rb = document.getElementById("route-banner");
+        if (rb) rb.classList.remove("show");
+        return;
+      }
       renderWalkTrails();
 
       const activeDayObj = state.activeDay === "all" ? null : DAYS.find(d => d.day === Number(state.activeDay));
@@ -2448,6 +2799,13 @@
           </a>
         `;
       }
+      if (p.inviteUrl) {
+        actionsHtml += `
+          <a class="btn-blog" href="${p.inviteUrl}" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="heart" style="width:14px;height:14px;"></i>모바일 청첩장
+          </a>
+        `;
+      }
       if (p.blog) {
         actionsHtml += `
           <a class="btn-blog" href="${p.blog}" target="_blank" rel="noopener noreferrer">
@@ -2469,6 +2827,7 @@
 
     function closeDetailSheet() {
       state.selectedId = null;
+      tempAirportLayer.clearLayers();
       document.getElementById("detail-sheet").classList.remove("open");
       renderMapMarkers();
     }
@@ -2678,6 +3037,7 @@
     }
 
     function setActiveDay(dayVal, doFit = true) {
+      if (state.showConv) setConvMode(false, false);
       state.activeDay = dayVal;
       updateChipActive("#route-bar", `[data-day='${dayVal}']`);
       renderMapMarkers();
@@ -2702,6 +3062,7 @@
 
     document.querySelectorAll("#map-cat-bar .pill-chip").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (state.showConv) setConvMode(false, false);
         state.mapFilter = btn.dataset.filter;
         updateChipActive("#map-cat-bar", `[data-filter='${btn.dataset.filter}']`);
         renderMapMarkers();
@@ -2712,17 +3073,226 @@
       btn.addEventListener("click", () => {
         const next = btn.dataset.layer;
         state.activeLayer = next;
+        if (next === "topo") {
+          if (map.hasLayer(osmLayer)) map.removeLayer(osmLayer);
+          if (!map.hasLayer(cleanGrayLayer)) cleanGrayLayer.addTo(map);
+        } else {
+          if (map.hasLayer(cleanGrayLayer)) map.removeLayer(cleanGrayLayer);
+          if (!map.hasLayer(osmLayer)) osmLayer.addTo(map);
+        }
         const pane = map.getPane("tilePane");
-        if (pane) pane.classList.toggle("soft-tone", next === "topo");
+        if (pane) pane.classList.toggle("clean-soft", next === "topo");
+        renderBaseLandmarks();
         document.querySelectorAll(".layer-btn").forEach(b => b.classList.toggle("active", b.dataset.layer === next));
       });
     });
 
     document.getElementById("btn-fit-jeju").addEventListener("click", () => {
+      tempAirportLayer.clearLayers();
       fitDayRoute("all");
     });
 
     document.getElementById("btn-my-loc").addEventListener("click", startLocationWatch);
+    const CONV_BRANDS = {
+      gs:    { label: "GS25", color: "#007CFF" },
+      cu:    { label: "CU", color: "#6E2A8E" },
+      seven: { label: "세븐일레븐", color: "#F26522" },
+      emart: { label: "이마트24·에브리데이", color: "#EAB308" },
+      etc:   { label: "기타 편의점", color: "#64748B" }
+    };
+
+    function detectConvBrand(name, brandTag) {
+      const s = `${name || ""} ${brandTag || ""}`.toLowerCase().replace(/\s+/g, "");
+      if (s.includes("gs25") || s.startsWith("gs") || s.includes("지에스")) return "gs";
+      if (s.includes("cu") || s.includes("씨유") || s.includes("비지에프")) return "cu";
+      if (s.includes("7-eleven") || s.includes("7eleven") || s.includes("seveneleven") || s.includes("세븐일레븐") || s.includes("세븐")) return "seven";
+      if (s.includes("emart24") || s.includes("이마트24") || s.includes("emarteveryday") || s.includes("이마트에브리데이") || s.includes("에브리데이") || s.includes("이마트")) return "emart";
+      return "etc";
+    }
+
+    const FALLBACK_CONV = [
+      { name: "골드원호텔 1층 편의점", lat: 33.2412, lng: 126.5121, brand: "etc", note: "골드원호텔앤스위트 1층" },
+      { name: "GS25 제주연중점", lat: 33.4867, lng: 126.4914, brand: "gs", note: "제주시 연동13길 9" },
+      { name: "GS25 오드리인호텔점", lat: 33.4998, lng: 126.4539, brand: "gs", note: "제주시 서해안로 100" },
+      { name: "CU 제주도남점", lat: 33.4959, lng: 126.5300, brand: "cu", note: "제주시 연삼로 366 (24시간)" },
+      { name: "CU 도남오거리점", lat: 33.4963, lng: 126.5262, brand: "cu", note: "제주시 도남동 918 (24시간)" },
+      { name: "CU 제주남문점", lat: 33.5082, lng: 126.5226, brand: "cu", note: "제주시 삼도2동 803-25 (24시간)" },
+      { name: "CU 제주시민점", lat: 33.5112, lng: 126.5205, brand: "cu", note: "제주시 삼도2동 228-35 (24시간)" },
+      { name: "세븐일레븐 제주이도아람점", lat: 33.4979, lng: 126.5301, brand: "seven", note: "제주시 이도이동 1011-6" },
+      { name: "세븐일레븐 제주고마로점", lat: 33.5011, lng: 126.5433, brand: "seven", note: "제주시 이도이동 409-5" }
+    ];
+
+    function drawConvPoints(items) {
+      convLayer.clearLayers();
+      const filtered = state.convBrand === "all" ? items : items.filter(i => i.brand === state.convBrand);
+      filtered.forEach(item => {
+        const meta = CONV_BRANDS[item.brand] || CONV_BRANDS.etc;
+        const label = item.name || meta.label;
+        const marker = L.circleMarker([item.lat, item.lng], {
+          radius: item.brand === "emart" ? 6 : 5,
+          fillColor: meta.color,
+          color: "#FFFFFF",
+          weight: 1.5,
+          opacity: 1,
+          fillOpacity: 0.94
+        });
+        const naverQ = encodeURIComponent(`제주 ${label}`);
+        const sub = item.hours
+          ? `<div style="font-size:11px;color:#6E6259;margin-top:2px;">${item.hours}</div>`
+          : (item.note ? `<div style="font-size:11px;color:#6E6259;margin-top:2px;">${item.note}</div>` : "");
+        marker.bindPopup(
+          `<div style="font-family:'Noto Sans KR',sans-serif;min-width:150px;">` +
+          `<div style="display:inline-block;font-size:10px;font-weight:700;color:#fff;background:${meta.color};padding:1px 6px;border-radius:999px;margin-bottom:3px;">${meta.label}</div>` +
+          `<div style="font-weight:700;font-size:12.5px;color:#231F20;">${label}</div>${sub}` +
+          `<a class="conv-popup-link" href="https://map.naver.com/p/search/${naverQ}" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>` +
+          `</div>`
+        );
+        marker.addTo(convLayer);
+      });
+      const labelEl = document.getElementById("conv-toggle-label");
+      if (labelEl && state.showConv) {
+        labelEl.textContent = `편의점 ON (${filtered.length})`;
+      }
+    }
+
+    function updateConvBrandCounts(items) {
+      const counts = { all: items.length, gs: 0, cu: 0, seven: 0, emart: 0, etc: 0 };
+      items.forEach(i => { if (counts[i.brand] !== undefined) counts[i.brand]++; else counts.etc++; });
+      const labels = {
+        all: `전체 ${counts.all}`,
+        gs: `GS25 ${counts.gs}`,
+        cu: `CU ${counts.cu}`,
+        seven: `세븐일레븐 ${counts.seven}`,
+        emart: `이마트24·에브리데이 ${counts.emart}`,
+        etc: `기타 ${counts.etc}`
+      };
+      document.querySelectorAll("#conv-brand-bar .conv-brand-pill").forEach(btn => {
+        const b = btn.dataset.brand;
+        const dot = btn.querySelector(".dot");
+        const dotHtml = dot ? dot.outerHTML : "";
+        btn.innerHTML = `${dotHtml}${labels[b] || b}`;
+        btn.classList.toggle("active", b === state.convBrand);
+      });
+    }
+
+    function setConvMode(on, showMsg = true) {
+      state.showConv = on;
+      const btn = document.getElementById("btn-toggle-conv");
+      const label = document.getElementById("conv-toggle-label");
+      const bar = document.getElementById("conv-brand-bar");
+      if (btn) {
+        btn.classList.toggle("conv-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (bar) bar.classList.toggle("show", on);
+
+      if (!on) {
+        convLayer.clearLayers();
+        if (label) label.textContent = "편의점";
+        renderMapMarkers();
+        if (showMsg) showToast("편의점을 끄고 여행 핀을 다시 표시했어요.");
+        return;
+      }
+
+      // Hide all other pins/routes/trails while 편의점 mode is ON
+      renderMapMarkers();
+      if (window.__convCache && window.__convCache.length) {
+        updateConvBrandCounts(window.__convCache);
+        drawConvPoints(window.__convCache);
+        if (showMsg) showToast(`편의점·에브리데이 ${window.__convCache.length}곳 표시 중 (다른 핀 숨김)`);
+        return;
+      }
+
+      updateConvBrandCounts(FALLBACK_CONV);
+      drawConvPoints(FALLBACK_CONV);
+      if (label) label.textContent = "편의점 불러오는 중...";
+      if (showMsg) showToast("제주 전역 GS25·CU·세븐일레븐·이마트24·에브리데이 검색 중...");
+
+      const query = `[out:json][timeout:18];(node["shop"="convenience"](33.10,126.14,33.58,126.98);way["shop"="convenience"](33.10,126.14,33.58,126.98););out center;`;
+      const mirrors = [
+        "https://overpass-api.de/api/interpreter",
+        "https://lz4.overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter",
+        "https://z.overpass-api.de/api/interpreter"
+      ];
+
+      (async () => {
+        let data = null;
+        for (const base of mirrors) {
+          if (!state.showConv) return;
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+          try {
+            const res = await fetch(`${base}?data=${encodeURIComponent(query)}`, ctrl ? { signal: ctrl.signal } : undefined);
+            if (timer) clearTimeout(timer);
+            if (res.ok) {
+              const json = await res.json();
+              if (json && Array.isArray(json.elements) && json.elements.length > 20) {
+                data = json;
+                break;
+              }
+            }
+          } catch (e) {
+            if (timer) clearTimeout(timer);
+          }
+        }
+
+        if (!state.showConv) return;
+        if (!data) {
+          updateConvBrandCounts(FALLBACK_CONV);
+          drawConvPoints(FALLBACK_CONV);
+          showToast("외부 지도 서버 응답이 막혀 기본 9곳만 표시 중 (배포 페이지에서 전체 조회됨)");
+          return;
+        }
+
+        const seen = new Set();
+        const parsed = [];
+        data.elements.forEach(el => {
+          const lat = el.lat !== undefined ? el.lat : (el.center && el.center.lat);
+          const lng = el.lon !== undefined ? el.lon : (el.center && el.center.lon);
+          if (!lat || !lng) return;
+          const tags = el.tags || {};
+          const name = tags["name:ko"] || tags.name || tags.brand || "편의점";
+          const key = `${lat.toFixed(4)}_${lng.toFixed(4)}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          parsed.push({
+            lat,
+            lng,
+            name,
+            brand: detectConvBrand(name, tags.brand || tags["brand:ko"] || ""),
+            hours: tags.opening_hours || ""
+          });
+        });
+
+        FALLBACK_CONV.forEach(fb => {
+          const key = `${fb.lat.toFixed(4)}_${fb.lng.toFixed(4)}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            parsed.push(fb);
+          }
+        });
+
+        window.__convCache = parsed;
+        updateConvBrandCounts(parsed);
+        drawConvPoints(parsed);
+        showToast(`제주 전역 편의점 ${parsed.length}곳 표시 완료!`);
+      })();
+    }
+
+    function toggleConvenienceLayer() {
+      setConvMode(!state.showConv, true);
+    }
+
+    document.getElementById("btn-toggle-conv").addEventListener("click", toggleConvenienceLayer);
+    document.querySelectorAll("#conv-brand-bar .conv-brand-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.convBrand = btn.dataset.brand;
+        document.querySelectorAll("#conv-brand-bar .conv-brand-pill").forEach(b => b.classList.toggle("active", b.dataset.brand === state.convBrand));
+        drawConvPoints(window.__convCache && window.__convCache.length ? window.__convCache : FALLBACK_CONV);
+      });
+    });
+
 
     let lastLabelMode = map.getZoom() >= LABEL_ZOOM_THRESHOLD;
     map.on("zoomend", () => {
@@ -2785,10 +3355,176 @@
       renderChecklist();
     });
 
+    // Hidden external departure point (NOT shown as a pin on initial Jeju map!)
+    const CHEONGJU_AIRPORT = {
+      name: "청주국제공항 (출발)",
+      short: "청주국제공항",
+      cat: "이동·예식",
+      addr: "충북 청주시 청원구 내수읍 오창대로 980",
+      lat: 36.7166,
+      lng: 127.4991,
+      url: "https://map.naver.com/p/search/" + encodeURIComponent("청주국제공항"),
+      hours: "항공편 출발 시간 확인 (12/23 09:35)",
+      menu: "제주행 출발 공항",
+      memo: "첫 번째 제주 지도 화면에는 핀이 표시되지 않으며, 디데이 카드 클릭 시에만 이동합니다.",
+      phone: "1661-2626"
+    };
+    const tempAirportLayer = L.layerGroup().addTo(map);
+
+    function openCheongjuAirport() {
+      switchTab("map");
+      setTimeout(() => {
+        map.invalidateSize();
+        state.selectedId = null;
+        tempAirportLayer.clearLayers();
+        const icon = L.divIcon({
+          className: "jeju-pin-wrap",
+          html: `<div class="jeju-pin special selected" style="background:#334155;border-color:#FFFFFF;">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          </div>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17]
+        });
+        L.marker([CHEONGJU_AIRPORT.lat, CHEONGJU_AIRPORT.lng], { icon, zIndexOffset: 1500 })
+          .bindTooltip("청주국제공항", { permanent: true, direction: "bottom", offset: [0, 19], className: "pin-label-perm" })
+          .addTo(tempAirportLayer);
+        map.flyTo([CHEONGJU_AIRPORT.lat, CHEONGJU_AIRPORT.lng], 13, { duration: 0.55 });
+
+        document.getElementById("sheet-badges").innerHTML = `
+          <span class="badge badge-source-dd">출발 공항</span>
+          <span class="badge badge-cat">이동·예식</span>
+        `;
+        document.getElementById("sheet-title").textContent = CHEONGJU_AIRPORT.name;
+        document.getElementById("sheet-body").innerHTML = `
+          <div class="info-grid">
+            <div class="info-label">주소</div><div class="info-val">${CHEONGJU_AIRPORT.addr}</div>
+            <div class="info-label">출발 시각</div><div class="info-val">2026년 12월 23일 (수) 09:35</div>
+            <div class="info-label">전화번호</div><div class="info-val"><a href="tel:16612626">${CHEONGJU_AIRPORT.phone}</a></div>
+            <div class="info-label">메모</div><div class="info-val">${CHEONGJU_AIRPORT.memo}</div>
+          </div>
+        `;
+        document.getElementById("sheet-actions").innerHTML = `
+          <a class="btn-primary" href="${CHEONGJU_AIRPORT.url}" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="external-link" style="width:14px;height:14px;"></i>네이버 지도 열기
+          </a>
+          <button class="btn-secondary" id="btn-back-jeju">
+            <i data-lucide="map" style="width:14px;height:14px;"></i>제주도로 돌아가기
+          </button>
+        `;
+        document.getElementById("btn-back-jeju").addEventListener("click", () => {
+          tempAirportLayer.clearLayers();
+          closeDetailSheet();
+          fitDayRoute("all");
+        });
+        document.getElementById("detail-sheet").classList.add("open");
+        lucide.createIcons();
+      }, 60);
+    }
+
+    const DDAY_EVENTS = [
+      {
+        id: "depart",
+        title: "🍊 제주행 비행기 출발",
+        targetIso: "2026-12-23T09:35:00+09:00",
+        label: "2026년 12월 23일 (수) 09:35",
+        placeLabel: "청주국제공항",
+        doneText: "출발 완료! 즐거운 제주 여행 되세요",
+        action: () => openCheongjuAirport()
+      },
+      {
+        id: "wedding",
+        title: "💐 인아 결혼식",
+        targetIso: "2026-12-26T12:30:00+09:00",
+        label: "2026년 12월 26일 (토) 12:30",
+        placeLabel: "헤리티크제주(결혼식장)",
+        inviteUrl: "https://salondeletter.com/w/gazjtqo9lo",
+        doneText: "예식 시작! 진심으로 축하합니다",
+        isWedding: true,
+        action: () => { tempAirportLayer.clearLayers(); jumpToPlace(1); }
+      },
+      {
+        id: "return",
+        title: "✈️ 집으로 가는 비행기",
+        targetIso: "2026-12-26T16:45:00+09:00",
+        label: "2026년 12월 26일 (토) 16:45",
+        placeLabel: "제주공항",
+        doneText: "귀가 완료 · 따뜻한 추억만 가득",
+        action: () => { tempAirportLayer.clearLayers(); jumpToPlace(2); }
+      }
+    ];
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return null;
+      const totalMins = Math.floor(ms / 60000);
+      const days = Math.floor(totalMins / 1440);
+      const hours = Math.floor((totalMins % 1440) / 60);
+      const mins = totalMins % 60;
+      const dLabel = days === 0 ? "D-DAY" : `D-${days}`;
+      const parts = [];
+      if (days > 0) parts.push(`${days}일`);
+      parts.push(`${hours}시간`);
+      parts.push(`${mins}분`);
+      return { dLabel, text: `${parts.join(" ")} 남음` };
+    }
+
+    function renderDdayView() {
+      const now = Date.now();
+      const startMs = new Date("2026-12-23T09:35:00+09:00").getTime();
+      const endMs = new Date("2026-12-26T16:45:00+09:00").getTime();
+      const statusEl = document.getElementById("dday-progress-status");
+      const fillEl = document.getElementById("dday-bar-fill");
+      if (now < startMs) {
+        fillEl.style.width = "0%";
+        statusEl.textContent = "출발 전";
+      } else if (now >= endMs) {
+        fillEl.style.width = "100%";
+        statusEl.textContent = "여행 완료";
+      } else {
+        const pct = Math.min(100, Math.max(0, Math.round(((now - startMs) / (endMs - startMs)) * 100)));
+        fillEl.style.width = `${pct}%`;
+        statusEl.textContent = `여행 진행 중 · ${pct}%`;
+      }
+
+      const nextUpcoming = DDAY_EVENTS.find(e => new Date(e.targetIso).getTime() > now);
+      const grid = document.getElementById("dday-grid");
+      grid.innerHTML = DDAY_EVENTS.map(ev => {
+        const diff = new Date(ev.targetIso).getTime() - now;
+        const rem = formatRemaining(diff);
+        const isNext = nextUpcoming && nextUpcoming.id === ev.id;
+        return `
+          <article class="dday-card ${isNext ? "is-next" : ""} ${ev.isWedding ? "is-wedding" : ""} ${!rem ? "is-done" : ""}" data-dday-id="${ev.id}">
+            <div class="dday-card-top">
+              <div class="dday-card-title">${ev.title}</div>
+              ${isNext ? '<span class="dday-next-badge">다가오는 일정</span>' : (rem ? `<span class="trip-tag">${rem.dLabel}</span>` : '<span class="badge" style="background:#CCFBF1;color:#0F766E;">완료</span>')}
+            </div>
+            <div class="dday-target-time">${ev.label}</div>
+            <div class="dday-countdown">${rem ? rem.text : ev.doneText}</div>
+            <div class="dday-footer">
+              <span>${ev.placeLabel}</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                ${ev.inviteUrl ? `<a href="${ev.inviteUrl}" target="_blank" rel="noopener noreferrer" data-stop-card="true" style="color:#BE185D;background:#FDF2F8;border:1px solid #FBCFE8;padding:2px 8px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;">💌 청첩장 보기</a>` : ""}
+                <span class="dday-map-cta">지도에서 보기 →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".dday-card").forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-stop-card]")) return;
+          const ev = DDAY_EVENTS.find(x => x.id === card.dataset.ddayId);
+          if (ev) ev.action();
+        });
+      });
+    }
+
     // Initial render
     renderMapMarkers();
     renderListView();
     renderScheduleView();
+    renderDdayView();
+    setInterval(renderDdayView, 30000);
     lucide.createIcons();
     window.addEventListener("resize", () => map.invalidateSize());
   </script>
