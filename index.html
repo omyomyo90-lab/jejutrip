@@ -25,7 +25,8 @@
       --camellia: #D9414E;
       --food: #EA580C;
       --cafe: #8B5E3C;
-      --sight: #0D9488;
+      --sight: #EAB308;
+      --waterfall: #0284C7;
       --walk: #16A34A;
       --sbux: #00704A;
       --wedding: #E11D48;
@@ -1378,7 +1379,7 @@
           <i data-lucide="map"></i><span>지도</span>
         </button>
         <button class="tab-btn" data-tab="list" id="tab-btn-list">
-          <i data-lucide="list"></i><span>전체 리스트 (94)</span>
+          <i data-lucide="list"></i><span>전체 리스트 (98)</span>
         </button>
         <button class="tab-btn" data-tab="schedule" id="tab-btn-schedule">
           <i data-lucide="calendar-days"></i><span>일정·경로</span>
@@ -1393,7 +1394,7 @@
           <!-- Slim Route Day Bar -->
           <div class="strip-scroll" id="route-bar">
             <span class="strip-label">동선</span>
-            <button class="pill-chip route-day active" data-day="all">전체 94</button>
+            <button class="pill-chip route-day active" data-day="all">전체 98</button>
             <button class="pill-chip route-day" data-day="1"><span class="dot" style="background:var(--day1)"></span>12/23 수</button>
             <button class="pill-chip route-day" data-day="2"><span class="dot" style="background:var(--day2)"></span>12/24 목</button>
             <button class="pill-chip route-day" data-day="3"><span class="dot" style="background:var(--day3)"></span>12/25 금</button>
@@ -1403,14 +1404,13 @@
           <div class="strip-scroll" id="map-cat-bar">
             <span class="strip-label">분류</span>
             <button class="pill-chip active" data-filter="all">전체</button>
-            <button class="pill-chip" data-filter="산책추천"><span class="dot" style="background:var(--walk)"></span>산책추천 7</button>
             <button class="pill-chip" data-filter="식당"><span class="dot" style="background:var(--food)"></span>식당</button>
             <button class="pill-chip" data-filter="카페"><span class="dot" style="background:var(--cafe)"></span>카페</button>
             <button class="pill-chip" data-filter="스타벅스"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
             <button class="pill-chip" data-filter="관광지"><span class="dot" style="background:var(--sight)"></span>관광지</button>
             <button class="pill-chip" data-filter="이동·예식"><span class="dot" style="background:var(--wedding)"></span>이동·예식</button>
             <button class="pill-chip" data-filter="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
-            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 35</button>
+            <button class="pill-chip" data-filter="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 39</button>
           </div>
         </div>
 
@@ -1441,10 +1441,11 @@
                 <span id="legend-arrow">▾</span>
               </button>
               <div class="legend-body">
-                <div class="legend-item"><span class="dot" style="background:var(--walk)"></span>산책추천 · 걷기 아이콘 &amp; 초록 경로</div>
-                <div class="legend-item"><span class="dot" style="background:var(--food)"></span>딸램추천 · 식당</div>
-                <div class="legend-item"><span class="dot" style="background:var(--cafe)"></span>딸램추천 · 카페</div>
-                <div class="legend-item"><span class="dot" style="background:var(--sight)"></span>딸램추천 · 관광지</div>
+                <div class="legend-item"><span class="dot" style="background:var(--sight)"></span>관광지 (노란 핀)</div>
+                <div class="legend-item"><span class="dot" style="background:var(--waterfall)"></span>폭포 (파란 폭포 아이콘 · 관광지)</div>
+                <div class="legend-item"><span class="dot" style="background:var(--walk)"></span>산책로 (초록 걷기 아이콘 · 관광지)</div>
+                <div class="legend-item"><span class="dot" style="background:var(--food)"></span>식당</div>
+                <div class="legend-item"><span class="dot" style="background:var(--cafe)"></span>카페</div>
                 <div class="legend-item"><span class="dot" style="background:var(--wedding)"></span>헤리티크제주 (결혼식장)</div>
                 <div class="legend-item"><span class="dot" style="background:var(--transit)"></span>제주공항 / SK렌터카</div>
                 <div class="legend-item"><span class="dot" style="background:var(--stay)"></span>숙소 · 침대 아이콘 (2)</div>
@@ -1482,15 +1483,14 @@
           <div class="filter-panel">
             <div class="strip-scroll" id="list-source-bar">
               <span class="strip-label">구분</span>
-              <button class="pill-chip active" data-source="all">전체 94</button>
-              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 35</button>
+              <button class="pill-chip active" data-source="all">전체 98</button>
+              <button class="pill-chip" data-source="dd"><span class="dot" style="background:var(--tangerine)"></span>딸램추천 39</button>
               <button class="pill-chip" data-source="sbux"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
               <button class="pill-chip" data-source="stay"><span class="dot" style="background:var(--stay)"></span>숙소 2</button>
             </div>
             <div class="strip-scroll" id="list-cat-bar">
               <span class="strip-label">카테고리</span>
               <button class="pill-chip active" data-cat="all">전체</button>
-              <button class="pill-chip" data-cat="산책추천">산책추천</button>
               <button class="pill-chip" data-cat="식당">식당</button>
               <button class="pill-chip" data-cat="카페">카페</button>
               <button class="pill-chip" data-cat="스타벅스">스타벅스</button>
@@ -1557,10 +1557,10 @@
       { id: 5, name: "한라산아래첫마을 영농조합법인", source: "dd", cat: "식당", addr: "제주 서귀포시 산록남로 675", lat: 33.3079, lng: 126.3568, url: "https://naver.me/FVFIariW", hours: "방문 전 네이버 지도 확인", menu: "제주 메밀 비비작작면, 들기름메밀면", memo: "딸램추천 메밀국수 맛집 · 산록남로 드라이브 코스", phone: "네이버 지도 확인" },
       { id: 6, name: "커피템플", source: "dd", cat: "카페", addr: "제주 제주시 영평길 269", lat: 33.4748, lng: 126.5786, url: "https://naver.me/G8fANFH3", hours: "방문 전 네이버 지도 확인", menu: "텐저린 카푸치노, 드립 커피", memo: "딸램추천 스페셜티 카페 · 감귤밭 뷰 인기", phone: "네이버 지도 확인" },
       { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "방문 전 네이버 지도 확인", menu: "고기국수", memo: "딸램추천 제주시 대표 고기국수 · 신라스테이 인근", phone: "네이버 지도 확인" },
-      { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "산책추천", addr: "제주 서귀포시 표선면 가시리", lat: 33.4079, lng: 126.6433, url: "https://naver.me/FKG2TH51", hours: "동절기 기상·일몰 확인", menu: "무료 입장 (숲길 산책)", memo: "겨울 붉은오름·삼나무 숲 산책 코스", phone: "네이버 지도 확인" },
+      { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 표선면 가시리", lat: 33.4079, lng: 126.6433, url: "https://naver.me/FKG2TH51", hours: "동절기 기상·일몰 확인", menu: "무료 입장 (숲길 산책)", memo: "겨울 붉은오름·삼나무 숲 산책 코스", phone: "네이버 지도 확인" },
       { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남한로21번길 56", lat: 33.4055, lng: 126.8098, url: "https://naver.me/FJO8sKmT", hours: "재료 소진 시 마감", menu: "찹쌀꽈배기, 식빵, 대파빵", memo: "딸램추천 빵지순례 명소 · 일찍 방문 권장", phone: "네이버 지도 확인" },
       { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "방문 전 네이버 지도 확인", menu: "치즈크러스트 피자, 김치볶음밥", memo: "딸램추천 인기 피자 맛집 (대기 확인 권장)", phone: "네이버 지도 확인" },
-      { id: 11, name: "송악산둘레길", source: "dd", cat: "산책추천", addr: "제주 서귀포시 대정읍 상모리 245", lat: 33.1995, lng: 126.2899, url: "https://naver.me/FEgEmkuW", hours: "상시 개방 (강풍 시 주의)", menu: "무료 입장", memo: "마라도·형제섬 전망이 펼쳐지는 해안 둘레길", phone: "네이버 지도 확인" },
+      { id: 11, name: "송악산둘레길", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 대정읍 상모리 245", lat: 33.1995, lng: 126.2899, url: "https://naver.me/FEgEmkuW", hours: "상시 개방 (강풍 시 주의)", menu: "무료 입장", memo: "마라도·형제섬 전망이 펼쳐지는 해안 둘레길", phone: "네이버 지도 확인" },
       { id: 12, name: "한라생태숲", source: "dd", cat: "관광지", addr: "제주 제주시 516로 2596", lat: 33.4316, lng: 126.5964, url: "https://naver.me/58qoT1sQ", hours: "동절기 운영시간 확인", menu: "무료 입장", memo: "516도로 드라이브와 함께 즐기기 좋은 겨울 숲", phone: "네이버 지도 확인" },
       { id: 13, name: "광어다 표선 본점", source: "dd", cat: "식당", addr: "제주 서귀포시 민속해안로 73", lat: 33.3248, lng: 126.8428, url: "https://naver.me/52afyPqT", hours: "방문 전 네이버 지도 확인", menu: "숙성 광어회, 회덮밥, 초밥", memo: "딸램추천 표선 횟집", phone: "네이버 지도 확인" },
       { id: 14, name: "담소요 편집샵", source: "dd", cat: "관광지", addr: "제주 서귀포시 신례천로 195", lat: 33.2856, lng: 126.6251, url: "https://naver.me/I5wpfSYz", hours: "방문 전 네이버 지도 확인", menu: "제주 소품·편집샵", memo: "딸램추천 감성 소품샵 · 남원·신례 인근", phone: "네이버 지도 확인" },
@@ -1571,7 +1571,7 @@
       { id: 19, name: "구씨커피로스터스", source: "dd", cat: "카페", addr: "제주 제주시 구좌로 21", lat: 33.5249, lng: 126.8548, url: "https://naver.me/Fae7cSKq", hours: "방문 전 네이버 지도 확인", menu: "로스팅 원두, 필터 커피", memo: "딸램추천 구좌읍 로스터리 카페", phone: "네이버 지도 확인" },
       { id: 20, name: "위미동백나무군락", source: "dd", cat: "관광지", addr: "제주 서귀포시 남원읍 위미중앙로300번길 15", lat: 33.2747, lng: 126.6634, url: "https://naver.me/5p0puwja", blog: "https://m.blog.naver.com/lifeliking/224504243730", hours: "동절기 일몰 전 방문 권장", menu: "동백꽃 군락지 산책", memo: "제주도 기념물 제39호 · 12월 겨울 동백 명소 (참고 블로그 링크 있음)", phone: "네이버 지도 확인" },
       { id: 21, name: "유동커피", source: "dd", cat: "카페", addr: "제주 서귀포시 태평로 406-1", lat: 33.2471, lng: 126.5648, hours: "방문 전 네이버 지도 확인", menu: "송산동커피, 아메리카노", memo: "딸램추천 서귀포 대표 로스터리 카페", phone: "네이버 지도 확인" },
-      { id: 22, name: "큰엉해안경승지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 남원읍 태위로 522-17", lat: 33.2762, lng: 126.7052, hours: "상시 개방", menu: "무료 입장", memo: "한반도 모양 숲길 포토존으로 유명한 해안 산책로", phone: "네이버 지도 확인" },
+      { id: 22, name: "큰엉해안경승지", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 남원읍 태위로 522-17", lat: 33.2762, lng: 126.7052, hours: "상시 개방", menu: "무료 입장", memo: "한반도 모양 숲길 포토존으로 유명한 해안 산책로", phone: "네이버 지도 확인" },
       { id: 23, name: "봄날", source: "dd", cat: "카페", addr: "제주 제주시 애월읍 애월로1길 25", lat: 33.4628, lng: 126.3095, hours: "방문 전 네이버 지도 확인", menu: "한라봉차, 아메리카노, 디저트", memo: "애월 한담해안산책로 바로 앞 오션뷰 카페 (12/25 동선)", phone: "네이버 지도 확인" },
       { id: 24, name: "우진해장국", source: "dd", cat: "식당", addr: "제주 제주시 서사로 11", lat: 33.5117, lng: 126.5200, hours: "방문 전 네이버 지도 확인", menu: "고사리육개장, 몸국", memo: "딸램추천 제주시 대표 해장국 맛집 (웨이팅 확인)", phone: "네이버 지도 확인" },
       { id: 25, name: "협재해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 한림읍 한림로 329-10", lat: 33.3940, lng: 126.2397, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드빛 바다와 비양도 전망", phone: "네이버 지도 확인" },
@@ -1582,11 +1582,11 @@
       { id: 30, name: "신창풍차해안도로", source: "dd", cat: "관광지", addr: "제주 제주시 한경면 신창리 1481-23", lat: 33.3422, lng: 126.1749, url: "https://naver.me/FNtRhTo8", hours: "상시 개방", menu: "무료 입장 (해안 드라이브)", memo: "해상 풍력발전기와 노을 명소", phone: "네이버 지도 확인" },
 
       // [ChatGPT 추천 · 21곳 (밝은 회색 핀)]
-      { id: 31, name: "정방폭포", source: "gpt", cat: "관광지", addr: "제주 서귀포시 칠십리로214번길 37", lat: 33.2448, lng: 126.5718, url: "https://naver.me/FP8EhaKh", hours: "09:00~17:50 (입장마감 17:30)", menu: "어른 2,000원 / 청소년·아동 1,000원", memo: "바다로 직접 떨어지는 동양 유일 해안폭포 (12/23 동선)", phone: "064-733-1530" },
+      { id: 31, name: "정방폭포", source: "gpt", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 칠십리로214번길 37", lat: 33.2448, lng: 126.5718, url: "https://naver.me/FP8EhaKh", hours: "09:00~17:50 (입장마감 17:30)", menu: "어른 2,000원 / 청소년·아동 1,000원", memo: "바다로 직접 떨어지는 해안 폭포 · 기상 상황에 따라 통제 가능 (12/23 동선)", phone: "064-733-1530" },
       { id: 32, name: "제주동백수목원", source: "gpt", cat: "관광지", addr: "제주 서귀포시 남원읍 위미리 929-2", lat: 33.3027, lng: 126.6569, url: "https://naver.me/xvCmx7GM", hours: "09:00~18:00 (발권마감 17:00)", menu: "성인·청소년 8,000원 / 어린이 5,000원", memo: "12월 붉은 아기동백이 만개하는 겨울 대표 명소 (12/24 동선)", phone: "0507-1374-4473" },
       { id: 33, name: "쇠소깍", source: "gpt", cat: "관광지", addr: "제주 서귀포시 쇠소깍로 104", lat: 33.2524, lng: 126.6232, url: "https://naver.me/GUT2luyD", hours: "산책로 상시 개방 (체험 현장 확인)", menu: "입장 무료 / 테우 성인 10,000원 · 조각배 2인 20,000원", memo: "민물과 바닷물이 만나는 계곡 (12/24 동선)", phone: "064-732-1562 (매표 064-732-9998)" },
       { id: 34, name: "외돌개", source: "gpt", cat: "관광지", addr: "제주 서귀포시 서홍동 791", lat: 33.2398, lng: 126.5458, hours: "상시 개방", menu: "무료 입장", memo: "서귀포 해안 기암절벽과 올레 7코스 절경 (12/23 동선)", phone: "네이버 지도 확인" },
-      { id: 35, name: "천지연폭포", source: "gpt", cat: "관광지", addr: "제주 서귀포시 남성중로 2-15", lat: 33.2469, lng: 126.5546, hours: "09:00~22:00 (입장마감 21:20)", menu: "유료 입장 (야간 조명 운영)", memo: "하늘과 땅이 만나 이룬 연못, 저녁 산책 추천 (12/23 동선)", phone: "064-733-1528" },
+      { id: 35, name: "천지연폭포", source: "gpt", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 남성중로 2-15", lat: 33.2469, lng: 126.5546, hours: "09:00~22:00 (입장마감 21:20)", menu: "성인 2,000원 / 어린이·청소년 1,000원 (장애인 무료)", memo: "입구~폭포 550m(왕복 20~30분) · 야간 조명 운영 · 반려동물 출입 불가 (12/23 동선)", phone: "064-733-1528" },
       { id: 36, name: "서귀포매일올레시장", source: "gpt", cat: "관광지", addr: "제주 서귀포시 중앙로62번길 18", lat: 33.2485, lng: 126.5646, hours: "동절기 07:00~20:00 (점포별 상이)", menu: "흑돼지강정, 딱새우회, 감귤모찌 등", memo: "연중무휴 · 12/23 저녁 먹거리 탐방 (주차 30분 무료)", phone: "0507-1353-1949" },
       { id: 37, name: "탐라한상", source: "gpt", cat: "식당", addr: "제주 서귀포시 태평로353번길 22-5", lat: 33.2449, lng: 126.5608, hours: "~22:00 영업 종료 (네이버 지도 확인)", menu: "제주 향토 한상 차림", memo: "추천 맛집 5선 선정 · 서귀포 정식 맛집", phone: "0507-1484-4945" },
       { id: 38, name: "남매네흑돼지 서귀포점", source: "gpt", cat: "식당", addr: "제주 서귀포시 중정로61번길 24-1", lat: 33.2482, lng: 126.5633, hours: "매일 11:00~22:00 (라스트오더 21:30)", menu: "제주 흑돼지 구이", memo: "추천 맛집 5선 선정 · 예약/주차 가능, 올레시장 인근", phone: "0507-1478-7602" },
@@ -1595,7 +1595,7 @@
       { id: 41, name: "자연수산 본점", source: "gpt", cat: "식당", addr: "제주 서귀포시 서호남로32번길 44", lat: 33.2512, lng: 126.5162, hours: "방문 전 네이버 지도 확인", menu: "고등어회·모둠회 (55,000~90,000원대)", memo: "추천 맛집 5선 선정 · 서호동 고등어회 맛집", phone: "064-739-8588" },
       { id: 42, name: "카멜리아힐", source: "gpt", cat: "관광지", addr: "제주 서귀포시 안덕면 병악로 166", lat: 33.2896, lng: 126.3693, hours: "동절기 08:30~18:00 (입장마감 17:00)", menu: "유료 입장 (주차 무료)", memo: "동양 최대 규모 동백 수목원 (12/25 동선)", phone: "064-759-0088" },
       { id: 43, name: "오설록 티뮤지엄", source: "gpt", cat: "관광지", addr: "제주 서귀포시 안덕면 신화역사로 15", lat: 33.3059, lng: 126.2894, hours: "동절기 09:00~18:00 (연중무휴)", menu: "입장 무료 (녹차 디저트·체험 별도)", memo: "녹차밭 뷰와 따뜻한 실내 티타임 (12/25 동선)", phone: "0507-1418-5312" },
-      { id: 44, name: "애월 한담해안산책로", source: "gpt", cat: "산책추천", addr: "제주 제주시 애월읍 곽지리 1359", lat: 33.4622, lng: 126.3082, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드 바다 옆 평탄한 산책로 (12/25 동선)", phone: "네이버 지도 확인" },
+      { id: 44, name: "애월 한담해안산책로", source: "gpt", cat: "관광지", special: "walk", addr: "제주 제주시 애월읍 곽지리 1359", lat: 33.4622, lng: 126.3082, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드 바다 옆 평탄한 산책로 (12/25 동선)", phone: "네이버 지도 확인" },
       { id: 45, name: "중문생선구이 중문본점", source: "gpt", cat: "식당", addr: "제주 서귀포시 중문관광로 323", lat: 33.2555, lng: 126.4281, hours: "매일 10:00~21:00 (BT 15:30~16:00)", menu: "갈치조림, 모둠 생선구이", memo: "추천 맛집 5선 선정 · 예약/주차 가능 (12/25 점심)", phone: "064-738-1474" },
       { id: 46, name: "제주 크리스마스 빌리지(제주성안교회)", short: "크리스마스 빌리지", source: "gpt", cat: "관광지", addr: "제주 제주시 중앙로 470", lat: 33.4892, lng: 126.5391, hours: "2026.11.28~12.25 · 10:00~21:00", menu: "무료 입장 (예약 불필요)", memo: "12/25(금) 마지막 날 선택 방문! 야간 조명 추천", phone: "네이버 지도 확인" },
       { id: 47, name: "도두 무지개해안도로", source: "gpt", cat: "관광지", addr: "제주 제주시 도두일동 1734", lat: 33.5059, lng: 126.4638, hours: "상시 개방", menu: "무료 입장", memo: "알록달록 방호벽 포토스팟 드라이브 (12/26 동선)", phone: "네이버 지도 확인" },
@@ -1610,10 +1610,16 @@
 
       // [추가 장소 · 3곳]
       { id: 54, name: "으뜨미", short: "으뜨미", source: "dd", cat: "식당", addr: "제주 제주시 중산간동로 2287 (송당리 중산간동로 2287)", lat: 33.4701, lng: 126.7834, url: "https://naver.me/FgE7AGQA", hours: "09:30~15:00 (LO 14:30 / 목요일 휴무)", menu: "우럭튀김 정식, 물회, 뚝배기", memo: "구좌 송당리 인기 정식 식당 · 점심 영업 위주", phone: "064-784-4820" },
-      { id: 55, name: "곽지해수욕장교육원앞주차장 (해안산책로)", short: "곽지 해안산책로 주차장", source: "dd", cat: "산책추천", addr: "제주 제주시 곽지5길 28", lat: 33.4513, lng: 126.3041, url: "https://naver.me/5Yo36b2e", hours: "상시 개방", menu: "무료 산책로 연결 (주차 거점)", memo: "애월 한담해안산책로~곽지과물해변 약 1.2km(편도 20~30분) 해안산책로 진입점", phone: "네이버 지도 확인" },
-      { id: 56, name: "화순곶자왈생태탐방숲길", short: "화순곶자왈숲길", source: "dd", cat: "산책추천", addr: "제주 서귀포시 안덕면 화순리 2045", lat: 33.2646, lng: 126.3312, url: "https://naver.me/5KZOEI9h", hours: "상시 개방", menu: "무료 입장 (A코스 1.5km, 약 30~40분)", memo: "한라산과 산방산이 보이는 곶자왈 숲길 산책 코스", phone: "064-740-6000" },
-      { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "산책추천", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" },
+      { id: 55, name: "곽지해수욕장교육원앞주차장 (해안산책로)", short: "곽지 해안산책로 주차장", source: "dd", cat: "관광지", special: "walk", addr: "제주 제주시 곽지5길 28", lat: 33.4513, lng: 126.3041, url: "https://naver.me/5Yo36b2e", hours: "상시 개방", menu: "무료 산책로 연결 (주차 거점)", memo: "애월 한담해안산책로~곽지과물해변 약 1.2km(편도 20~30분) 해안산책로 진입점", phone: "네이버 지도 확인" },
+      { id: 56, name: "화순곶자왈생태탐방숲길", short: "화순곶자왈숲길", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 안덕면 화순리 2045", lat: 33.2646, lng: 126.3312, url: "https://naver.me/5KZOEI9h", hours: "상시 개방", menu: "무료 입장 (A코스 1.5km, 약 30~40분)", memo: "한라산과 산방산이 보이는 곶자왈 숲길 산책 코스", phone: "064-740-6000" },
+      { id: 57, name: "섭지코지", short: "섭지코지", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 성산읍 고성리", lat: 33.4245, lng: 126.9298, url: "https://naver.me/GxrM71R1", hours: "연중무휴 (상시 개방)", menu: "무료 입장 (주차 소형 최초 30분 1,000원)", memo: "성산일출봉과 어우러지는 동쪽 대표 해안 절경 산책로", phone: "064-784-2810" },
       { id: 58, name: "동복-김녕해안도로", short: "동복-김녕해안도로", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 동복리~김녕리 (구좌해안로)", lat: 33.5538, lng: 126.7310, hours: "상시 개방", menu: "무료 (해안 드라이브 코스)", memo: "동복리에서 김녕해수욕장까지 이어지는 에메랄드빛 동쪽 해안도로 (12/23 경유)", phone: "네이버 지도 확인" },
+
+      // [제주 유명 폭포 · 4곳 추가 (관광지 통합, 파란 폭포 아이콘)]
+      { id: 59, name: "천제연폭포", short: "천제연폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 천제연로 132 (중문동)", lat: 33.2512, lng: 126.4184, hours: "09:00~17:50 (입장마감 17:10)", menu: "일반 2,500원", memo: "연중무휴 · 1~3폭포와 선임교 산책 · 일몰·기상 상황에 따라 변동/통제", phone: "064-760-6331" },
+      { id: 60, name: "엉또폭포", short: "엉또폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 염돈로 121-8 (강정동)", lat: 33.2684, lng: 126.5000, hours: "09:00~18:00", menu: "무료 입장 (공용주차장)", memo: "비가 많이 온 뒤에만 50m 물줄기가 나타나는 건천 폭포 (강정동 마을회 064-738-4280 문의 가능)", phone: "064-760-3192" },
+      { id: 61, name: "소정방폭포", short: "소정방폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 송산동 278", lat: 33.2435, lng: 126.5784, hours: "상시 개방 (연중무휴)", menu: "무료 입장 (주차 무료)", memo: "정방폭포 동쪽 옆 아담한 해안 폭포 · 화장실 있음", phone: "064-733-1530" },
+      { id: 62, name: "원앙폭포 (돈내코)", short: "원앙폭포", source: "dd", cat: "관광지", special: "waterfall", addr: "제주 서귀포시 돈내코로 137 (상효동)", lat: 33.3005, lng: 126.5817, hours: "상시 개방 (연중무휴)", menu: "무료 입장", memo: "돈내코 계곡 내 비취색 쌍폭포 · 우천·수량 증가 시 안전상 출입 통제 가능", phone: "064-733-1584" },
       // [스타벅스 · 36곳]
       // 서귀포시 (13곳)
       { id: 101, name: "스타벅스 서귀포DT점", short: "스벅 서귀포DT", source: "sbux", cat: "스타벅스", addr: "제주 서귀포시 일주서로 11 (강정동)", lat: 33.2498, lng: 126.5067, hours: "방문 전 스타벅스 앱·네이버 지도 확인", menu: "커피, 제주 한정 음료·푸드", memo: "드라이브스루 · 서귀포월드컵경기장·이마트 인근", phone: "1522-3232" },
@@ -1811,19 +1817,19 @@
     function getPinColor(p) {
       if (p.special === "wedding") return "#E11D48";
       if (p.special === "airport" || p.special === "car") return "#334155";
+      if (p.special === "waterfall") return "#0284C7";
+      if (p.special === "walk") return "#16A34A";
       if (p.source === "stay") return "#7C3AED";
       if (p.source === "sbux") return "#00704A";
-      if (p.cat === "산책추천") return "#16A34A";
       if (p.source === "gpt") return "#9CA3AF";
       if (p.cat === "식당") return "#EA580C";
       if (p.cat === "카페") return "#8B5E3C";
-      if (p.cat === "산책추천") return "#16A34A";
-      if (p.cat === "관광지") return "#0D9488";
+      if (p.cat === "관광지") return "#EAB308";
       return "#F27D16";
     }
 
     function getPinBorder(p) {
-      if (p.cat === "산책추천") return "#FFFFFF";
+      if (p.special === "walk" || p.special === "waterfall") return "#FFFFFF";
       if (p.source === "gpt") return "#6B7280";
       return "#FFFFFF";
     }
@@ -1851,7 +1857,10 @@
       if (p.cat === "카페") {
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M6 5h8"/></svg>`;
       }
-      if (p.cat === "산책추천") {
+      if (p.special === "waterfall") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M8 5v10c0 1.5-.8 2.5-2 3"/><path d="M12 5v12"/><path d="M16 5v10c0 1.5.8 2.5 2 3"/><path d="M5 20c1.5-1 3 1 4.5 0s3 1 4.5 0 3 1 4.5 0"/></svg>`;
+      }
+      if (p.special === "walk") {
         return `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13.5" cy="4.2" r="2"/><path d="M10.8 8.3l-2.6 2.8a1 1 0 1 0 1.4 1.4l1.7-1.8-.8 3.8-3.1 6.1a1.1 1.1 0 0 0 2 1l2.7-5.3 2.4 2.3.5 3.1a1.1 1.1 0 1 0 2.2-.3l-.6-3.7a1 1 0 0 0-.3-.6l-2.2-2.1.7-3.4 1.5 1.8a1 1 0 0 0 .8.4h2.1a1 1 0 1 0 0-2h-1.6l-2.3-2.8a2.2 2.2 0 0 0-3.7-.3z"/></svg>`;
       }
       return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/></svg>`;
@@ -2259,7 +2268,7 @@
 
         const isSelected = state.selectedId === p.id;
         const dimmed = activeDayObj && !isInRoute;
-        const isSpecial = !!p.special;
+        const isSpecial = p.special === "wedding" || p.special === "airport" || p.special === "car";
         const size = isSpecial ? 34 : 28;
         const bg = getPinColor(p);
         const border = getPinBorder(p);
