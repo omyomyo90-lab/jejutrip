@@ -2331,6 +2331,131 @@
       #view-dday .dday-card.is-compact .dday-footer { font-size: 10.8px !important; }
       #view-dday .weather-trend-box { height: 142px !important; min-height: 128px !important; max-height: 146px !important; }
     }
+
+    /* Schedule Day Weather & Outfit Recommendation Card */
+    .day-weather-outfit {
+      background: linear-gradient(135deg, #F0F9FF 0%, #FFFBF5 100%);
+      border: 1px solid #BAE6FD;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin: 0 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dwo-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .dwo-region {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0369A1;
+      background: #E0F2FE;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .dwo-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .dwo-metric.temp { color: #C2410C; }
+    .dwo-metric.rain { color: #0284C7; }
+    .dwo-metric.wind { color: #334155; }
+    .dwo-outfit {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      color: #1A1614;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .dwo-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #7C2D12;
+      background: #FFEDD5;
+      border: 1px solid #FDBA74;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .dwo-tag.windy {
+      color: #1E3A8A;
+      background: #DBEAFE;
+      border-color: #93C5FD;
+    }
+    .dwo-tag.rainy {
+      color: #0C4A6E;
+      background: #E0F2FE;
+      border-color: #7DD3FC;
+    }
+    .dwo-tip {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #3D332B;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    /* Past Day Card (Grayed out & sorted to bottom) */
+    .day-card.is-past {
+      background: #F3F4F6;
+      border-color: #D1D5DB;
+      opacity: 0.78;
+      filter: grayscale(0.65);
+    }
+    .day-card.is-past .day-card-header {
+      background: #E5E7EB;
+      border-bottom-color: #D1D5DB;
+    }
+    .day-card.is-past .day-pill,
+    .day-card.is-past .view-route-btn {
+      background: #6B7280 !important;
+    }
+    .day-card.is-past .tl-num {
+      background: #9CA3AF !important;
+    }
+    .day-card.is-past .tl-place-link {
+      color: #4B5563;
+    }
+    .day-card.is-past .tl-note,
+    .day-card.is-past .day-theme {
+      color: #6B7280;
+    }
+    .day-card.is-past .day-weather-outfit {
+      background: #ECEEF1;
+      border-color: #D1D5DB;
+    }
+    .day-past-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: #6B7280;
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .day-weather-outfit { padding: 9px 10px; gap: 5px; }
+      .dwo-top { font-size: 13.5px; gap: 4px 8px; }
+      .dwo-tag { font-size: 12px; padding: 2px 7px; }
+      .dwo-tip { font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -3641,11 +3766,130 @@
     }
 
     // =========================================================================
-    // 9. Schedule & Checklist View Renderer
+    // 9. Schedule & Checklist View Renderer (+ Weather & Outfit Advisor)
     // =========================================================================
+    const DAY_WEATHER_META = {
+      1: { date: "2026-12-23", city: "seogwipo", cityLabel: "서귀포 기준", routeTip: "동쪽 해안도로·섭지코지·폭포 코스라 해안 바람 대비 방풍 겉옷 필수!" },
+      2: { date: "2026-12-24", city: "seogwipo", cityLabel: "서귀포 기준", routeTip: "사려니숲길·수목원은 그늘이 쌀쌀해요. 얇게 겹쳐 입고 편한 운동화 추천!" },
+      3: { date: "2026-12-25", city: "jeju",     cityLabel: "제주시 기준", routeTip: "송악산·협재·애월 서쪽 해안은 바람이 가장 강한 편! 목도리·모자 챙기세요." },
+      4: { date: "2026-12-26", city: "jeju",     cityLabel: "제주시 기준", routeTip: "예식장·차량 실내는 따뜻해요. 벗기 편한 단정한 코트나 패딩에 가벼운 이너 추천!" }
+    };
+
+    function getOutfitAdvice(dayNum, minT, maxT, maxPop, totalRain, maxWind, hasSnow) {
+      const tags = [];
+      let summary = "";
+
+      if (minT <= 2 || maxT <= 6) {
+        tags.push({ text: "🔥 발열 내복", cls: "" });
+        tags.push({ text: "🧥 두꺼운 패딩", cls: "" });
+        tags.push({ text: "🧶 니트·플리스", cls: "" });
+        summary = "제주 겨울 치고 꽤 추운 날이에요. 내복 위에 도톰한 니트를 겹쳐 입고 따뜻한 패딩을 챙기세요.";
+      } else if (minT <= 6 || maxT <= 11) {
+        tags.push({ text: "👕 얇은 내복/긴팔", cls: "" });
+        tags.push({ text: "🧥 경량·숏패딩", cls: "" });
+        summary = "전형적인 제주 겨울 날씨입니다. 긴팔·니트 위에 벗기 편한 패딩이 잘 맞아요.";
+      } else {
+        tags.push({ text: "👕 반팔·얇은 긴팔 이너", cls: "" });
+        tags.push({ text: "🧥 바람막이·경량패딩", cls: "" });
+        summary = "낮에는 비교적 포근해 차 안이나 실내에서 더울 수 있어요. 얇은 이너(반팔/긴팔) 위에 바람막이나 경량패딩을 겹쳐 입는 걸 추천해요.";
+      }
+
+      if (maxWind >= 7.5) {
+        tags.push({ text: "🌬 방풍 바람막이(필수)", cls: "windy" });
+        tags.push({ text: "🧣 목도리·장갑", cls: "windy" });
+      } else if (maxWind >= 5 && !(minT > 6 && maxT > 11)) {
+        tags.push({ text: "🌬 얇은 바람막이", cls: "windy" });
+      }
+
+      if (hasSnow) {
+        tags.push({ text: "❄️ 방한/미끄럼방지 신발", cls: "rainy" });
+        tags.push({ text: "🌂 우산·우비", cls: "rainy" });
+      } else if (maxPop >= 40 || totalRain >= 1.0) {
+        tags.push({ text: "☔ 우산/방수바람막이", cls: "rainy" });
+        tags.push({ text: "👟 방수 운동화", cls: "rainy" });
+      }
+
+      const routeNote = (DAY_WEATHER_META[dayNum] && DAY_WEATHER_META[dayNum].routeTip) || "";
+      return { tags, summary, routeNote };
+    }
+
+    function buildDayWeatherHtml(dayNum) {
+      const meta = DAY_WEATHER_META[dayNum];
+      if (!meta) return "";
+      const cityData = (typeof weatherState !== "undefined" && weatherState.cache) ? weatherState.cache[meta.city] : null;
+      const list = cityData && cityData[meta.date];
+
+      if (!list || !list.length) {
+        return `
+          <div class="day-weather-outfit">
+            <div class="dwo-top">
+              <span class="dwo-region">${meta.cityLabel}</span>
+              <span style="font-size:13px;color:#475569;font-weight:700;">실시간 날씨 대기 (배포 페이지에서 기온·눈/비·바람 자동 표시)</span>
+            </div>
+            <div class="dwo-outfit">
+              <span class="dwo-tag">👕 긴팔·내복(선택)</span>
+              <span class="dwo-tag">🧥 패딩/경량패딩</span>
+              <span class="dwo-tag windy">🌬 방풍 바람막이</span>
+            </div>
+            <div class="dwo-tip">💡 ${meta.routeTip}</div>
+          </div>
+        `;
+      }
+
+      const temps = list.map(h => h.temp);
+      const minT = Math.round(Math.min(...temps));
+      const maxT = Math.round(Math.max(...temps));
+      const maxPop = Math.max(...list.map(h => h.pop));
+      const totalRain = +list.reduce((s, h) => s + (h.rain || 0), 0).toFixed(1);
+      const avgWind = +(list.reduce((s, h) => s + (h.wind || 0), 0) / list.length).toFixed(1);
+      const maxWind = +Math.max(...list.map(h => h.wind || 0)).toFixed(1);
+      const hasSnow = list.some(h => (h.code >= 71 && h.code <= 77) || h.code === 85 || h.code === 86);
+      const mid = list[Math.floor(list.length / 2)] || list[0];
+      const icon = typeof wmoIcon === "function" ? wmoIcon(mid.code) : "🌤";
+      const precipLabel = hasSnow ? "눈/비" : "비";
+      const advice = getOutfitAdvice(dayNum, minT, maxT, maxPop, totalRain, maxWind, hasSnow);
+
+      return `
+        <div class="day-weather-outfit">
+          <div class="dwo-top">
+            <span class="dwo-region">${meta.cityLabel}</span>
+            <span class="dwo-metric temp">${icon} ${minT}° ~ ${maxT}°</span>
+            <span class="dwo-metric rain">💧 ${precipLabel} ${maxPop}% (${totalRain}mm)</span>
+            <span class="dwo-metric wind">💨 바람 ${avgWind}~${maxWind}m/s</span>
+          </div>
+          <div class="dwo-outfit">
+            ${advice.tags.map(t => `<span class="dwo-tag ${t.cls}">${t.text}</span>`).join("")}
+          </div>
+          <div class="dwo-tip">${advice.summary} ${advice.routeNote}</div>
+        </div>
+      `;
+    }
+    function getTodayKstDateStr() {
+      try {
+        return new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Asia/Seoul",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+      } catch (e) {
+        const kst = new Date(Date.now() + 9 * 3600000);
+        return kst.toISOString().slice(0, 10);
+      }
+    }
+    function isDayPast(dayNum) {
+      const meta = DAY_WEATHER_META[dayNum];
+      return !!(meta && meta.date && meta.date < getTodayKstDateStr());
+    }
     function renderScheduleView() {
       const daysContainer = document.getElementById("schedule-days");
-      daysContainer.innerHTML = DAYS.map(d => {
+      const sortedDays = [...DAYS].sort((a, b) => {
+        const pa = isDayPast(a.day) ? 1 : 0;
+        const pb = isDayPast(b.day) ? 1 : 0;
+        return (pa - pb) || (a.day - b.day);
+      });
+      daysContainer.innerHTML = sortedDays.map(d => {
+        const past = isDayPast(d.day);
         const rowsHtml = d.stops.map((s, idx) => {
           const p = placeById[s.id];
           return `
@@ -3673,16 +3917,18 @@
         }
 
         return `
-          <div class="day-card">
+          <div class="day-card${past ? " is-past" : ""}">
             <div class="day-card-header">
               <div class="day-heading">
                 <span class="day-pill" style="background:${d.color}">${d.dateLabel}</span>
+                ${past ? `<span class="day-past-badge">지남</span>` : ""}
                 <span class="day-theme">${d.theme}</span>
               </div>
               <button class="view-route-btn" style="background:${d.color}" data-route-day="${d.day}">
                 <i data-lucide="map-pin" style="width:12px;height:12px;"></i>지도에서 경로 보기
               </button>
             </div>
+            ${buildDayWeatherHtml(d.day)}
             <div class="timeline">
               ${rowsHtml}
               ${optHtml}
@@ -4502,6 +4748,7 @@
       } finally {
         weatherState.loading[cityKey] = false;
         renderWeatherCard();
+        renderScheduleView();
       }
     }
 
