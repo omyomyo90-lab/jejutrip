@@ -630,6 +630,7 @@
     .badge-source-mart { background: #E0F2FE; color: #0E7490; border: 1px solid #7DD3FC; }
     .badge-source-conv { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
     .map-fit-btn.conv-active { background: #4F46E5; color: #FFFFFF; border-color: #4338CA; }
+    .map-fit-btn.pharm-active { background: #059669; color: #FFFFFF; border-color: #047857; }
     .conv-popup-link { display: inline-block; margin-top: 6px; padding: 4px 8px; border-radius: 7px; background: #03C75A; color: #fff !important; font-size: 11px; font-weight: 700; text-decoration: none; }
     .conv-brand-bar {
       display: none;
@@ -737,13 +738,27 @@
     }
 
     .sheet-actions {
-      padding: 8px 14px 11px 14px;
+      padding: 8px 12px 11px 12px;
       border-top: 1px solid var(--border);
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
       background: #FFFCF8;
+    }
+    .sheet-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .sheet-actions-row > a,
+    .sheet-actions-row > button {
+      justify-content: center;
+      padding: 9px 6px !important;
+      font-size: 13.5px !important;
+      white-space: nowrap !important;
+      min-width: 0;
     }
 
     .btn-primary, .btn-secondary, .btn-blog {
@@ -2456,6 +2471,164 @@
       .dwo-tag { font-size: 13.5px; padding: 3px 8px; }
       .dwo-tip { font-size: 15px; line-height: 1.5; }
     }
+
+    /* Reservation & Emergency Contacts Card (top of Schedule tab) */
+    .res-card {
+      background: #FFFFFF;
+      border: 1.5px solid #FDBA74;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin: 0 0 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .res-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #7C2D12;
+    }
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .res-flight {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .res-flight-route {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #9A3412;
+    }
+    .res-flight-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1A1614;
+    }
+    .res-code-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      border: 1px solid #FDBA74;
+      color: #C2410C;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .res-code-btn:active { background: #FFEDD5; }
+    .res-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .res-tel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .res-tel-btn strong { color: #C2410C; font-weight: 800; }
+    .res-tel-btn:active { background: #E2E8F0; }
+
+    /* One-tap Next Stop Nav Buttons inside Schedule Timeline */
+    .tl-next-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .tl-next-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6B7280;
+    }
+    .tl-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tl-nav-btn.naver {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: #6EE7B7;
+    }
+    .tl-nav-btn.tmap {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #93C5FD;
+    }
+    .dwo-sun {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #9A3412;
+      background: #FFEDD5;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .day-planb {
+      margin: 0 12px 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350F;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .day-planb strong { color: #92400E; font-weight: 800; }
+    .day-card.is-past .day-planb {
+      background: #E5E7EB;
+      border-color: #9CA3AF;
+      color: #4B5563;
+    }
+    @media (max-width: 640px) {
+      .res-grid { grid-template-columns: 1fr; }
+      .res-tel-btn { font-size: 13px; padding: 6px 9px; white-space: normal; }
+      .tl-nav-btn { font-size: 12.5px; padding: 4px 9px; }
+      .dwo-sun { font-size: 12.5px; }
+      .day-planb { margin: 0 10px 10px; font-size: 13.5px; }
+    }
   </style>
 </head>
 <body>
@@ -2492,7 +2665,7 @@
           <!-- Slim Route Day Bar -->
           <div class="strip-scroll" id="route-bar">
             <span class="strip-label">동선</span>
-            <button class="pill-chip route-day active" data-day="all">전체 111</button>
+            <button class="pill-chip route-day active" data-day="all">전체 112</button>
             <button class="pill-chip route-day" data-day="1"><span class="dot" style="background:var(--day1)"></span>12/23 수</button>
             <button class="pill-chip route-day" data-day="2"><span class="dot" style="background:var(--day2)"></span>12/24 목</button>
             <button class="pill-chip route-day" data-day="3"><span class="dot" style="background:var(--day3)"></span>12/25 금</button>
@@ -2542,6 +2715,9 @@
             </button>
             <button class="map-fit-btn" id="btn-toggle-conv" aria-pressed="false" title="제주 전역 편의점 표시 켜기/끄기">
               <i data-lucide="store" style="width:12px;height:12px;"></i><span id="conv-toggle-label">편의점</span>
+            </button>
+            <button class="map-fit-btn" id="btn-toggle-pharm" aria-pressed="false" title="제주 전역 약국 표시 켜기/끄기">
+              <i data-lucide="plus-square" style="width:12px;height:12px;"></i><span id="pharm-toggle-label">약국</span>
             </button>
             <div class="legend-card collapsed" id="legend-card">
               <button class="legend-toggle" id="legend-toggle">
@@ -2593,7 +2769,7 @@
           <div class="filter-panel">
             <div class="strip-scroll" id="list-source-bar">
               <span class="strip-label">구분</span>
-              <button class="pill-chip active" data-source="all">전체 111</button>
+              <button class="pill-chip active" data-source="all">전체 112</button>
               <button class="pill-chip" data-source="sbux"><span class="dot" style="background:var(--sbux)"></span>스타벅스 36</button>
               <button class="pill-chip" data-source="mart"><span class="dot" style="background:var(--mart)"></span>마트 9</button>
               <button class="pill-chip" data-source="conv"><span class="dot" style="background:var(--conv)"></span>편의점 1</button>
@@ -2623,11 +2799,40 @@
             <div>
               <div class="trip-hero-title">🍊 12/23(수) – 12/26(토) 제주 겨울 여행 일정</div>
               <div class="trip-hero-tags">
-                <span class="trip-tag">3박 4일</span>
+                <span class="trip-tag" style="background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;">🪪 운전면허증 필수</span>
                 <span class="trip-tag">2인</span>
                 <span class="trip-tag">렌터카</span>
                 <span class="trip-tag">서귀포 2박 + 제주시 1박</span>
               </div>
+            </div>
+          </div>
+
+          <div class="res-card" id="res-emergency-card">
+            <div class="res-card-head">
+              <span>📋 예약 요약 &amp; 비상연락처</span>
+              <span style="font-size:12px;font-weight:700;color:#9A3412;">오프라인에서도 확인</span>
+            </div>
+            <div class="res-grid">
+              <div class="res-flight">
+                <div class="res-flight-route">✈️ 12/23(수) 청주 → 제주</div>
+                <div class="res-flight-info">
+                  <span>TW831</span>
+                  <button type="button" class="res-code-btn" data-copy="S423AQ" title="예약번호 복사">예약 S423AQ</button>
+                </div>
+              </div>
+              <div class="res-flight">
+                <div class="res-flight-route">✈️ 12/26(토) 제주 → 청주</div>
+                <div class="res-flight-info">
+                  <span>LJ7490</span>
+                  <button type="button" class="res-code-btn" data-copy="R62E78" title="예약번호 복사">예약 R62E78</button>
+                </div>
+              </div>
+            </div>
+            <div class="res-contacts">
+              <a class="res-tel-btn" href="tel:1599-9111">🚗 SK렌터카 <strong>1599-9111</strong></a>
+              <a class="res-tel-btn" href="tel:064-801-5000">🏨 골드원호텔(24시) <strong>064-801-5000</strong></a>
+              <a class="res-tel-btn" href="tel:064-717-9000">🏨 신라스테이(15:00/12:00) <strong>064-717-9000</strong></a>
+              <a class="res-tel-btn" href="tel:064-900-1716">💒 헤리티크제주 <strong>064-900-1716</strong></a>
             </div>
           </div>
 
@@ -2698,27 +2903,27 @@
       { id: 1, name: "헤리티크제주(결혼식장)", short: "헤리티크제주", source: "dd", cat: "이동·예식", special: "wedding", addr: "제주 제주시 한북로 154", lat: 33.4898, lng: 126.4733, url: "https://naver.me/x2YrstXS", inviteUrl: "https://salondeletter.com/w/gazjtqo9lo", hours: "수~일 10:00~19:00 (월·화 휴무)", menu: "결혼식장 / 웨딩홀", memo: "소중한 예식 장소 · 주차 여유 확인", phone: "064-900-1716" },
       { id: 2, name: "제주공항", short: "제주공항", source: "dd", cat: "이동·예식", special: "airport", addr: "제주 제주시 공항로 2", lat: 33.5104, lng: 126.4914, url: "https://naver.me/FWTgwRUK", hours: "상시 운영 (항공편 시간 확인)", menu: "출발·도착 거점", memo: "1층 렌터카하우스 1구역 2승차장에서 SK렌터카 셔틀 탑승", phone: "방문 전 네이버 지도 확인" },
       { id: 3, name: "렌터카(SK렌터카 제주지점)", short: "SK렌터카 제주지점", source: "dd", cat: "이동·예식", special: "car", addr: "제주 제주시 공항로1길 44", lat: 33.5042, lng: 126.4789, url: "https://naver.me/GDQhjKGd", hours: "대여 06:30~22:00 / 반납 06:00~21:00", menu: "차량 인수·반납 (셔틀 운행)", memo: "공항 셔틀 6~16분 간격 운행 · 운전면허증 필수 지참", phone: "064-726-6460" },
-      { id: 4, name: "맛나식당", source: "dd", cat: "식당", addr: "제주 서귀포시 동류암로 41", lat: 33.4494, lng: 126.9154, url: "https://naver.me/xEX4vakz", hours: "14:30 종료 (방문 전 네이버 지도 확인)", menu: "갈치조림, 고등어조림", memo: "성산 갈치조림 맛집 (14:30 종료 · 올래국수와 선택 방문 추천)", phone: "네이버 지도 확인" },
-      { id: 5, name: "한라산아래첫마을 영농조합법인", source: "dd", cat: "식당", addr: "제주 서귀포시 산록남로 675", lat: 33.3079, lng: 126.3568, url: "https://naver.me/FVFIariW", hours: "방문 전 네이버 지도 확인", menu: "제주 메밀 비비작작면, 들기름메밀면", memo: "메밀국수 맛집 · 산록남로 드라이브 코스", phone: "네이버 지도 확인" },
+      { id: 4, name: "맛나식당", source: "dd", cat: "식당", addr: "제주 서귀포시 동류암로 41", lat: 33.4494, lng: 126.9154, url: "https://naver.me/xEX4vakz", hours: "08:30~14:30 (매주 수요일 정기휴무 · 12/23 휴무 주의!)", menu: "갈치조림, 고등어조림", memo: "성산 갈치조림 맛집 (14:30 종료 · 매주 수요일 정기휴무 주의!) · 플랜 B: 12/23 휴무·마감 시 올래국수 또는 프릳츠 베이커리·올레시장 저녁", phone: "064-782-4771" },
+      { id: 5, name: "한라산아래첫마을 영농조합법인", source: "dd", cat: "식당", addr: "제주 서귀포시 산록남로 675", lat: 33.3079, lng: 126.3568, url: "https://naver.me/FVFIariW", hours: "방문 전 네이버 지도 확인", menu: "제주 메밀 비비작작면, 들기름메밀면", memo: "메밀국수 맛집 · 산록남로 드라이브 코스", phone: "064-792-8245" },
       { id: 6, name: "커피템플", source: "dd", cat: "카페", addr: "제주 제주시 영평길 269 중선농원 커피템플", lat: 33.4781, lng: 126.5700, url: "https://naver.me/GXF92zsn", hours: "매일 09:00~18:00 (라스트오더 17:30)", menu: "텐저린 카푸치노, 드립 커피", memo: "스페셜티 카페 · 감귤밭 뷰 인기 (12/25 일정 방문)", phone: "070-8806-8051" },
-      { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "15:00 종료 (방문 전 네이버 지도 확인)", menu: "고기국수", memo: "제주시 대표 고기국수 · 15:00 종료 (맛나식당과 선택 방문 추천)", phone: "네이버 지도 확인" },
-      { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 표선면 가시리 (산158-4, 붉은오름 출입구)", lat: 33.4079, lng: 126.6433, url: "https://naver.me/G8fAS9oE", hours: "09:00~17:00 (17:00까지 퇴장 완료 · 연중무휴)", menu: "무료 입장 (예약 불필요)", memo: "붉은오름 입구 주차장 이용 추천 · 우천·폭설 시 통제 가능 · 왕복 2~2.5시간", phone: "064-784-4280" },
+      { id: 7, name: "올래국수 본점", source: "dd", cat: "식당", addr: "제주 제주시 귀아랑길 24", lat: 33.4912, lng: 126.4947, url: "https://naver.me/5fdBNXLx", hours: "08:00~15:00 (LO 14:55 · 매주 일요일 휴무)", menu: "고기국수", memo: "제주시 대표 고기국수 · 15:00 종료 (맛나식당 수요일 휴무 대비 추천!) · 플랜 B: 대기 길면 동선 앞당겨 성산 프릳츠", phone: "064-742-7355" },
+      { id: 8, name: "한라산둘레길(사려니숲길)입구", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 표선면 가시리 (산158-4, 붉은오름 출입구)", lat: 33.4079, lng: 126.6433, url: "https://naver.me/G8fAS9oE", hours: "09:00~17:00 (17:00까지 퇴장 완료 · 연중무휴)", menu: "무료 입장 (예약 불필요)", memo: "붉은오름 입구 주차장 이용 추천 · 우천·폭설 시 통제 가능 · 왕복 2~2.5시간 · 플랜 B: 통제·강풍 시 제주동백수목원·휴애리 실내 위주", phone: "064-784-4280" },
       { id: 9, name: "백한철꽈배기&식빵", source: "dd", cat: "카페", addr: "제주 서귀포시 남원읍 남한로21번길 56", lat: 33.2842, lng: 126.7165, url: "https://naver.me/5g4jNjce", hours: "07:30~15:00 (화요일 휴무 · 재료 소진 시 마감)", menu: "찹쌀꽈배기, 대파꽈배기, 팥도넛, 식빵", memo: "빵지순례 명소 · 오전 일찍 방문 권장", phone: "064-764-5006" },
-      { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "방문 전 네이버 지도 확인", menu: "치즈크러스트 피자, 김치볶음밥", memo: "인기 피자 맛집 (대기 확인 권장)", phone: "네이버 지도 확인" },
+      { id: 10, name: "이재모피자 제주점", source: "dd", cat: "식당", addr: "제주 제주시 간월동로 6", lat: 33.5059, lng: 126.5567, url: "https://naver.me/FriwZmdk", hours: "10:00~21:00 (LO 20:30 · 매주 일요일 휴무)", menu: "치즈크러스트 피자, 김치볶음밥", memo: "인기 피자 맛집 (대기 확인 권장)", phone: "064-755-1478" },
       { id: 11, name: "송악산둘레길", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 대정읍 상모리 245", lat: 33.1995, lng: 126.2899, url: "https://naver.me/FEgEmkuW", hours: "상시 개방 (강풍 시 주의)", menu: "무료 입장", memo: "마라도·형제섬 전망이 펼쳐지는 해안 둘레길", phone: "네이버 지도 확인" },
       { id: 12, name: "한라생태숲", source: "dd", cat: "관광지", addr: "제주 제주시 516로 2596", lat: 33.4316, lng: 126.5964, url: "https://naver.me/58qoT1sQ", hours: "동절기 운영시간 확인", menu: "무료 입장", memo: "516도로 드라이브와 함께 즐기기 좋은 겨울 숲", phone: "네이버 지도 확인" },
-      { id: 13, name: "광어다 표선 본점", source: "dd", cat: "식당", addr: "제주 서귀포시 민속해안로 73", lat: 33.3248, lng: 126.8428, url: "https://naver.me/52afyPqT", hours: "방문 전 네이버 지도 확인", menu: "숙성 광어회, 회덮밥, 초밥", memo: "표선 횟집", phone: "네이버 지도 확인" },
+      { id: 13, name: "광어다 표선 본점", source: "dd", cat: "식당", addr: "제주 서귀포시 민속해안로 73", lat: 33.3248, lng: 126.8428, url: "https://naver.me/52afyPqT", hours: "10:30~20:00 (LO 19:00 · 매주 목요일 정기휴무 · 12/24 휴무 주의!)", menu: "숙성 광어회, 회덮밥, 초밥", memo: "표선 횟집", phone: "064-787-8838" },
       { id: 14, name: "담소요 편집샵", source: "dd", cat: "카페", addr: "제주 서귀포시 신례천로 195", lat: 33.2856, lng: 126.6251, url: "https://naver.me/I5wpfSYz", hours: "방문 전 네이버 지도 확인", menu: "제주 소품·편집샵", memo: "감성 소품샵 · 남원·신례 인근", phone: "네이버 지도 확인" },
       { id: 15, name: "마노커피하우스", source: "dd", cat: "카페", addr: "제주 서귀포시 천제연로188번길 6-6", lat: 33.2519, lng: 126.4258, url: "https://naver.me/FAAKTrkJ", hours: "방문 전 네이버 지도 확인", menu: "핸드드립, 스페셜티 커피", memo: "중문 인근 조용한 카페", phone: "네이버 지도 확인" },
       { id: 16, name: "홉히", source: "dd", cat: "카페", addr: "제주 제주시 서해안로 468-2", lat: 33.5169, lng: 126.4946, url: "https://naver.me/5kPltq5K", hours: "방문 전 네이버 지도 확인", menu: "수제 디저트, 커피", memo: "제주시 서해안로 바다 앞 카페", phone: "네이버 지도 확인" },
-      { id: 17, name: "카멜커피 제주점", source: "dd", cat: "카페", addr: "제주 제주시 해맞이해안로 617-3", lat: 33.5536, lng: 126.8271, url: "https://naver.me/FVFIkbTd", hours: "방문 전 네이버 지도 확인", menu: "카멜커피, 아인슈페너", memo: "구좌 해안도로 카페", phone: "네이버 지도 확인" },
-      { id: 18, name: "명진전복", source: "dd", cat: "식당", addr: "제주 제주시 해맞이해안로 1282", lat: 33.5327, lng: 126.8891, url: "https://naver.me/5SKmCaYy", hours: "방문 전 네이버 지도 확인", menu: "전복돌솥밥, 전복구이, 전복죽", memo: "구좌·평대 바다 앞 전복 맛집", phone: "네이버 지도 확인" },
+      { id: 17, name: "카멜커피 제주점", source: "dd", cat: "카페", addr: "제주 제주시 해맞이해안로 617-3", lat: 33.5536, lng: 126.8271, url: "https://naver.me/FVFIkbTd", hours: "평일 10:00~18:00 (LO 17:30) / 주말 10:00~20:00", menu: "카멜커피, 아인슈페너", memo: "구좌 해안도로 카페", phone: "0507-1315-4302" },
+      { id: 18, name: "명진전복", source: "dd", cat: "식당", addr: "제주 제주시 해맞이해안로 1282", lat: 33.5327, lng: 126.8891, url: "https://naver.me/5SKmCaYy", hours: "09:30~20:30 (LO 20:00 · 매주 화요일 휴무)", menu: "전복돌솥밥, 전복구이, 전복죽", memo: "구좌·평대 바다 앞 전복 맛집", phone: "064-782-9944" },
       { id: 19, name: "구씨커피로스터스", source: "dd", cat: "카페", addr: "제주 제주시 구좌로 21", lat: 33.5249, lng: 126.8548, url: "https://naver.me/Fae7cSKq", hours: "방문 전 네이버 지도 확인", menu: "로스팅 원두, 필터 커피", memo: "구좌읍 로스터리 카페", phone: "네이버 지도 확인" },
       { id: 20, name: "위미동백나무군락", source: "dd", cat: "관광지", addr: "제주 서귀포시 남원읍 위미중앙로300번길 15", lat: 33.2747, lng: 126.6634, url: "https://naver.me/5p0puwja", blog: "https://m.blog.naver.com/lifeliking/224504243730", hours: "동절기 일몰 전 방문 권장", menu: "현장 확인 (사유지 참고: 기존 3,000원 안내)", memo: "제주도 기념물 제39호 · 제주동백수목원과 별개 입구 (참고 블로그 링크 있음)", phone: "네이버 지도 확인" },
       { id: 21, name: "유동커피", source: "dd", cat: "카페", addr: "제주 서귀포시 태평로 406-1", lat: 33.2471, lng: 126.5648, hours: "방문 전 네이버 지도 확인", menu: "송산동커피, 아메리카노", memo: "서귀포 대표 로스터리 카페", phone: "네이버 지도 확인" },
       { id: 22, name: "큰엉해안경승지", source: "dd", cat: "관광지", special: "walk", addr: "제주 서귀포시 남원읍 태위로 522-17", lat: 33.2762, lng: 126.7052, hours: "상시 개방", menu: "무료 입장", memo: "한반도 모양 숲길 포토존으로 유명한 해안 산책로", phone: "네이버 지도 확인" },
-      { id: 23, name: "봄날", source: "dd", cat: "카페", addr: "제주 제주시 애월읍 애월로1길 25", lat: 33.4628, lng: 126.3095, hours: "방문 전 네이버 지도 확인", menu: "한라봉차, 아메리카노, 디저트", memo: "애월 한담해안산책로 바로 앞 오션뷰 카페 (12/25 동선)", phone: "네이버 지도 확인" },
-      { id: 24, name: "우진해장국", source: "dd", cat: "식당", addr: "제주 제주시 서사로 11", lat: 33.5117, lng: 126.5200, hours: "방문 전 네이버 지도 확인", menu: "고사리육개장, 몸국", memo: "제주시 대표 해장국 맛집 (웨이팅 확인)", phone: "네이버 지도 확인" },
+      { id: 23, name: "봄날", source: "dd", cat: "카페", addr: "제주 제주시 애월읍 애월로1길 25", lat: 33.4628, lng: 126.3095, hours: "매일 09:00~21:30 (LO 21:00)", menu: "한라봉차, 아메리카노, 디저트", memo: "애월 한담해안산책로 바로 앞 오션뷰 카페 (12/25 동선)", phone: "0507-1494-4999" },
+      { id: 24, name: "우진해장국", source: "dd", cat: "식당", addr: "제주 제주시 서사로 11", lat: 33.5117, lng: 126.5200, hours: "매일 06:00~22:00", menu: "고사리육개장, 몸국", memo: "제주시 대표 해장국 맛집 (웨이팅 확인)", phone: "064-757-3393" },
       { id: 25, name: "협재해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 한림읍 한림로 329-10", lat: 33.3940, lng: 126.2397, hours: "상시 개방", menu: "무료 입장", memo: "에메랄드빛 바다와 비양도 전망", phone: "네이버 지도 확인" },
       { id: 26, name: "함덕해수욕장", source: "dd", cat: "관광지", addr: "제주 제주시 조천읍 조함해안로 525", lat: 33.5432, lng: 126.6695, hours: "상시 개방", menu: "무료 입장", memo: "서우봉과 어우러진 맑은 해변 산책", phone: "네이버 지도 확인" },
       { id: 27, name: "월정리해변", source: "dd", cat: "관광지", addr: "제주 제주시 구좌읍 해맞이해안로 485", lat: 33.5562, lng: 126.7960, hours: "상시 개방", menu: "무료 입장", memo: "카페거리와 투명한 바다가 예쁜 동쪽 해변", phone: "네이버 지도 확인" },
@@ -2736,7 +2941,7 @@
       { id: 37, name: "탐라한상", source: "gpt", cat: "식당", addr: "제주 서귀포시 태평로353번길 22-5", lat: 33.2449, lng: 126.5608, hours: "~22:00 영업 종료 (네이버 지도 확인)", menu: "제주 향토 한상 차림", memo: "추천 맛집 5선 선정 · 서귀포 정식 맛집", phone: "0507-1484-4945" },
       { id: 38, name: "남매네흑돼지 서귀포점", source: "gpt", cat: "식당", addr: "제주 서귀포시 중정로61번길 24-1", lat: 33.2482, lng: 126.5633, hours: "매일 11:00~22:00 (라스트오더 21:30)", menu: "제주 흑돼지 구이", memo: "추천 맛집 5선 선정 · 예약/주차 가능, 올레시장 인근", phone: "0507-1478-7602" },
       { id: 39, name: "휴애리자연생활공원", source: "gpt", cat: "관광지", addr: "제주 서귀포시 남원읍 신례동로 256", lat: 33.3091, lng: 126.6345, hours: "동절기 09:00~18:00 (입장마감 16:30)", menu: "성인 13,000원 / 청소년 11,000원 / 어린이 10,000원", memo: "겨울 동백 포토존과 감귤 따기 체험 · 전용 주차장 있음 (12/24 동선)", phone: "064-732-2114" },
-      { id: 40, name: "춘심이네 본점 (CHUNSHIM)", source: "gpt", cat: "식당", addr: "제주 서귀포시 안덕면 창천중앙로24번길 16", lat: 33.2557, lng: 126.3709, hours: "방문 전 네이버 지도 확인", menu: "통갈치구이, 갈치조림", memo: "안덕면 유명 통갈치 전문점", phone: "네이버 지도 확인" },
+      { id: 40, name: "춘심이네 본점 (CHUNSHIM)", source: "gpt", cat: "식당", addr: "제주 서귀포시 안덕면 창천중앙로24번길 16", lat: 33.2557, lng: 126.3709, hours: "매일 10:30~21:00 (LO 20:20)", menu: "통갈치구이, 갈치조림", memo: "안덕면 유명 통갈치 전문점", phone: "0507-1420-4018" },
       { id: 41, name: "자연수산 본점", source: "gpt", cat: "식당", addr: "제주 서귀포시 서호남로32번길 44", lat: 33.2512, lng: 126.5162, hours: "방문 전 네이버 지도 확인", menu: "고등어회·모둠회 (55,000~90,000원대)", memo: "추천 맛집 5선 선정 · 서호동 고등어회 맛집", phone: "064-739-8588" },
       { id: 42, name: "카멜리아힐", source: "gpt", cat: "관광지", addr: "제주 서귀포시 안덕면 병악로 166", lat: 33.2896, lng: 126.3693, hours: "동절기 08:30~18:00 (입장마감 17:00)", menu: "성인 12,000원 / 청소년·경로·군인 10,000원 / 어린이 9,000원 (네이버예약 성인 10,000원)", memo: "동양 최대 규모 동백 수목원 · 무료 주차 (12/25 동선)", phone: "064-759-0088" },
       { id: 43, name: "오설록 티뮤지엄", source: "gpt", cat: "관광지", addr: "제주 서귀포시 안덕면 신화역사로 15", lat: 33.3059, lng: 126.2894, hours: "동절기 09:00~18:00 (연중무휴)", menu: "입장 무료 (녹차 디저트·체험 별도)", memo: "녹차밭 뷰와 따뜻한 실내 티타임 (12/25 동선)", phone: "0507-1418-5312" },
@@ -2747,7 +2952,7 @@
       { id: 48, name: "이호테우해변", source: "gpt", cat: "관광지", addr: "제주 제주시 도리로 (이호일동 1665-13)", lat: 33.4979, lng: 126.4530, hours: "상시 개방", menu: "무료 입장", memo: "빨간·하얀 목마등대 포토 명소 (12/26 동선)", phone: "네이버 지도 확인" },
       { id: 49, name: "용두암", source: "gpt", cat: "관광지", addr: "제주 제주시 용두암길 15", lat: 33.5162, lng: 126.5120, hours: "상시 개방", menu: "무료 입장", memo: "용 머리 모양 바위 · 공항 가기 전 마지막 코스 (12/26 동선)", phone: "네이버 지도 확인" },
       { id: 50, name: "자매국수", source: "gpt", cat: "식당", addr: "제주 제주시 항골남길 46", lat: 33.4945, lng: 126.4593, hours: "09:00~18:00 (수 휴무 / BT 14:30~16:00)", menu: "고기국수, 비빔국수, 돔베고기", memo: "추천 맛집 5선 선정 · 이호일동 공항 근처 맛집", phone: "064-746-2222" },
-      { id: 51, name: "도두해녀의집", source: "gpt", cat: "식당", addr: "제주 제주시 도두항길 16", lat: 33.5064, lng: 126.4666, hours: "10:00~20:00 (BT 15:30~17:00 / LO 19:30)", menu: "전복죽, 성게미역국, 물회", memo: "공항 10분 거리 도두항 해산물 식당 (연중무휴)", phone: "네이버 지도 확인" },
+      { id: 51, name: "도두해녀의집", source: "gpt", cat: "식당", addr: "제주 제주시 도두항길 16", lat: 33.5064, lng: 126.4666, hours: "10:00~20:00 (BT 15:30~17:00 / LO 19:30)", menu: "전복죽, 성게미역국, 물회", memo: "공항 10분 거리 도두항 해산물 식당 (연중무휴)", phone: "064-743-4989" },
 
       // [숙소 · 2곳]
       { id: 52, name: "골드원호텔앤스위트 (1·2일차)", short: "골드원호텔앤스위트", source: "stay", cat: "숙소", special: "stay", addr: "제주 서귀포시 이어도로 1032", lat: 33.2414, lng: 126.5117, url: "https://naver.me/5Gc2vXZU", hours: "프런트 24시간 운영", menu: "서귀포 2박 (12/23~12/25)", memo: "범섬·바다 전망 부티크 호텔 · 주차 가능", phone: "064-801-5000" },
@@ -2819,7 +3024,7 @@
       { id: 208, name: "제주남원농협 하나로마트", short: "하나로마트 남원", source: "mart", cat: "마트", addr: "제주 서귀포시 남원읍 남조로 52", lat: 33.2797, lng: 126.7186, hours: "방문 전 네이버 지도 확인", phone: "064-764-8400", menu: "하나로마트 · 지역 농산물/간식", memo: "24일(목) 백한철꽈배기&식빵 인근" },
       { id: 209, name: "표선농협 하나로마트", short: "하나로마트 표선", source: "mart", cat: "마트", addr: "제주 서귀포시 표선면 표선리 684", lat: 33.3257, lng: 126.8323, hours: "방문 전 네이버 지도 확인", phone: "064-787-2740", menu: "하나로마트 · 생수/간식/특산품", memo: "24일(목) 광어다 표선 본점 인근" },
       { id: 210, name: "골드원호텔 1층 편의점", short: "골드원 편의점", source: "conv", cat: "편의점", addr: "제주 서귀포시 이어도로 1032 (1층)", lat: 33.2412, lng: 126.5121, hours: "방문 전 현장 확인", phone: "방문 전 현장 확인", menu: "편의점 · 야간 간식/생수/생필품", memo: "1·2일차 숙소(골드원호텔앤스위트) 1층 편의점 · 도보 1분" },
-      { id: 211, name: "프릳츠 제주성산점", short: "카페프릳츠", source: "dd", cat: "카페", addr: "제주 서귀포시 성산읍 일출로 222", lat: 33.4595, lng: 126.9302, url: "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013080", hours: "매일 08:00~19:00", menu: "브루잉·스페셜티 커피, 베이커리", memo: "물개 로고 베이커리 카페 · 성산일출봉·바다 뷰 (12/23 맛나식당 다음 코스)", phone: "0507-1468-2045" }
+      { id: 211, name: "프릳츠 제주성산점", short: "카페프릳츠", source: "dd", cat: "카페", addr: "제주 서귀포시 성산읍 일출로 222", lat: 33.4595, lng: 126.9302, url: "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013080", hours: "매일 08:00~19:00", menu: "브루잉·스페셜티 커피, 베이커리", memo: "물개 로고 베이커리 카페 · 성산일출봉·바다 뷰 (12/23 성산 코스)", phone: "0507-1468-2045" }
     ];
 
     const placeById = Object.fromEntries(PLACES.map(p => [p.id, p]));
@@ -2838,10 +3043,9 @@
         stops: [
           { id: 2, time: "오전", note: "제주 도착 · 셔틀 탑승" },
           { id: 3, time: "오전", note: "차량 인수 및 안전 확인" },
-          { id: 7, time: "점심", note: "올래국수 본점 고기국수 · 15:00 종료 (맛나식당 중 선택)" },
+          { id: 7, time: "점심", note: "올래국수 본점 고기국수 (08:00~15:00)" },
           { id: 58, time: "오후", note: "동복~김녕 해안도로 → 해맞이해안로 드라이브" },
           { id: 17, time: "오후", note: "해맞이해안로 따라 카멜커피 → 세화·하도·종달" },
-          { id: 4, time: "오후", note: "맛나식당 갈치·고등어조림 · 14:30 종료 (올래국수 중 선택)" },
           { id: 211, time: "오후", note: "카페프릳츠 성산일출봉 뷰 · 커피 & 베이커리 (08:00~19:00)" },
           { id: 57, time: "오후", note: "섭지코지 해안 산책로" },
           { id: 31, time: "오후", note: "바다로 떨어지는 해안 폭포 관람" },
@@ -2855,7 +3059,7 @@
         day: 2,
         dateLabel: "12/24 (목)",
         shortLabel: "12/24 목",
-        theme: "백한철·사려니숲길·동백·큰엉·광어다 & 쇠소깍",
+        theme: "백한철·사려니숲길·동백·큰엉 & 쇠소깍",
         color: "#D9414E",
         stayNote: "숙박: 골드원호텔앤스위트 (2박차)",
         stops: [
@@ -2865,7 +3069,6 @@
           { id: 32, time: "오후", note: "붉은 아기동백 산책 · 포토타임" },
           { id: 39, time: "오후", note: "동백축제 & 겨울 공원 체험" },
           { id: 22, time: "오후", note: "큰엉해안경승지 한반도 숲길 산책" },
-          { id: 13, time: "저녁", note: "광어다 표선 본점 숙성 광어회·회덮밥" },
           { id: 33, time: "오후", note: "계곡 산책 / 테우·조각배 확인" },
           { id: 52, time: "밤", note: "숙소 복귀 · 서귀포 휴식" }
         ]
@@ -2947,6 +3150,7 @@
       listCat: "all",
       activeLayer: "street",
       showConv: false,
+      showPharm: false,
       convBrand: "all",
       userLoc: null,
       watchId: null,
@@ -3080,6 +3284,7 @@
     const routeLayer = L.layerGroup().addTo(map);
     const userLocLayer = L.layerGroup().addTo(map);
     const convLayer = L.layerGroup().addTo(map);
+    const pharmLayer = L.layerGroup().addTo(map);
     const markersById = {};
     const LABEL_ZOOM_THRESHOLD = 12;
 
@@ -3396,10 +3601,35 @@
       markerLayer.clearLayers();
       routeLayer.clearLayers();
       renderBaseLandmarks();
-      if (state.showConv) {
+      if (state.showConv || state.showPharm) {
         trailLayer.clearLayers();
         const rb = document.getElementById("route-banner");
-        if (rb) rb.classList.remove("show");
+        if (rb) rb.classList.remove("visible");
+        // 숙소는 어떤 토글에서도 항상 표시
+        PLACES.filter(p => p.cat === "숙소").forEach(p => {
+          const isSelected = state.selectedId === p.id;
+          const size = 30;
+          const bg = getPinColor(p);
+          const border = getPinBorder(p);
+          const iconHtml = `
+            <div class="pin-marker ${isSelected ? "selected" : ""}" style="width:${size}px;height:${size}px;">
+              <div class="pin-bubble" style="width:${size}px;height:${size}px;background:${bg};border-color:${border};">
+                ${getPinSvg(p)}
+              </div>
+              <div class="pin-label">${p.short || p.name}</div>
+            </div>
+          `;
+          const marker = L.marker([p.lat, p.lng], {
+            icon: L.divIcon({
+              className: "",
+              html: iconHtml,
+              iconSize: [size, size],
+              iconAnchor: [size / 2, size / 2]
+            }),
+            zIndexOffset: 600
+          }).addTo(markerLayer);
+          marker.on("click", () => selectPlace(p.id, true));
+        });
         return;
       }
       renderWalkTrails();
@@ -3658,13 +3888,19 @@
       `;
 
       const naverUrl = getNaverUrl(p);
+      const tmapSheetUrl = `tmap://route?goalname=${encodeURIComponent(p.short || p.name)}&goalx=${p.lng}&goaly=${p.lat}`;
       let actionsHtml = `
-        <a class="btn-primary" href="${naverUrl}" target="_blank" rel="noopener noreferrer">
-          <i data-lucide="external-link" style="width:14px;height:14px;"></i>네이버 지도 열기
-        </a>
-        <button class="btn-secondary" id="btn-zoom-pin">
-          <i data-lucide="zoom-in" style="width:14px;height:14px;"></i>지도에서 크게 보기
-        </button>
+        <div class="sheet-actions-row">
+          <a class="btn-primary" href="${naverUrl}" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="external-link" style="width:13px;height:13px;"></i>네이버지도
+          </a>
+          <a class="btn-navi" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD;" href="${tmapSheetUrl}">
+            <i data-lucide="navigation" style="width:13px;height:13px;"></i>티맵
+          </a>
+          <button class="btn-secondary" id="btn-zoom-pin">
+            <i data-lucide="zoom-in" style="width:13px;height:13px;"></i>지도 확대
+          </button>
+        </div>
       `;
       if (state.userLoc) {
         const navDirUrl = `https://map.naver.com/p/directions/${state.userLoc.lng},${state.userLoc.lat},내위치,,/${p.lng},${p.lat},${encodeURIComponent(p.short || p.name)},,/car`;
@@ -3768,6 +4004,12 @@
     // =========================================================================
     // 9. Schedule & Checklist View Renderer (+ Weather & Outfit Advisor)
     // =========================================================================
+    const DAY_PLAN_B = {
+      1: "올래국수(15:00 마감) 시간에 못 맞추거나 대기가 길면 프릳츠 베이커리로 가볍게 들른 뒤 서귀포매일올레시장에서 저녁 식사! 일몰(17:30 전후) 후에는 야간 조명이 있는 천지연폭포 위주로 보고 정방폭포·외돌개는 생략하거나 다음 날로 조정하세요.",
+      2: "비·폭설로 사려니숲길이 통제되면 실내·정원 동선인 제주동백수목원·휴애리로 바로 이동하고, 백한철꽈배기가 재료 소진이면 표선·남원 카페에서 간단히 휴식하세요.",
+      3: "서쪽 해안 강풍 시 송악산둘레길 대신 오설록 티뮤지엄·카멜리아힐 온실 위주로 돌고, 시내 정체를 피해 커피템플(18:00 마감, L.O 17:30) 도착 시간을 먼저 챙기세요.",
+      4: "이마트·롯데마트는 12/26(토) 의무휴업이라 장보기·선물은 25일(금)까지 완료하세요. 결혼식 후 주유·SK렌터카 반납·셔틀·공항 수속까지 최소 1시간 30분~2시간 여유를 두는 게 안전합니다."
+    };
     const DAY_WEATHER_META = {
       1: { date: "2026-12-23", city: "seogwipo", cityLabel: "서귀포 기준", routeTip: "동쪽 해안도로·섭지코지·폭포 코스라 해안 바람 대비 방풍 겉옷 필수!" },
       2: { date: "2026-12-24", city: "seogwipo", cityLabel: "서귀포 기준", routeTip: "사려니숲길·수목원은 그늘이 쌀쌀해요. 얇게 겹쳐 입고 편한 운동화 추천!" },
@@ -3780,37 +4022,24 @@
       let summary = "";
 
       if (minT <= 2 || maxT <= 6) {
-        tags.push({ text: "🔥 발열 내복", cls: "" });
         tags.push({ text: "🧥 두꺼운 패딩", cls: "" });
-        tags.push({ text: "🧶 니트·플리스", cls: "" });
-        summary = "제주 겨울 치고 꽤 추운 날이에요. 내복 위에 도톰한 니트를 겹쳐 입고 따뜻한 패딩을 챙기세요.";
+        tags.push({ text: "🔥 발열 내복", cls: "" });
+        summary = "추운 날 · 따뜻하게 겹쳐 입기";
       } else if (minT <= 6 || maxT <= 11) {
-        tags.push({ text: "👕 얇은 내복/긴팔", cls: "" });
-        tags.push({ text: "🧥 경량·숏패딩", cls: "" });
-        summary = "전형적인 제주 겨울 날씨입니다. 긴팔·니트 위에 벗기 편한 패딩이 잘 맞아요.";
+        tags.push({ text: "🧥 패딩/경량패딩", cls: "" });
+        tags.push({ text: maxWind >= 6 ? "🌬 바람막이" : "👕 긴팔/니트", cls: maxWind >= 6 ? "windy" : "" });
+        summary = maxWind >= 6 ? "쌀쌀·강풍 · 방풍 겉옷 필수" : "서늘한 겨울 · 벗기 편한 외투";
       } else {
-        tags.push({ text: "👕 반팔·얇은 긴팔 이너", cls: "" });
         tags.push({ text: "🧥 바람막이·경량패딩", cls: "" });
-        summary = "낮에는 비교적 포근해 차 안이나 실내에서 더울 수 있어요. 얇은 이너(반팔/긴팔) 위에 바람막이나 경량패딩을 겹쳐 입는 걸 추천해요.";
+        tags.push({ text: "👕 반팔·얇은 긴팔", cls: "" });
+        summary = "낮 포근 · 얇은 이너 + 겉옷";
       }
 
-      if (maxWind >= 7.5) {
-        tags.push({ text: "🌬 방풍 바람막이(필수)", cls: "windy" });
-        tags.push({ text: "🧣 목도리·장갑", cls: "windy" });
-      } else if (maxWind >= 5 && !(minT > 6 && maxT > 11)) {
-        tags.push({ text: "🌬 얇은 바람막이", cls: "windy" });
+      if (hasSnow || maxPop >= 40 || totalRain >= 1.0) {
+        tags[1] = { text: hasSnow ? "❄️ 우산·방한화" : "☔ 우산/방수외투", cls: "rainy" };
       }
 
-      if (hasSnow) {
-        tags.push({ text: "❄️ 방한/미끄럼방지 신발", cls: "rainy" });
-        tags.push({ text: "🌂 우산·우비", cls: "rainy" });
-      } else if (maxPop >= 40 || totalRain >= 1.0) {
-        tags.push({ text: "☔ 우산/방수바람막이", cls: "rainy" });
-        tags.push({ text: "👟 방수 운동화", cls: "rainy" });
-      }
-
-      const routeNote = (DAY_WEATHER_META[dayNum] && DAY_WEATHER_META[dayNum].routeTip) || "";
-      return { tags, summary, routeNote };
+      return { tags: tags.slice(0, 2), summary, routeNote: "" };
     }
 
     function buildDayWeatherHtml(dayNum) {
@@ -3827,9 +4056,8 @@
               <span style="font-size:15px;color:#475569;font-weight:700;">실시간 날씨 대기 (배포 페이지에서 기온·눈/비·바람 자동 표시)</span>
             </div>
             <div class="dwo-outfit">
-              <span class="dwo-tag">👕 긴팔·내복(선택)</span>
               <span class="dwo-tag">🧥 패딩/경량패딩</span>
-              <span class="dwo-tag windy">🌬 방풍 바람막이</span>
+              <span class="dwo-tag windy">🌬 바람막이</span>
             </div>
             <div class="dwo-tip">💡 ${meta.routeTip}</div>
           </div>
@@ -3848,6 +4076,8 @@
       const icon = typeof wmoIcon === "function" ? wmoIcon(mid.code) : "🌤";
       const precipLabel = hasSnow ? "눈/비" : "비";
       const advice = getOutfitAdvice(dayNum, minT, maxT, maxPop, totalRain, maxWind, hasSnow);
+      const sunObj = (typeof weatherState !== "undefined" && weatherState.sun && weatherState.sun[meta.city]) ? weatherState.sun[meta.city][meta.date] : null;
+      const sunHtml = (sunObj && sunObj.sunrise && sunObj.sunset) ? `<span class="dwo-sun">🌅 일출 ${sunObj.sunrise} · 🌇 일몰 ${sunObj.sunset}</span>` : "";
 
       return `
         <div class="day-weather-outfit">
@@ -3856,6 +4086,7 @@
             <span class="dwo-metric temp">${icon} ${minT}° ~ ${maxT}°</span>
             <span class="dwo-metric rain">💧 ${precipLabel} ${maxPop}% (${totalRain}mm)</span>
             <span class="dwo-metric wind">💨 바람 ${avgWind}~${maxWind}m/s</span>
+            ${sunHtml}
           </div>
           <div class="dwo-outfit">
             ${advice.tags.map(t => `<span class="dwo-tag ${t.cls}">${t.text}</span>`).join("")}
@@ -3892,6 +4123,21 @@
         const past = isDayPast(d.day);
         const rowsHtml = d.stops.map((s, idx) => {
           const p = placeById[s.id];
+          let nextNavHtml = "";
+          if (idx < d.stops.length - 1) {
+            const np = placeById[d.stops[idx + 1].id];
+            const sName = p.short || p.name;
+            const eName = np.short || np.name;
+            const naverUrl = `https://map.naver.com/p/directions/${p.lng},${p.lat},${encodeURIComponent(sName)},,/${np.lng},${np.lat},${encodeURIComponent(eName)},,/car`;
+            const tmapUrl = `tmap://route?goalname=${encodeURIComponent(eName)}&goalx=${np.lng}&goaly=${np.lat}`;
+            nextNavHtml = `
+              <div class="tl-next-nav">
+                <span class="tl-next-label">다음 → ${eName}</span>
+                <a class="tl-nav-btn naver" href="${naverUrl}" target="_blank" rel="noopener noreferrer">네이버 길찾기</a>
+                <a class="tl-nav-btn tmap" href="${tmapUrl}">티맵</a>
+              </div>
+            `;
+          }
           return `
             <div class="tl-row">
               <span class="tl-num" style="background:${d.color}">${idx + 1}</span>
@@ -3899,6 +4145,7 @@
               <div>
                 <button class="tl-place-link" data-jump-id="${p.id}" data-jump-day="${d.day}">${p.short || p.name}</button>
                 <div class="tl-note">${s.note}</div>
+                ${nextNavHtml}
               </div>
             </div>
           `;
@@ -3933,6 +4180,7 @@
               ${rowsHtml}
               ${optHtml}
             </div>
+            ${DAY_PLAN_B[d.day] ? `<div class="day-planb"><strong>플랜 B ·</strong> ${DAY_PLAN_B[d.day]}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -4018,6 +4266,7 @@
 
     function setActiveDay(dayVal, doFit = true) {
       if (state.showConv) setConvMode(false, false);
+      if (state.showPharm) setPharmMode(false, false);
       state.activeDay = dayVal;
       updateChipActive("#route-bar", `[data-day='${dayVal}']`);
       renderMapMarkers();
@@ -4043,6 +4292,7 @@
     document.querySelectorAll("#map-cat-bar .pill-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         if (state.showConv) setConvMode(false, false);
+        if (state.showPharm) setPharmMode(false, false);
         const key = btn.dataset.filter;
         if (key === "all") {
           state.activeMapCats = new Set(ALL_MAP_CATS);
@@ -4169,6 +4419,7 @@
     }
 
     function setConvMode(on, showMsg = true) {
+      if (on && state.showPharm) setPharmMode(false, false);
       state.showConv = on;
       const btn = document.getElementById("btn-toggle-conv");
       const label = document.getElementById("conv-toggle-label");
@@ -4280,7 +4531,162 @@
       setConvMode(!state.showConv, true);
     }
 
+    document.querySelectorAll(".res-code-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.copy;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => {
+            showToast(`예약번호 ${code} 복사 완료!`);
+          }).catch(() => {
+            showToast(`예약번호: ${code}`);
+          });
+        } else {
+          showToast(`예약번호: ${code}`);
+        }
+      });
+    });
+
     document.getElementById("btn-toggle-conv").addEventListener("click", toggleConvenienceLayer);
+
+    // =========================================================================
+    // 10b. Pharmacy Exclusive Toggle Layer (Overpass parallel race + fallback)
+    // =========================================================================
+    const FALLBACK_PHARM = [
+      { lat: 33.2485, lng: 126.5096, name: "월드컵약국", hours: "월~토 08:30~21:00 / 일 10:00~21:00", phone: "064-739-2112", addr: "서귀포시 일주동로 9213 (법환동)" },
+      { lat: 33.2512, lng: 126.4258, name: "중문약국", hours: "09:00~23:00 (방문 전 확인)", phone: "064-739-9687", addr: "서귀포시 천제연로 179 (중문동)" },
+      { lat: 33.4810, lng: 126.4852, name: "연동약국", hours: "월 08:30~19:00 (방문 전 확인)", phone: "064-743-7702", addr: "제주시 연북로 38 (노형동)" },
+      { lat: 33.4867, lng: 126.4945, name: "부부약국", hours: "월~토 15:00~03:00 / 일 17:00~03:00", phone: "064-742-5252", addr: "제주시 연동 283-12" },
+      { lat: 33.4488, lng: 126.9136, name: "태양약국", hours: "방문 전 전화 확인", phone: "064-784-7817", addr: "서귀포시 성산읍 고성리 1131-3" },
+      { lat: 33.2478, lng: 126.5648, name: "서귀포약국", hours: "방문 전 전화 확인", phone: "064-762-6000", addr: "서귀포시 서귀동 301-10" }
+    ];
+
+    function drawPharmPoints(items) {
+      pharmLayer.clearLayers();
+      items.forEach(it => {
+        const iconHtml = `<div style="width:20px;height:20px;border-radius:6px;background:#059669;border:2px solid #FFFFFF;color:#FFFFFF;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.28);line-height:1;">✚</div>`;
+        const marker = L.marker([it.lat, it.lng], {
+          icon: L.divIcon({ className: "", html: iconHtml, iconSize: [20, 20], iconAnchor: [10, 10] }),
+          zIndexOffset: 300
+        }).addTo(pharmLayer);
+        const navUrl = `https://map.naver.com/p/search/${encodeURIComponent(it.name)}`;
+        const telHtml = it.phone ? `<div style="font-size:12px;color:#059669;font-weight:700;margin-top:2px;"><a href="tel:${it.phone}" style="color:#059669;text-decoration:none;">📞 ${it.phone}</a></div>` : "";
+        marker.bindPopup(`
+          <div style="font-family:'Noto Sans KR',sans-serif;min-width:170px;">
+            <div style="font-size:14px;font-weight:800;color:#065F46;">${it.name}</div>
+            ${it.addr ? `<div style="font-size:11.5px;color:#475569;margin-top:2px;">${it.addr}</div>` : ""}
+            ${it.hours ? `<div style="font-size:11.5px;color:#64748B;margin-top:2px;">🕒 ${it.hours}</div>` : ""}
+            ${telHtml}
+            <a class="conv-popup-link" href="${navUrl}" target="_blank" rel="noopener noreferrer">네이버 지도 열기</a>
+          </div>
+        `);
+      });
+      const labelEl = document.getElementById("pharm-toggle-label");
+      if (labelEl && state.showPharm) {
+        labelEl.textContent = `약국 (${items.length})`;
+      }
+    }
+
+    function setPharmMode(on, showMsg = true) {
+      if (on && state.showConv) setConvMode(false, false);
+      state.showPharm = on;
+      const btn = document.getElementById("btn-toggle-pharm");
+      const label = document.getElementById("pharm-toggle-label");
+      if (btn) {
+        btn.classList.toggle("pharm-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (!on) {
+        pharmLayer.clearLayers();
+        if (label) label.textContent = "약국";
+        renderMapMarkers();
+        if (showMsg) showToast("약국 표시를 끄고 여행 핀을 다시 표시했어요.");
+        return;
+      }
+
+      renderMapMarkers();
+      if (window.__pharmCache && window.__pharmCache.length) {
+        drawPharmPoints(window.__pharmCache);
+        if (showMsg) showToast(`제주 전역 약국 ${window.__pharmCache.length}곳 표시 중 (숙소는 항상 표시)`);
+        return;
+      }
+
+      drawPharmPoints(FALLBACK_PHARM);
+      if (label) label.textContent = "약국 불러오는 중...";
+      if (showMsg) showToast("제주 전역 약국 검색 중...");
+
+      const query = `[out:json][timeout:15];node["amenity"="pharmacy"](33.10,126.14,33.58,126.98);out;`;
+      const mirrors = [
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+      ];
+      const fetchMirror = async (base) => {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 14000) : null;
+        try {
+          const res = await fetch(`${base}?data=${encodeURIComponent(query)}`, ctrl ? { signal: ctrl.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error("not ok");
+          const json = await res.json();
+          if (json && Array.isArray(json.elements) && json.elements.length > 10) return json;
+          throw new Error("empty");
+        } catch (e) {
+          if (timer) clearTimeout(timer);
+          throw e;
+        }
+      };
+
+      (async () => {
+        let data = null;
+        try {
+          data = await Promise.any(mirrors.map(m => fetchMirror(m)));
+        } catch (e) {
+          data = null;
+        }
+        if (!state.showPharm) return;
+        if (!data) {
+          drawPharmPoints(FALLBACK_PHARM);
+          showToast(`미리보기 창은 외부 서버가 차단돼 기본 약국 ${FALLBACK_PHARM.length}곳만 표시됨 · 배포 페이지에서 전체 조회됩니다`);
+          return;
+        }
+        const seen = new Set();
+        const parsed = [];
+        data.elements.forEach(el => {
+          const lat = el.lat;
+          const lng = el.lon;
+          if (!lat || !lng) return;
+          const tags = el.tags || {};
+          const name = tags["name:ko"] || tags.name || "약국";
+          const key = `${lat.toFixed(4)}_${lng.toFixed(4)}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          parsed.push({
+            lat,
+            lng,
+            name,
+            hours: tags.opening_hours || "",
+            phone: tags.phone || tags["contact:phone"] || "",
+            addr: tags["addr:full"] || tags["addr:street"] || ""
+          });
+        });
+        FALLBACK_PHARM.forEach(fb => {
+          const key = `${fb.lat.toFixed(4)}_${fb.lng.toFixed(4)}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            parsed.push(fb);
+          }
+        });
+        window.__pharmCache = parsed;
+        drawPharmPoints(parsed);
+        showToast(`제주 전역 약국 ${parsed.length}곳 표시 완료!`);
+      })();
+    }
+
+    document.getElementById("btn-toggle-pharm").addEventListener("click", () => {
+      setPharmMode(!state.showPharm, true);
+    });
+
     document.querySelectorAll("#conv-brand-bar .conv-brand-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         state.convBrand = btn.dataset.brand;
@@ -4536,6 +4942,7 @@
       city: "seogwipo",
       selectedDate: "2026-12-23",
       cache: {},
+      sun: {},
       loading: {}
     };
 
@@ -4720,7 +5127,7 @@
       const c = WEATHER_CITIES[cityKey];
       weatherState.loading[cityKey] = true;
       renderWeatherCard();
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lng}&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m&wind_speed_unit=ms&start_date=2026-12-23&end_date=2026-12-26&timezone=Asia%2FSeoul`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lng}&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m&daily=sunrise,sunset&wind_speed_unit=ms&start_date=2026-12-23&end_date=2026-12-26&timezone=Asia%2FSeoul`;
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error("weather fetch failed");
@@ -4743,6 +5150,18 @@
           });
         }
         weatherState.cache[cityKey] = byDate;
+        const sunByDate = {};
+        if (json.daily && Array.isArray(json.daily.time)) {
+          json.daily.time.forEach((dateStr, i) => {
+            const sr = json.daily.sunrise && json.daily.sunrise[i];
+            const ss = json.daily.sunset && json.daily.sunset[i];
+            sunByDate[dateStr] = {
+              sunrise: sr ? sr.split("T")[1].slice(0, 5) : "",
+              sunset: ss ? ss.split("T")[1].slice(0, 5) : ""
+            };
+          });
+        }
+        weatherState.sun[cityKey] = sunByDate;
       } catch (e) {
         weatherState.cache[cityKey] = null;
       } finally {
