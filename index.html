@@ -3921,9 +3921,11 @@
         </div>
       `;
       if (state.userLoc) {
-        const navDirUrl = `https://map.naver.com/p/directions/${state.userLoc.lng},${state.userLoc.lat},내위치,,/${p.lng},${p.lat},${encodeURIComponent(p.short || p.name)},,/car`;
+        const destNm = p.short || p.name;
+        const navWebUrl = buildNaverCarWebUrl(state.userLoc.lat, state.userLoc.lng, "내위치", p.lat, p.lng, destNm);
+        const navAppUrl = buildNaverCarAppUrl(state.userLoc.lat, state.userLoc.lng, "내위치", p.lat, p.lng, destNm);
         actionsHtml += `
-          <a class="btn-navi" href="${navDirUrl}" target="_blank" rel="noopener noreferrer">
+          <a class="btn-navi" href="${navWebUrl}" data-naver-dir="1" data-naver-app="${navAppUrl}" target="_blank" rel="noopener noreferrer">
             <i data-lucide="navigation" style="width:13px;height:13px;"></i>네이버 길찾기
           </a>
         `;
@@ -3981,6 +3983,52 @@
     // =========================================================================
     // 8. Full List View Renderer
     // =========================================================================
+
+    const IS_MOBILE_DEVICE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+    const NAVER_APP_NAME = "https://omyomyo90-lab.github.io/jejutrip/";
+
+    function buildNaverCarAppUrl(sLat, sLng, sName, dLat, dLng, dName) {
+      const parts = [];
+      if (sLat !== null && sLng !== null && sLat !== "" && sLng !== "") {
+        parts.push(`slat=${encodeURIComponent(sLat)}`, `slng=${encodeURIComponent(sLng)}`);
+        if (sName) parts.push(`sname=${encodeURIComponent(sName)}`);
+      }
+      parts.push(`dlat=${encodeURIComponent(dLat)}`, `dlng=${encodeURIComponent(dLng)}`);
+      if (dName) parts.push(`dname=${encodeURIComponent(dName)}`);
+      parts.push(`appname=${encodeURIComponent(NAVER_APP_NAME)}`);
+      return `nmap://route/car?${parts.join("&")}`;
+    }
+
+    function buildNaverCarWebUrl(sLat, sLng, sName, dLat, dLng, dName) {
+      const eName = encodeURIComponent(dName || "목적지");
+      if (sLat !== null && sLng !== null && sLat !== "" && sLng !== "") {
+        const stName = encodeURIComponent(sName || "출발지");
+        return `https://map.naver.com/p/directions/${sLng},${sLat},${stName}/${dLng},${dLat},${eName}/-/car`;
+      }
+      return `https://map.naver.com/p/search/${eName}`;
+    }
+
+    function buildTmapUrl(dLat, dLng, dName) {
+      return `tmap://route?goalname=${encodeURIComponent(dName || "목적지")}&goalx=${encodeURIComponent(dLng)}&goaly=${encodeURIComponent(dLat)}`;
+    }
+
+    function getNaverDirHref(sLat, sLng, sName, dLat, dLng, dName) {
+      return IS_MOBILE_DEVICE
+        ? buildNaverCarAppUrl(sLat, sLng, sName, dLat, dLng, dName)
+        : buildNaverCarWebUrl(sLat, sLng, sName, dLat, dLng, dName);
+    }
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-naver-dir]");
+      if (!link) return;
+      if (!IS_MOBILE_DEVICE) return;
+      e.preventDefault();
+      const appUrl = link.dataset.naverApp;
+      if (appUrl) {
+        window.location.href = appUrl;
+      }
+    });
+
     function renderListView() {
       const q = state.listQuery.trim().toLowerCase();
       const filtered = PLACES.filter(p => {
@@ -4004,9 +4052,13 @@
           </div>
           <div class="place-card-addr">${p.addr}</div>
           <div class="place-card-meta">${p.menu} · ${p.memo}</div>
-          <div class="place-card-footer">
+          <div class="place-card-footer" style="flex-wrap:wrap;gap:6px;">
             <span style="color:${getPinColor(p)};font-weight:700;">● ${p.cat}</span>
-            <a class="mini-link" href="${getNaverUrl(p)}" target="_blank" rel="noopener noreferrer" data-stop-card="true">네이버 지도 ↗</a>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;" data-stop-card="true">
+              <a class="tl-nav-btn naver" href="${buildNaverCarWebUrl(null, null, "", p.lat, p.lng, p.short || p.name)}" data-naver-dir="1" data-naver-app="${buildNaverCarAppUrl(null, null, "", p.lat, p.lng, p.short || p.name)}" target="_blank" rel="noopener noreferrer" data-stop-card="true">네이버 길찾기</a>
+              <a class="tl-nav-btn tmap" href="${buildTmapUrl(p.lat, p.lng, p.short || p.name)}" data-stop-card="true">티맵</a>
+              <a class="mini-link" href="${getNaverUrl(p)}" target="_blank" rel="noopener noreferrer" data-stop-card="true">상세 ↗</a>
+            </div>
           </div>
         </article>
       `).join("");
@@ -4164,12 +4216,13 @@
             const np = placeById[d.stops[idx + 1].id];
             const sName = p.short || p.name;
             const eName = np.short || np.name;
-            const naverUrl = `https://map.naver.com/p/directions/${p.lng},${p.lat},${encodeURIComponent(sName)},,/${np.lng},${np.lat},${encodeURIComponent(eName)},,/car`;
-            const tmapUrl = `tmap://route?goalname=${encodeURIComponent(eName)}&goalx=${np.lng}&goaly=${np.lat}`;
+            const navWebUrl = buildNaverCarWebUrl(p.lat, p.lng, sName, np.lat, np.lng, eName);
+            const navAppUrl = buildNaverCarAppUrl(p.lat, p.lng, sName, np.lat, np.lng, eName);
+            const tmapUrl = buildTmapUrl(np.lat, np.lng, eName);
             nextNavHtml = `
               <div class="tl-next-nav">
                 <span class="tl-next-label">다음 → ${eName}</span>
-                <a class="tl-nav-btn naver" href="${naverUrl}" target="_blank" rel="noopener noreferrer">네이버 길찾기</a>
+                <a class="tl-nav-btn naver" href="${navWebUrl}" data-naver-dir="1" data-naver-app="${navAppUrl}" target="_blank" rel="noopener noreferrer">네이버 길찾기</a>
                 <a class="tl-nav-btn tmap" href="${tmapUrl}">티맵</a>
               </div>
             `;
