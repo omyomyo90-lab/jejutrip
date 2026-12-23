@@ -2629,6 +2629,36 @@
       .dwo-sun { font-size: 12.5px; }
       .day-planb { margin: 0 10px 10px; font-size: 13.5px; }
     }
+
+    .fr-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 1px;
+    }
+    .fr-sub .fr-ontime-warn { color: #B45309; font-weight: 800; }
+    .fr-live-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0369A1;
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
+      border-radius: 6px;
+      padding: 1px 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .fr-live-link:hover { background: #BAE6FD; }
+    @media (max-width: 640px) {
+      .fr-sub { font-size: 11px; gap: 3px 5px; }
+      .fr-live-link { font-size: 10.5px; padding: 1px 5px; }
+    }
   </style>
 </head>
 <body>
@@ -2795,32 +2825,20 @@
       <!-- TAB 3: ITINERARY & ROUTES -->
       <section class="view-panel" id="view-schedule">
         <div class="scroll-view">
-          <div class="trip-hero">
-            <div>
-              <div class="trip-hero-title">🍊 12/23(수) – 12/26(토) 제주 겨울 여행 일정</div>
-              <div class="trip-hero-tags">
-                <span class="trip-tag" style="background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;">🪪 운전면허증 필수</span>
-                <span class="trip-tag">2인</span>
-                <span class="trip-tag">렌터카</span>
-                <span class="trip-tag">서귀포 2박 + 제주시 1박</span>
-              </div>
-            </div>
-          </div>
-
           <div class="res-card" id="res-emergency-card">
             <div class="res-card-head">
               <span>📋 예약 요약 &amp; 비상연락처</span>
               <span style="font-size:12px;font-weight:700;color:#9A3412;">오프라인에서도 확인</span>
             </div>
             <div class="res-grid">
-              <div class="res-flight">
+              <div class="res-flight" data-flight-date="2026-12-23">
                 <div class="res-flight-route">✈️ 12/23(수) 청주 → 제주</div>
                 <div class="res-flight-info">
                   <span>TW831</span>
                   <button type="button" class="res-code-btn" data-copy="S423AQ" title="예약번호 복사">예약 S423AQ</button>
                 </div>
               </div>
-              <div class="res-flight">
+              <div class="res-flight" data-flight-date="2026-12-26">
                 <div class="res-flight-route">✈️ 12/26(토) 제주 → 청주</div>
                 <div class="res-flight-info">
                   <span>LJ7490</span>
@@ -4044,7 +4062,7 @@
 
     function buildDayWeatherHtml(dayNum) {
       const meta = DAY_WEATHER_META[dayNum];
-      if (!meta) return "";
+      if (!meta || isDayPast(dayNum)) return "";
       const cityData = (typeof weatherState !== "undefined" && weatherState.cache) ? weatherState.cache[meta.city] : null;
       const list = cityData && cityData[meta.date];
 
@@ -4112,7 +4130,25 @@
       const meta = DAY_WEATHER_META[dayNum];
       return !!(meta && meta.date && meta.date < getTodayKstDateStr());
     }
+    function updateScheduleFlights() {
+      const todayKst = getTodayKstDateStr();
+      const grid = document.querySelector("#res-emergency-card .res-grid");
+      if (!grid) return;
+      let visibleCount = 0;
+      grid.querySelectorAll(".res-flight[data-flight-date]").forEach(el => {
+        const past = el.dataset.flightDate < todayKst;
+        el.style.display = past ? "none" : "";
+        if (!past) visibleCount++;
+      });
+      if (visibleCount === 0) {
+        grid.style.display = "none";
+      } else {
+        grid.style.display = "grid";
+        grid.style.gridTemplateColumns = `repeat(${visibleCount}, minmax(0, 1fr))`;
+      }
+    }
     function renderScheduleView() {
+      updateScheduleFlights();
       const daysContainer = document.getElementById("schedule-days");
       const sortedDays = [...DAYS].sort((a, b) => {
         const pa = isDayPast(a.day) ? 1 : 0;
@@ -5074,7 +5110,17 @@
 
       if (srcTag) srcTag.textContent = `${WEATHER_CITIES[weatherState.city].name} 실시간`;
 
-      const daysHtml = WEATHER_DAYS.map(d => {
+      const todayKst = getTodayKstDateStr();
+      const activeWeatherDays = WEATHER_DAYS.filter(d => d.date >= todayKst);
+      if (!activeWeatherDays.length) {
+        container.innerHTML = `<div class="weather-status-msg">여행 기간(12/23~26) 날씨가 모두 지났어요.</div>`;
+        return;
+      }
+      if (!activeWeatherDays.some(d => d.date === weatherState.selectedDate)) {
+        weatherState.selectedDate = activeWeatherDays[0].date;
+      }
+
+      const daysHtml = activeWeatherDays.map(d => {
         const list = cityData[d.date] || [];
         const am = summarizeHalf(list.filter(h => h.hour >= 6 && h.hour < 12));
         const pm = summarizeHalf(list.filter(h => h.hour >= 12 && h.hour < 21));
@@ -5092,12 +5138,12 @@
       }).join("");
 
       const selList = cityData[weatherState.selectedDate] || [];
-      const selObj = WEATHER_DAYS.find(d => d.date === weatherState.selectedDate) || WEATHER_DAYS[0];
+      const selObj = activeWeatherDays.find(d => d.date === weatherState.selectedDate) || activeWeatherDays[0];
       const maxWindDay = selList.length ? Math.max(...selList.map(h => h.wind)).toFixed(1) : "0.0";
       const totalRainDay = selList.length ? selList.reduce((s, h) => s + h.rain, 0).toFixed(1) : "0.0";
 
       container.innerHTML = `
-        <div class="weather-days-grid">${daysHtml}</div>
+        <div class="weather-days-grid" style="grid-template-columns: repeat(${activeWeatherDays.length}, minmax(0, 1fr));">${daysHtml}</div>
         <div class="weather-trend-box">
           <div class="weather-trend-head">
             <span>${WEATHER_CITIES[weatherState.city].name} ${selObj.label} <span style="color:#C2410C">● 기온</span> · <span style="color:#0284C7">▮ 강수확률</span></span>
@@ -5185,6 +5231,11 @@
       {
         id: "dep",
         label: "23(수) 청주→제주",
+        flightNo: "TW831",
+        timeText: "09:35→10:45",
+        onTimeText: "정시율 90%",
+        onTimeWarn: false,
+        liveUrl: "https://www.flightview.com/flight-tracker/TW/831?date=20261223&depapt=CJJ",
         date: "2026-12-23",
         hours: [8, 9, 10, 11],
         airports: [
@@ -5195,6 +5246,11 @@
       {
         id: "ret",
         label: "26(토) 제주→청주",
+        flightNo: "LJ7490",
+        timeText: "16:45→17:55",
+        onTimeText: "정시율 57%(지연주의)",
+        onTimeWarn: true,
+        liveUrl: "https://www.flightview.com/flight-tracker/LJ/7490?date=20261226&depapt=CJU",
         date: "2026-12-26",
         hours: [15, 16, 17, 18],
         airports: [
@@ -5229,10 +5285,19 @@
       const bar = document.getElementById("flight-risk-bar");
       if (!bar) return;
 
+      const buildFlightSub = (fc) => `
+        <div class="fr-sub">
+          <span>${fc.timeText}</span>
+          <span class="${fc.onTimeWarn ? "fr-ontime-warn" : ""}">${fc.onTimeText}</span>
+          <a class="fr-live-link" href="${fc.liveUrl}" target="_blank" rel="noopener noreferrer">운항조회 ↗</a>
+        </div>
+      `;
+
       bar.innerHTML = FLIGHT_CHECKS.map(fc => `
         <div class="flight-risk-item">
           <div class="fr-left">
-            <div class="fr-route">✈️ ${fc.label}</div>
+            <div class="fr-route">✈️ ${fc.label} · ${fc.flightNo}</div>
+            ${buildFlightSub(fc)}
             <div class="fr-metrics">예보 확인 중...</div>
           </div>
           ${renderTrafficLight("off")}
@@ -5275,7 +5340,8 @@
           return `
             <div class="flight-risk-item">
               <div class="fr-left">
-                <div class="fr-route">✈️ ${fc.label}</div>
+                <div class="fr-route">✈️ ${fc.label} · ${fc.flightNo}</div>
+                ${buildFlightSub(fc)}
                 <div class="fr-metrics">바람 ${maxWind.toFixed(1)} · 돌풍 ${maxGust.toFixed(1)}m/s · 시정 ${visKm}</div>
               </div>
               ${renderTrafficLight(status.cls)}
@@ -5286,7 +5352,8 @@
         bar.innerHTML = FLIGHT_CHECKS.map(fc => `
           <div class="flight-risk-item">
             <div class="fr-left">
-              <div class="fr-route">✈️ ${fc.label}</div>
+              <div class="fr-route">✈️ ${fc.label} · ${fc.flightNo}</div>
+              ${buildFlightSub(fc)}
               <div class="fr-metrics">배포 페이지에서 실시간 판정</div>
             </div>
             ${renderTrafficLight("off")}
